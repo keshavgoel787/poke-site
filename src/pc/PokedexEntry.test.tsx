@@ -150,7 +150,7 @@ describe('PokedexEntry', () => {
       toJSON: () => ({}),
     });
 
-    fireEvent.click(screen.getByText(/designing an agentic AI advisor/i), {
+    fireEvent.click(screen.getByText(/built a python service/i), {
       clientX: 200,
       clientY: 200,
     });
