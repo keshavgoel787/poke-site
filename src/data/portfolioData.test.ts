@@ -86,13 +86,13 @@ it('uses one source-verified highlight and one or more source-verified moves per
   const expectedContent = {
     amazon: {
       highlight:
-        'Designing an agentic AI advisor that reduces cloud-access review cycles from 4 weeks to 2 hours.',
-      moves: ['Amazon Bedrock AgentCore', 'Strands', 'RAG', 'Bedrock Guardrails', 'Entra / Google OAuth'],
+        'Built a Python service automating Entra app scoping and auth flows, cutting security review from 4 weeks to 2 hours per ticket.',
+      moves: ['Python', 'AWS Lambda', 'MCP / AgentCore Gateway', 'TypeScript CDK', 'IAM / CloudWatch'],
     },
     draftkings: {
       highlight:
         'Built a LangGraph agent querying Snowflake across 3 verticals, cutting cloud-cost analysis by 20 hours per week.',
-      moves: ['LangGraph', 'Snowflake', 'Kubernetes', 'Terraform', 'Datadog'],
+      moves: ['LangGraph', 'Snowflake', 'TypeScript StateGraph', 'Kubernetes / Flux', 'Terraform / Datadog'],
     },
     procuremateai: {
       highlight:
@@ -106,17 +106,17 @@ it('uses one source-verified highlight and one or more source-verified moves per
     },
     'wps-data-lab': {
       highlight:
-        'Analyzed 257K EPA violations and 100K+ federal spending records to identify 12 significant worker-safety drivers.',
-      moves: ['Python', 'PostgreSQL', 'Hierarchical REML'],
+        'Built a 539-observation state-year panel and hierarchical REML models explaining 77% of enforcement variation.',
+      moves: ['Python', 'statsmodels', 'Hierarchical REML', 'Panel Data'],
     },
     remetra: {
       highlight:
         'Shipped a cross-platform iOS and Android symptom-tracking app used by 250 users logging 10K+ entries.',
-      moves: ['React', 'Supabase', 'FastAPI', 'Ollama', 'Neo4j'],
+      moves: ['React Native', 'FastAPI', 'PostgreSQL / pgvector', 'Gemini', 'Docker'],
     },
     forgetmenot: {
       highlight: 'Built an AI dementia-care platform that placed 2nd at HackRU among 300 teams.',
-      moves: ['FastAPI', 'Snowflake', 'Gemini', 'Google Cloud', 'React', 'OpenCV'],
+      moves: ['FastAPI', 'Snowflake Cortex', 'Gemini', 'ElevenLabs', 'GCS', 'Next.js', 'React', 'OpenCV'],
     },
     'breathe-easy': {
       highlight: 'Placed 1st at CSBase Hacks among 250 teams with a lower-pollution navigation app.',
@@ -142,7 +142,7 @@ it('provides dates and location for every experience entry', () => {
   expect(experienceEntries.map(({ role, dates, location }) => ({ role, dates, location }))).toEqual([
     {
       role: 'Software Development Engineer Intern',
-      dates: 'Aug 2026 - Present',
+      dates: 'Aug 2026 - Oct 2026',
       location: 'Seattle, WA',
     },
     {
@@ -162,7 +162,7 @@ it('provides dates and location for every experience entry', () => {
     },
     {
       role: 'Data Science Research Assistant',
-      dates: 'Oct 2024 - Present',
+      dates: 'Oct 2024 - Oct 2026',
       location: 'Boston, MA',
     },
   ]);
@@ -176,7 +176,7 @@ it('provides concise roster-card metadata for every entry', () => {
     experienceEntries.map((entry) => entry.dates),
   );
   expect(projectEntries.map((entry) => entry.cardMetadata)).toEqual([
-    'React · Supabase · FastAPI',
+    'React Native · FastAPI · PostgreSQL',
     'FastAPI · Snowflake · Gemini',
     'Flutter · Dart · Google Maps',
   ]);

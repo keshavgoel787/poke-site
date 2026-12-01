@@ -144,7 +144,7 @@ describe('CareerPC', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Projects' }));
 
-    expect(screen.getByText('React · Supabase · FastAPI')).toBeVisible();
+    expect(screen.getByText('React Native · FastAPI · PostgreSQL')).toBeVisible();
     expect(screen.getByText('FastAPI · Snowflake · Gemini')).toBeVisible();
     expect(screen.getByText('Flutter · Dart · Google Maps')).toBeVisible();
     expect(screen.queryByText('Project')).not.toBeInTheDocument();

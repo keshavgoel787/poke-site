@@ -63,9 +63,9 @@ describe('PokedexEntry', () => {
 
   it('renders one visible label when a move name and skill are identical', () => {
     render(<PokedexEntry entry={amazon} onClose={vi.fn()} />);
-    const move = screen.getByRole('listitem', { name: 'Move: Amazon Bedrock AgentCore' });
+    const move = screen.getByRole('listitem', { name: 'Move: MCP / AgentCore Gateway' });
 
-    expect(within(move).getAllByText('Amazon Bedrock AgentCore')).toHaveLength(1);
+    expect(within(move).getAllByText('MCP / AgentCore Gateway')).toHaveLength(1);
   });
 
   it('keeps a distinct verified skill visible alongside its move name', () => {
