@@ -15,8 +15,8 @@ The portfolio has a three-screen flow:
    detail can also be opened directly at `/pokemon/:tab/:entryId`.
 
 The published résumé at `public/resume.pdf` is sourced from the updated
-`/Users/keshavgoel/Downloads/KeshavGoel.pdf` file and is checked byte-for-byte
-as part of release verification.
+`/Users/keshavgoel/Downloads/Keshav Goel Resumes/KeshavGoelResume_Updated.pdf`
+file and is checked byte-for-byte as part of release verification.
 
 ## Local development
 
