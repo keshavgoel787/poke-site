@@ -22,13 +22,16 @@ export function TrainerWalkScene({
   return (
     <div className="trainer-walk-scene" role="img" aria-label={label}>
       <div className="trainer-walk-trainer">
-        <img
-          data-testid="trainer-walk-strip"
-          className="trainer-walk-strip"
-          src={trainerSrc}
-          alt=""
-          onError={() => setFailed(true)}
-        />
+        <picture>
+          {trainerSrc === '/trainer-walk.png' && <source type="image/webp" srcSet="/trainer-walk.webp" />}
+          <img
+            data-testid="trainer-walk-strip"
+            className="trainer-walk-strip"
+            src={trainerSrc}
+            alt=""
+            onError={() => setFailed(true)}
+          />
+        </picture>
       </div>
     </div>
   );

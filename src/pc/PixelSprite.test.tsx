@@ -100,3 +100,10 @@ describe('PixelSprite', () => {
     },
   );
 });
+
+it.each(['amazon','draftkings','procuremateai','johnson-johnson','wps-data-lab','remetra','forget-me-not','breathe-easy'])(
+  'exposes the correct motion hook for %s', id => {
+    render(<PixelSprite spriteId={id} label={id} animate />);
+    expect(screen.getByRole('img')).toHaveAttribute('data-sprite', id);
+  },
+);

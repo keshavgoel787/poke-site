@@ -41,6 +41,9 @@ body::before {
   background-image:
     linear-gradient(rgba(12, 23, 32, 0.28), rgba(12, 23, 32, 0.28)),
     url("/pixel-landscape-bg.png");
+  background-image:
+    linear-gradient(rgba(12, 23, 32, 0.28), rgba(12, 23, 32, 0.28)),
+    image-set(url("/pixel-landscape-bg.webp") type("image/webp"), url("/pixel-landscape-bg.png") type("image/png"));
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -253,7 +256,20 @@ ul {
   height: 100%;
   image-rendering: pixelated;
   transform: scaleX(1);
-  animation: trainer-walk-cycle 900ms steps(3) infinite;
+  animation: trainer-walk-cycle 7s steps(1, end) infinite;
+}
+
+/* The middle frame is the resting pose. Blink only during that hold. */
+.trainer-walk-trainer::after {
+  content: "";
+  position: absolute;
+  top: 39%;
+  left: 54%;
+  width: 12%;
+  height: 7%;
+  background: linear-gradient(#bd622c 65%, var(--ink) 65%);
+  opacity: 0;
+  animation: trainer-blink 7s steps(1, end) infinite;
 }
 
 .trainer-card nav {
@@ -551,13 +567,40 @@ ul {
   opacity: 0;
 }
 
-.pixel-sprite[data-animate="true"] .pixel-sprite__frame--a {
-  animation: sprite-frame-a 760ms steps(1, end) infinite;
+.pixel-sprite[data-sprite="amazon"] { --idle: 4.8s; }
+.pixel-sprite[data-sprite="draftkings"] { --idle: 6.2s; }
+.pixel-sprite[data-sprite="procuremateai"] { --idle: 4.2s; }
+.pixel-sprite[data-sprite="johnson-johnson"] { --idle: 3.9s; --motion: heartbeat; }
+.pixel-sprite[data-sprite="wps-data-lab"] { --idle: 5.6s; }
+.pixel-sprite[data-sprite="remetra"] { --idle: 5s; }
+.pixel-sprite[data-sprite="forget-me-not"] { --idle: 4.5s; }
+.pixel-sprite[data-sprite="breathe-easy"] { --idle: 6.5s; --motion: float; }
+
+.pixel-sprite[data-animate="true"] {
+  animation: var(--motion, none) var(--idle, 5s) steps(1, end) infinite;
 }
 
-.pixel-sprite[data-animate="true"] .pixel-sprite__frame--b {
-  animation: sprite-frame-b 760ms steps(1, end) infinite;
+.pixel-sprite[data-animate="true"] .pixel-sprite__frame {
+  animation: var(--idle, 5s) steps(1, end) infinite;
 }
+
+.pixel-sprite__frame--a { --pose: sprite-frame-a; }
+.pixel-sprite__frame--b { --pose: sprite-frame-b; }
+.pixel-sprite[data-animate="true"] .pixel-sprite__frame {
+  animation-name: var(--pose);
+}
+
+.pixel-sprite[data-sprite="remetra"] .pixel-sprite__frame--a { --pose: blink-open; }
+.pixel-sprite[data-sprite="remetra"] .pixel-sprite__frame--b { --pose: blink-shut; }
+@keyframes blink-open { 0%, 90%, 100% { opacity: 1; } 86% { opacity: 0; } }
+@keyframes blink-shut { 0%, 90%, 100% { opacity: 0; } 86% { opacity: 1; } }
+
+.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--a,
+.pokedex-entry__intro .pixel-sprite__frame--a { animation-name: react-a; }
+.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--b,
+.pokedex-entry__intro .pixel-sprite__frame--b { animation-name: react-b; }
+@keyframes react-a { 0% { opacity: 0; } 8%, 100% { opacity: 1; } }
+@keyframes react-b { 0% { opacity: 1; } 8%, 100% { opacity: 0; } }
 
 .pixel-sprite--fallback {
   grid-template-rows: 1fr auto;
@@ -744,26 +787,19 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
 }
 
 @keyframes trainer-walk-cycle {
-  to {
-    transform: translateX(-100%) scaleX(1);
-  }
+  0%, 76%, 88%, 100% { transform: translateX(-33.333333%); }
+  70%, 94% { transform: translateX(0); }
+  82% { transform: translateX(-66.666667%); }
+}
+
+@keyframes trainer-blink {
+  0%, 44%, 100% { opacity: 0; }
+  42% { opacity: 1; }
 }
 
 @keyframes boot {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes cursor-hop {
-  0%,
-  49% {
-    transform: translateX(0);
-  }
-
-  50%,
-  100% {
-    transform: translateX(0.2rem);
-  }
 }
 
 @keyframes dialog-pop {
@@ -778,38 +814,22 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   }
 }
 
-@keyframes dialogue-reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  to {
-    clip-path: inset(0);
-  }
-}
-
 @keyframes sprite-frame-a {
-  0%,
-  49.99% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-  }
+  0%, 96%, 100% { opacity: 1; }
+  86% { opacity: 0; }
 }
-
 @keyframes sprite-frame-b {
-  0%,
-  49.99% {
-    opacity: 0;
-  }
-
-  50%,
-  100% {
-    opacity: 1;
-  }
+  0%, 96%, 100% { opacity: 0; }
+  86% { opacity: 1; }
+}
+@keyframes heartbeat {
+  0%, 89%, 95%, 100% { transform: none; }
+  86%, 92% { transform: scale(1.09); }
+}
+@keyframes float {
+  0%, 98%, 100% { transform: none; }
+  83%, 94% { transform: translateY(-2px); }
+  88% { transform: translateY(-4px); }
 }
 
 @media (min-width: 40rem) {
@@ -871,9 +891,7 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
     opacity: 0 !important;
   }
 
-  dialog.pokedex-entry > .pokedex-entry__highlight {
-    clip-path: inset(0) !important;
-  }
+  .pixel-sprite, .trainer-walk-trainer::after { animation: none !important; }
 }
 
 [data-reduced-motion="true"],
@@ -911,6 +929,5 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   opacity: 0 !important;
 }
 
-[data-reduced-motion="true"] dialog.pokedex-entry > .pokedex-entry__highlight {
-  clip-path: inset(0) !important;
-}
+[data-reduced-motion="true"] .pixel-sprite,
+[data-reduced-motion="true"] .trainer-walk-trainer::after { animation: none !important; }

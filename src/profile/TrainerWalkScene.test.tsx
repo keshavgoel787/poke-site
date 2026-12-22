@@ -15,11 +15,12 @@ it('renders the walking scene with stable layer classes', () => {
   expect(screen.getByRole('img', { name: 'Keshav walking' })).toHaveClass(
     'trainer-walk-scene',
   );
-  expect(screen.getByTestId('trainer-walk-strip').parentElement).toHaveClass(
+  expect(screen.getByTestId('trainer-walk-strip').closest('.trainer-walk-trainer')).toHaveClass(
     'trainer-walk-trainer',
   );
   expect(screen.getByTestId('trainer-walk-strip')).toHaveClass('trainer-walk-strip');
   expect(screen.getByTestId('trainer-walk-strip')).toHaveAttribute('src', '/trainer-walk.png');
+  expect(document.querySelector('source[type="image/webp"]')).toHaveAttribute('srcset', '/trainer-walk.webp');
   expect(screen.queryByTestId('trainer-companion')).not.toBeInTheDocument();
 });
 

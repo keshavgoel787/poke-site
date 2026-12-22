@@ -388,8 +388,12 @@ describe('handheld reference visual system', () => {
   it('uses pixel rendering and all four restrained motion treatments', () => {
     expect(globalStyles).toContain('image-rendering: pixelated');
     expect(globalStyles).toContain('@keyframes boot');
-    expect(globalStyles).toContain('@keyframes cursor-hop');
-    expect(globalStyles).toContain('@keyframes dialogue-reveal');
+    expect(globalStyles).not.toContain('dialogue-reveal');
+    expect(globalStyles).toContain('@keyframes trainer-blink');
+    expect(globalStyles).toContain('@keyframes heartbeat');
+    expect(globalStyles).toMatch(/button:is\(:hover, :focus-visible\) \.pixel-sprite__frame--b[^{]*\{[^}]*animation-name: react-b/);
+    expect(globalStyles).toContain('pixel-landscape-bg.webp');
+    expect(globalStyles).not.toContain('760ms');
     expect(globalStyles).toContain('@keyframes sprite-frame-a');
     expect(globalStyles).toContain('@keyframes sprite-frame-b');
   });
@@ -414,12 +418,7 @@ describe('handheld reference visual system', () => {
     expect(globalStyles).toContain('[data-reduced-motion="true"]');
     expect(globalStyles).toContain('animation-duration: 0.01ms !important');
     expect(globalStyles).toContain('transition-duration: 0.01ms !important');
-    expect(globalStyles).toMatch(
-      /prefers-reduced-motion:[\s\S]*\.pokedex-entry__highlight[\s\S]*clip-path: inset\(0\) !important/,
-    );
-    expect(globalStyles).toMatch(
-      /data-reduced-motion="true"[\s\S]*\.pokedex-entry__highlight[\s\S]*clip-path: inset\(0\) !important/,
-    );
+    expect(declarationsFor('.pokedex-entry__highlight')).not.toContain('clip-path');
     expect(globalStyles).toMatch(
       /prefers-reduced-motion:[\s\S]*\.pixel-sprite__frame--b[\s\S]*opacity: 0 !important/,
     );
