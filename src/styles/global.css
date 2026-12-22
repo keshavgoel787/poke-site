@@ -16,9 +16,7 @@
 
 html:root {
   width: 100%;
-  height: 100dvh;
-  min-width: 320px;
-  overflow: hidden;
+  min-height: 100dvh;
   background: var(--screen-blue);
   color: var(--screen-white);
   font-size: 16px;
@@ -26,11 +24,8 @@ html:root {
 
 body {
   width: 100%;
-  height: 100dvh;
-  min-width: 320px;
-  min-height: 0;
+  min-height: 100dvh;
   margin: 0;
-  overflow: hidden;
   background: transparent;
   color: var(--screen-white);
   font-family: "Pokemon DPPT", "Courier New", Courier, monospace;
@@ -120,10 +115,9 @@ ul {
   position: relative;
   z-index: 1;
   width: min(100%, 90rem);
-  height: 100dvh;
+  min-height: 100dvh;
   margin-inline: auto;
-  overflow: hidden;
-  padding: clamp(0.5rem, 2vw, 1.5rem);
+  padding: clamp(0.65rem, 1.4vw, 1.25rem);
 }
 
 /* Trainer Card */
@@ -135,140 +129,89 @@ ul {
 }
 
 .trainer-card {
-  width: 100%;
   min-width: 0;
-  padding: clamp(0.7rem, 1.5vw, 1rem);
-  overflow: hidden;
-  border: 0.45rem solid #687180;
-  border-radius: 1.1rem;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.16) 0 3px,
-      transparent 3px 7px
-    ),
-    #f3df28;
-  color: #59606d;
-  box-shadow:
-    inset 0 0 0 0.24rem #eef1dc,
-    inset 0 0 0 0.46rem #aab2b7,
-    0 0 0 0.2rem #dce5e4,
-    0.4rem 0.4rem 0 var(--ink);
+  padding: clamp(0.5rem, 1vw, 0.9rem);
+  border: 5px solid #687180;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: repeating-linear-gradient(0deg, #ffffff20 0 2px, transparent 2px 7px), #f3df28;
+  box-shadow: inset 0 0 0 3px #eef1dc, 0 0 0 3px #dce5e4, 5px 5px var(--ink);
   animation: trainer-card-in 320ms steps(4, end) both;
 }
 
 .trainer-card__header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.15rem clamp(0.45rem, 2vw, 1.5rem) 0.55rem;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: clamp(0.875rem, 2vw, 1.1rem);
+  text-transform: uppercase;
 }
 
-.trainer-card__header > h1 {
-  width: fit-content;
-  min-width: min(100%, 15rem);
-  margin: 0;
-  padding: 0.3rem 1rem;
-  border: 0.2rem solid #398aca;
+#trainer-card-title {
+  padding: 0.1rem 0.75rem;
+  border: 3px solid #398aca;
   background: #71b9ee;
-  color: var(--ink);
-  box-shadow: 0.18rem 0.18rem 0 #397eb1;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.trainer-card__header > p {
-  margin: 0;
-  color: #626773;
-  font-size: clamp(0.85rem, 2vw, 1.4rem);
-  text-shadow: 2px 2px 0 #f9f4c8;
-  text-transform: uppercase;
+  box-shadow: 2px 2px #397eb1;
+  font-size: 1.12em;
 }
 
 .trainer-card__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  gap: 0.75rem;
-  min-width: 0;
-  padding: 0.65rem clamp(0.45rem, 2vw, 1.5rem);
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(225, 213, 103, 0.28) 0 3px,
-      transparent 3px 8px
-    ),
-    #fffbd8;
+  grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 32vw, 9rem);
+  align-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem clamp(0.5rem, 2vw, 1.5rem);
+  background: repeating-linear-gradient(0deg, #e1d56722 0 2px, transparent 2px 8px), #fffbd8;
+  line-height: 1.2;
+}
+
+.trainer-card h1 {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  margin: 0 0 0.25rem;
+}
+
+.trainer-card p {
+  margin: 0;
+}
+
+.trainer-card__intro {
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  color: #145497;
+}
+
+.trainer-card__history {
+  font-size: clamp(0.95rem, 2vw, 1.125rem);
 }
 
 .trainer-card__fields {
-  display: grid;
-  align-content: center;
-  gap: 0.45rem;
-  min-width: 0;
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.2rem 0.75rem;
+  padding-top: 0.4rem;
+  border-top: 2px solid #d9cf93;
+  font-size: clamp(0.9rem, 2vw, 1rem);
 }
 
-.trainer-card__fields > div {
-  display: grid;
-  grid-template-columns: minmax(5.5rem, 0.44fr) minmax(0, 1fr);
-  align-items: center;
-  min-width: 0;
-  border: 0;
-  border-bottom: 0.18rem solid #c9c5a9;
-  background: transparent;
-  box-shadow: none;
-}
-
-.trainer-card__fields dt,
-.trainer-card__fields dd {
-  min-width: 0;
-  margin: 0;
-  padding: 0.45rem 0.55rem;
-  overflow-wrap: anywhere;
-}
-
-.trainer-card__fields dt {
-  position: relative;
-  padding-left: 1.25rem;
-  border-right: 0;
-  background: transparent;
-  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.trainer-card__fields dt::before {
-  position: absolute;
-  top: 50%;
-  left: 0.25rem;
-  width: 0.6rem;
-  height: 0.85rem;
+.trainer-card__fields span::before {
+  display: inline-block;
+  margin-right: 0.35rem;
+  width: 0.42rem;
+  height: 0.65rem;
   background: #e7cf19;
-  box-shadow: inset -0.15rem 0 0 #cdb70d;
+  box-shadow: inset -2px 0 #cdb70d;
   content: "";
-  transform: translateY(-50%);
-}
-
-.trainer-card__fields dd,
-.trainer-card__fields h2 {
-  font-size: clamp(0.78rem, 3vw, 1.05rem);
-}
-
-.trainer-card__fields dd {
-  font-weight: 400;
-}
-
-.trainer-card__fields h2 {
-  margin: 0;
 }
 
 .trainer-card__walk-viewport {
   display: grid;
   place-items: center;
-  width: min(100%, 18rem);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 100%;
   min-width: 0;
   aspect-ratio: 1;
   margin-inline: auto;
@@ -314,44 +257,43 @@ ul {
 }
 
 .trainer-card nav {
-  margin-top: 0;
-  padding: 0.4rem clamp(0.45rem, 2vw, 1.5rem) 0.15rem;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+  padding-top: 0.5rem;
 }
 
 .trainer-card nav ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
 }
 
-.trainer-card nav a {
+.trainer-card nav li {
+  display: flex;
+  gap: 2px;
+}
+
+.trainer-card nav a,
+.trainer-card nav button {
   display: grid;
-  grid-template-rows: 1.35rem auto;
   place-items: center;
-  width: 100%;
-  padding: 0.25rem 0.1rem;
-  border: 0.16rem solid #fffbd8;
-  background: #d8c813;
-  color: #525967;
-  font-size: clamp(0.56rem, 2.2vw, 0.78rem);
-  font-weight: 400;
-  line-height: 1.1;
-  text-align: center;
+  border: 2px solid #fffbd8;
+  background: #ded054;
+  color: var(--ink);
+  font-size: clamp(0.94rem, 2vw, 1.0625rem);
   text-decoration: none;
   text-transform: uppercase;
+  cursor: pointer;
 }
 
-.trainer-card nav a:hover {
-  background: #71b9ee;
-}
+.trainer-card nav a:first-child { flex: 1; }
+.trainer-card nav li:first-child a { background: #71b9ee; border-color: #398aca; }
+.trainer-card nav li :is(a, button):hover { background: #fffbd8; border-color: #398aca; }
+.trainer-card nav [role="status"] { text-align: right; user-select: all; }
 
-.trainer-card__link-icon {
-  color: #59606d;
-  font-size: 1.1rem;
-  line-height: 1;
+@media (min-width: 40rem) {
+  .trainer-card nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trainer-card__body { grid-template-columns: minmax(0, 1fr) clamp(9rem, 14vw, 11rem); }
+  .trainer-card__fields { grid-column: 1; }
+  .trainer-card__walk-viewport { grid-row: 1 / 4; }
 }
 
 /* Party roster */
@@ -1045,9 +987,6 @@ dialog.pokedex-entry > button {
 }
 
 @media (min-width: 40rem) {
-  .trainer-card__body {
-    grid-template-columns: minmax(0, 1fr) minmax(11rem, 17rem);
-  }
 
   dialog.pokedex-entry > ul[aria-label="Moves"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1055,18 +994,6 @@ dialog.pokedex-entry > button {
 }
 
 @media (min-width: 768px) {
-  #root {
-    padding: 1.5rem;
-  }
-
-  .trainer-card {
-    padding: 1.5rem;
-  }
-
-  .trainer-card__body {
-    gap: 1.5rem;
-  }
-
   [role="tablist"] [role="tab"] {
     font-size: 0.95rem;
   }
@@ -1094,227 +1021,6 @@ dialog.pokedex-entry > button {
   .pixel-sprite {
     width: 7rem;
     height: 7rem;
-  }
-}
-
-@media (min-width: 90rem) and (min-height: 56.25rem) {
-  #root {
-    padding: 1rem;
-  }
-
-  .trainer-screen {
-    width: min(100%, 78rem);
-    height: auto;
-    grid-template-rows: minmax(0, 22.25rem) auto;
-    gap: 0.65rem;
-  }
-
-  .trainer-card {
-    min-height: 0;
-    padding: 0.75rem 1rem;
-    border-width: 0.4rem;
-  }
-
-  .trainer-card__header > h1 {
-    margin: 0;
-    font-size: 2.25rem;
-  }
-
-  .trainer-card__body {
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    gap: 0.75rem;
-  }
-
-  .trainer-card__fields {
-    gap: 0.25rem;
-  }
-
-  .trainer-card__fields dt,
-  .trainer-card__fields dd {
-    padding: 0.24rem 0.45rem;
-  }
-
-  .trainer-card__fields dt {
-    padding-left: 1.25rem;
-  }
-
-  .trainer-card nav {
-    margin-top: 0;
-  }
-
-  .career-pc {
-    min-height: 0;
-  }
-
-  .career-pc > .career-pc__roster-nav {
-    padding: 0.3rem 0.4rem 0;
-  }
-
-  .career-pc > [role="tabpanel"] {
-    min-height: 0;
-    padding: 0.4rem;
-  }
-
-  .career-pc > [role="tabpanel"] > ul.party-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
-    min-height: 0;
-  }
-
-  .career-pc > [role="tabpanel"] > ul.party-grid button,
-  .career-pc
-    > [role="tabpanel"]
-    > ul.party-grid
-    .party-card--informational {
-    min-height: 0;
-    height: 6.75rem;
-    grid-template-columns: 4.75rem minmax(0, 1fr);
-    padding: 0.35rem;
-  }
-
-  .career-pc .pixel-sprite {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-}
-
-@media (min-width: 64rem) and (max-height: 56.25rem) {
-  #root {
-    padding: 0.5rem;
-  }
-
-  .trainer-screen {
-    height: auto;
-    grid-template-rows: minmax(0, 19.5rem) auto;
-    align-content: start;
-    gap: 0.4rem;
-  }
-
-  .trainer-card {
-    min-height: 0;
-    padding: 0.5rem 0.75rem;
-    border-width: 0.35rem;
-  }
-
-  .trainer-card__header > h1 {
-    margin: 0;
-    font-size: 1.65rem;
-  }
-
-  .trainer-card__body {
-    grid-template-columns: minmax(0, 1fr) 10rem;
-    gap: 0.5rem;
-  }
-
-  .trainer-card__fields {
-    gap: 0.2rem;
-  }
-
-  .trainer-card__fields dt,
-  .trainer-card__fields dd {
-    padding: 0.18rem 0.4rem;
-  }
-
-  .trainer-card__fields dt {
-    padding-left: 1.25rem;
-  }
-
-  .trainer-card__walk-viewport {
-    width: min(100%, 10rem);
-    padding: 12%;
-  }
-
-  .trainer-card nav {
-    margin-top: 0;
-    padding: 0.2rem;
-  }
-
-  .trainer-card nav ul {
-    gap: 0.15rem;
-  }
-
-  .trainer-card nav a {
-    padding: 0.15rem 0.1rem;
-  }
-
-  .career-pc {
-    min-height: 0;
-  }
-
-  .career-pc__header > h2 {
-    padding: 0.3rem 0.6rem;
-    font-size: 1.5rem;
-  }
-
-  .career-pc__header > button {
-    margin-right: 0.35rem;
-    padding: 0.25rem 0.45rem;
-    font-size: 0.75rem;
-  }
-
-  .career-pc > [role="status"] {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.9rem;
-  }
-
-  .career-pc > .career-pc__roster-nav {
-    padding: 0.2rem 0.3rem 0;
-  }
-
-  [role="tablist"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.2rem;
-  }
-
-  [role="tablist"] [role="tab"] {
-    padding: 0.2rem;
-    font-size: 0.78rem;
-  }
-
-  .career-pc > [role="tabpanel"] {
-    min-height: 0;
-    padding: 0.3rem;
-  }
-
-  .career-pc > [role="tabpanel"] > ul.party-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
-    gap: 0.25rem;
-    min-height: 0;
-  }
-
-  .career-pc > [role="tabpanel"] > ul.party-grid button,
-  .career-pc
-    > [role="tabpanel"]
-    > ul.party-grid
-    .party-card--informational {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    grid-template-rows: repeat(4, minmax(1rem, auto));
-    min-height: 6rem;
-    height: 6rem;
-    padding: 0.3rem;
-  }
-
-  .career-pc .pixel-sprite {
-    width: 3.75rem;
-    height: 3.75rem;
-  }
-}
-
-@media (max-width: 89.999rem), (max-height: 56.249rem) {
-  html:root,
-  body {
-    height: auto;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  #root {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
   }
 }
 

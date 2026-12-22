@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
@@ -22,19 +23,23 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole('heading', { name: 'Trainer Card' })).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Trainer Card' })).toBeVisible();
   expect(screen.getByText('ID KESHAVGOEL787')).toBeVisible();
   expect(screen.getByText('Keshav Goel')).toBeVisible();
   expect(screen.getByText('Northeastern University')).toBeVisible();
   expect(screen.getByText('May 2028')).toBeVisible();
   expect(screen.getByText('Data Science')).toBeVisible();
-  expect(screen.getByText('Current Location')).toBeVisible();
+  expect(screen.getAllByRole('heading', {level: 1})).toHaveLength(1);
+  expect(screen.getByRole('heading', {level: 1})).toHaveTextContent('Keshav Goel');
+  expect(screen.getByText('Software Engineering & Data Science')).toBeVisible();
+  expect(screen.getByText(/AWS.*DraftKings.*Johnson & Johnson/)).toBeVisible();
+  expect(screen.getByRole('link', {name: 'Download résumé'})).toHaveAttribute('download');
   expect(screen.getByText('Boston, MA')).toBeVisible();
   expect(screen.getByRole('img', { name: 'Keshav walking' })).toBeVisible();
   expect(screen.getByRole('main')).toHaveAttribute('data-reduced-motion', 'false');
   expect(screen.getByTestId('trainer-walk-strip')).toHaveAttribute('src', '/trainer-walk.png');
   expect(screen.queryByTestId('trainer-companion')).not.toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /résumé/i })).toHaveAttribute('href', '/resume.pdf');
+  expect(screen.getByRole('link', { name: /^résumé$/i })).toHaveAttribute('href', '/resume.pdf');
   expect(screen.getByRole('heading', { name: "Keshav's Pokémon" })).toBeVisible();
   expect(screen.getByRole('tab', { name: 'Experience' })).toHaveAttribute(
     'aria-selected',
@@ -54,7 +59,7 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
     expect.stringMatching(/^mailto:/),
   );
 
-  for (const label of [/résumé/i, /github/i, /linkedin/i]) {
+  for (const label of [/^résumé$/i, /github/i, /linkedin/i]) {
     const link = screen.getByRole('link', { name: label });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -63,4 +68,17 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
 
   const trainerCard = screen.getByRole('region', { name: 'Trainer Card' });
   expect(trainerCard).toContainElement(screen.getByRole('navigation', { name: 'Professional links' }));
+});
+
+it.each([true, false])('provides a usable address when clipboard success is %s', async (allowed) => {
+  const user = userEvent.setup();
+  if (!allowed) vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denied'));
+  render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+  await user.click(screen.getByRole('button', {name: 'Copy email'}));
+  if (allowed) {
+    expect(await navigator.clipboard.readText()).toBe('kgoel9657@gmail.com');
+    expect(screen.getByRole('status')).toHaveTextContent(/copied/i);
+  } else {
+    expect(screen.getByText('kgoel9657@gmail.com')).toBeVisible();
+  }
 });

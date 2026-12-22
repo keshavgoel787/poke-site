@@ -1,83 +1,86 @@
-import type { JSX } from 'react';
-import { trainerProfile } from '../data/portfolioData';
+import { useState } from 'react';
+import { track, type PortfolioEvent } from '../analytics/track';
+import { trainerProfile as profile } from '../data/portfolioData';
 import { CareerPC } from '../pc/CareerPC';
 import { usePreferences } from '../preferences/usePreferences';
 import { TrainerWalkScene } from './TrainerWalkScene';
 
-const professionalLinkIcons: Record<string, string> = {
-  Résumé: '▤',
-  GitHub: '<>',
-  LinkedIn: '↗',
-  Email: '@',
+const events: Record<string, PortfolioEvent> = {
+  Résumé: 'resume-open', GitHub: 'github-click', LinkedIn: 'linkedin-click', Email: 'email-click',
 };
 
-export function TrainerProfile(): JSX.Element {
-  const { reducedMotion } = usePreferences();
+function ProfessionalLinks() {
+  const [message, setMessage] = useState('');
+  const copy = async (address: string) => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setMessage('Email copied!');
+      track('email-copy');
+    } catch {
+      setMessage(address);
+    }
+  };
 
+  return (
+    <nav aria-label="Professional links">
+      <ul>
+        {profile.links.map(({ label, href }) => {
+          const email = href.startsWith('mailto:');
+          return (
+            <li key={label}>
+              <a href={href} onClick={() => track(events[label])}
+                {...(!email && { target: '_blank', rel: 'noopener noreferrer' })}>
+                {label}
+              </a>
+              {label === 'Résumé' && (
+                <a href={href} download="Keshav-Goel-Resume.pdf" aria-label="Download résumé"
+                  title="Download résumé" onClick={() => track('resume-download')}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M7 1h2v6h3v2h-2v2H6V9H4V7h3zM1 11h2v2h10v-2h2v4H1z"/>
+                  </svg>
+                </a>
+              )}
+              {email && (
+                <button type="button" aria-label="Copy email" title="Copy email" onClick={() => copy(href.slice(7))}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M1 1h10v3H9V3H3v7h1v2H1zM5 5h10v10H5zM7 7v6h6V7z"/>
+                  </svg>
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {message && <p role="status">{message}</p>}
+    </nav>
+  );
+}
+
+export function TrainerProfile() {
+  const { reducedMotion } = usePreferences();
   return (
     <main className="trainer-screen" data-reduced-motion={reducedMotion}>
       <section className="trainer-card" aria-labelledby="trainer-card-title">
         <header className="trainer-card__header">
-          <h1 id="trainer-card-title">Trainer Card</h1>
-          <p>ID KESHAVGOEL787</p>
+          <span id="trainer-card-title">Trainer Card</span>
+          <span>ID KESHAVGOEL787</span>
         </header>
-
         <div className="trainer-card__body">
-          <dl className="trainer-card__fields">
-            <div>
-              <dt>Name</dt>
-              <dd>
-                <h2>{trainerProfile.name}</h2>
-              </dd>
-            </div>
-            <div>
-              <dt>School</dt>
-              <dd>{trainerProfile.school}</dd>
-            </div>
-            <div>
-              <dt>Graduation</dt>
-              <dd>{trainerProfile.graduation}</dd>
-            </div>
-            <div>
-              <dt>Major</dt>
-              <dd>{trainerProfile.major}</dd>
-            </div>
-            <div>
-              <dt>Current Location</dt>
-              <dd>{trainerProfile.hometown}</dd>
-            </div>
-          </dl>
-
+          <div className="trainer-card__intro">
+            <h1>{profile.name}</h1>
+            <p>Software Engineering &amp; Data Science</p>
+          </div>
+          <p className="trainer-card__history">Previously at AWS, DraftKings and Johnson &amp; Johnson</p>
+          <div className="trainer-card__fields">
+            <span>{profile.school}</span><span>{profile.major}</span>
+            <span>{profile.graduation}</span><span>{profile.hometown}</span>
+          </div>
           <div className="trainer-card__walk-viewport">
-            <TrainerWalkScene
-              trainerSrc="/trainer-walk.png"
-              label="Keshav walking"
-            />
+            <TrainerWalkScene trainerSrc="/trainer-walk.png" label="Keshav walking" />
           </div>
         </div>
-
-        <nav aria-label="Professional links">
-          <ul>
-            {trainerProfile.links.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...(!link.href.startsWith('mailto:') && {
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                  })}
-                >
-                  <span className="trainer-card__link-icon" aria-hidden="true">
-                    {professionalLinkIcons[link.label] ?? '↗'}
-                  </span>
-                  <span>{link.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <ProfessionalLinks />
       </section>
-
       <CareerPC />
     </main>
   );

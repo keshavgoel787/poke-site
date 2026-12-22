@@ -210,28 +210,11 @@ describe('handheld reference visual system', () => {
     );
   });
 
-  it('locks the site to one viewport and reserves overflow for dialogs', () => {
-    expect(declarationsFor('html:root')).toMatch(/height:\s*100dvh;/);
-    expect(declarationsFor('html:root')).toMatch(/overflow:\s*hidden;/);
-    expect(declarationsFor('body')).toMatch(/height:\s*100dvh;/);
-    expect(declarationsFor('body')).toMatch(/overflow:\s*hidden;/);
-    expect(declarationsFor('#root')).toMatch(/height:\s*100dvh;/);
-    expect(declarationsFor('#root')).toMatch(/overflow:\s*hidden;/);
-    expect(declarationsFor('dialog.pokedex-entry[open]')).toMatch(
-      /max-height:\s*calc\(100dvh - 1rem\);/,
-    );
-    expect(declarationsFor('dialog.pokedex-entry[open]')).toMatch(
-      /overflow:\s*auto;/,
-    );
-  });
-
-  it('allows vertical document scrolling below the large desktop breakpoint', () => {
-    expect(globalStyles).toMatch(
-      /@media \(max-width: 89\.999rem\), \(max-height: 56\.249rem\)\s*{[\s\S]*?html:root,\s*body\s*{[^}]*height: auto;[^}]*min-height: 100dvh;[^}]*overflow-x: hidden;[^}]*overflow-y: auto;/,
-    );
-    expect(globalStyles).toMatch(
-      /@media \(max-width: 89\.999rem\), \(max-height: 56\.249rem\)[\s\S]*?#root\s*{[^}]*height: auto;[^}]*min-height: 100dvh;[^}]*overflow: visible;/,
-    );
+  it('lets long pages grow with the content at all sizes', () => {
+    for (const target of ['html:root', 'body', '#root', '.trainer-screen']) {
+      expect(declarationsFor(target)).not.toMatch(/overflow: hidden|(?:^|\s)height: 100dvh/);
+    }
+    expect(declarationsFor('.trainer-screen')).not.toContain('grid-template-rows');
   });
 
   it('defines the exact approved shared palette and pixel border', () => {
@@ -283,7 +266,6 @@ describe('handheld reference visual system', () => {
 
   it('styles the unified Trainer Card and embedded career PC', () => {
     expect(declarationsFor('.trainer-card')).toContain('#f3df28');
-    expect(declarationsFor('.trainer-card__fields > div')).toContain('background: transparent');
     expect(declarationsFor('.trainer-card__walk-viewport')).toContain('border-radius: 50%');
     expect(globalStyles).toMatch(
       /\.trainer-screen\s*{[^}]*display: grid;[^}]*gap:/,
@@ -293,29 +275,11 @@ describe('handheld reference visual system', () => {
     );
     expect(declarationsFor('.career-pc__header')).toContain('#f3df28');
     expect(declarationsFor('dialog.pokedex-entry[open]')).toContain('#fffbd8');
-    expect(globalStyles).not.toMatch(/\.trainer-roster-card\s*{/);
-    expect(globalStyles).toMatch(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)\s*{[\s\S]*?\.trainer-screen\s*{[^}]*height: auto;[^}]*grid-template-rows: minmax\(0, 22\.25rem\) auto;/,
-    );
-    expect(globalStyles).toMatch(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)[\s\S]*?\.career-pc[^}]*min-height: 0;/,
-    );
-    expect(globalStyles).toMatch(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)[\s\S]*?\.career-pc [^{]*ul\.party-grid\s*{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
-    );
-    expect(globalStyles).toMatch(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)[\s\S]*?\.career-pc [^{]*button\s*,[\s\S]*?\.party-card--informational\s*{[^}]*min-height: 0;[^}]*height: 6\.75rem;/,
-    );
-    expect(globalStyles).toMatch(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)[\s\S]*?\.trainer-card__fields dt\s*{[^}]*padding-left: 1\.25rem;/,
-    );
+    expect(declarationsFor('.trainer-card nav a')).toContain('color: var(--ink)');
   });
 
   it('fits two published roster tabs and keeps informational cards non-interactive', () => {
     expect(globalStyles).not.toMatch(/nav\[aria-label=/);
-    expect(
-      Array.from(globalStyles.matchAll(/\.career-pc > \.career-pc__roster-nav\s*\{/g)),
-    ).toHaveLength(3);
     expect(globalStyles).toMatch(
       /\.career-pc > \.career-pc__roster-nav\s*{[^}]*padding: 0\.55rem 0\.55rem 0;/,
     );
@@ -329,92 +293,6 @@ describe('handheld reference visual system', () => {
     expect(globalStyles).toMatch(
       /\.party-card--informational[\s\S]*cursor:\s*default/,
     );
-  });
-
-  it('allocates enough desktop height to keep Trainer Card links inside the clipped card', () => {
-    const desktopTrainerTrack = globalStyles.match(
-      /@media \(min-width: 90rem\) and \(min-height: 56\.25rem\)[\s\S]*?\.trainer-screen\s*{[^}]*grid-template-rows: minmax\(0, ([\d.]+)rem\) auto;/,
-    );
-
-    expect(desktopTrainerTrack).not.toBeNull();
-    expect(Number(desktopTrainerTrack?.[1])).toBeGreaterThanOrEqual(22.25);
-  });
-
-  it('compacts laptop-height desktops with targeted rules instead of scaling the interface', () => {
-    const compactDesktopStart = globalStyles.indexOf(
-      '@media (min-width: 64rem) and (max-height: 56.25rem)',
-    );
-
-    expect(compactDesktopStart).not.toBe(-1);
-
-    const nextMediaStart = globalStyles.indexOf('@media', compactDesktopStart + 1);
-    const compactDesktopStyles = globalStyles.slice(
-      compactDesktopStart,
-      nextMediaStart === -1 ? undefined : nextMediaStart,
-    );
-
-    expect(compactDesktopStyles).toMatch(/#root\s*{[^}]*padding: 0\.5rem;/);
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-screen\s*{[^}]*height: auto;[^}]*grid-template-rows: minmax\(0, 19\.5rem\) auto;[^}]*align-content: start;[^}]*gap: 0\.4rem;/,
-    );
-    expect(compactDesktopStyles).not.toContain(
-      'grid-template-rows: minmax(0, 19.5rem) minmax(0, 1fr)',
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card\s*{[^}]*padding: 0\.5rem 0\.75rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__header > h1\s*{[^}]*margin: 0;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__body\s*{[^}]*gap: 0\.5rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__fields\s*{[^}]*gap: 0\.2rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__fields dt,\s*\.trainer-card__fields dd\s*{[^}]*padding: 0\.18rem 0\.4rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__fields dt\s*{[^}]*padding-left: 1\.25rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card__walk-viewport\s*{[^}]*width: min\(100%, 10rem\);/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.trainer-card nav\s*{[^}]*margin-top: 0;[^}]*padding: 0\.2rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc__header > h2\s*{[^}]*padding: 0\.3rem 0\.6rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc > \.career-pc__roster-nav\s*{[^}]*padding: 0\.2rem 0\.3rem 0;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\[role="tablist"\]\s*{[^}]*gap: 0\.2rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\[role="tablist"\] \[role="tab"\]\s*{[^}]*padding: 0\.2rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc > \[role="tabpanel"\]\s*{[^}]*padding: 0\.3rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc > \[role="tabpanel"\] > ul\.party-grid\s*{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*gap: 0\.25rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc > \[role="tabpanel"\] > ul\.party-grid\s*{[^}]*grid-template-rows: none;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc > \[role="tabpanel"\] > ul\.party-grid button\s*,[\s\S]*?\.party-card--informational\s*{[^}]*min-height: 6rem;[^}]*padding: 0\.3rem;/,
-    );
-    expect(compactDesktopStyles).toMatch(
-      /\.career-pc \.pixel-sprite\s*{[^}]*width: 3\.75rem;[^}]*height: 3\.75rem;/,
-    );
-    expect(compactDesktopStyles).not.toMatch(
-      /transform:[^;{}]*scale(?:X|Y)?\s*\(/,
-    );
-    expect(compactDesktopStyles).not.toMatch(/\bzoom\s*:/);
   });
 
   it('keeps the trainer-only scene proportional, centered, pixelated, and facing right', () => {
@@ -461,7 +339,7 @@ describe('handheld reference visual system', () => {
 
   it('uses dark readable text throughout the shared DS palette', () => {
     expect(globalStyles).toMatch(
-      /\.trainer-card__header\s*>\s*h1\s*{[^}]*color: var\(--ink\);/,
+      /\.trainer-card h1\s*{[^}]*color: var\(--ink\);/,
     );
     expect(globalStyles).toMatch(
       /\.career-pc__header\s*>\s*h2\s*{[^}]*background: #71b9ee;[^}]*color: var\(--ink\);/,

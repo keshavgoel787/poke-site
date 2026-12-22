@@ -31,7 +31,7 @@ function renderApp(path: string) {
 it('renders the Trainer Card and Experience roster together on the root route', () => {
   renderApp('/');
 
-  expect(screen.getByRole('heading', { name: 'Trainer Card' })).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Trainer Card' })).toBeVisible();
   expect(screen.getByRole('heading', { name: "Keshav's Pokémon" })).toBeVisible();
   expect(screen.getByRole('tab', { name: 'Experience' })).toHaveAttribute(
     'aria-selected',
@@ -58,7 +58,7 @@ it('keeps the Trainer Card content on the root route', () => {
   expect(screen.getByText('Data Science')).toBeVisible();
   expect(screen.getByText('Boston, MA')).toBeVisible();
   expect(screen.getByRole('img', { name: 'Keshav walking' })).toBeVisible();
-  expect(screen.getByRole('link', { name: /résumé/i })).toHaveAttribute('href', '/resume.pdf');
+  expect(screen.getByRole('link', { name: /^résumé$/i })).toHaveAttribute('href', '/resume.pdf');
   expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
     'href',
     'https://github.com/keshavgoel787',
@@ -78,7 +78,7 @@ it('reconstructs the DraftKings dialog from its direct route', () => {
 
   const dialog = screen.getByRole('dialog', { name: 'DraftKings details' });
 
-  expect(screen.getByRole('heading', { name: 'Trainer Card', hidden: true })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Trainer Card', hidden: true })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: "Keshav's Pokémon", hidden: true })).toBeInTheDocument();
   expect(screen.getByTestId('current-route')).toHaveTextContent(
     '/pokemon/experience/draftkings',
@@ -96,7 +96,7 @@ it('reconstructs the Remetra dialog from its direct route', () => {
 
   const dialog = screen.getByRole('dialog', { name: 'Remetra details' });
 
-  expect(screen.getByRole('heading', { name: 'Trainer Card', hidden: true })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Trainer Card', hidden: true })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: "Keshav's Pokémon", hidden: true })).toBeInTheDocument();
   expect(screen.getByRole('tab', { name: 'Projects' })).toHaveAttribute(
     'aria-selected',
@@ -137,5 +137,5 @@ it('redirects a catch-all route to the Trainer Card', () => {
   renderApp('/not-a-route');
 
   expect(screen.getByTestId('current-route')).toHaveTextContent('/');
-  expect(screen.getByRole('heading', { name: 'Trainer Card' })).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Trainer Card' })).toBeVisible();
 });
