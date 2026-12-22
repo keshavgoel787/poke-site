@@ -2,12 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { track } from '../analytics/track';
 import { BackgroundMusic } from './BackgroundMusic';
 
-type MusicControlProps = {
-  enabled: boolean;
-  setEnabled: (enabled: boolean) => void;
-};
-
-export function MusicControl({ enabled, setEnabled }: MusicControlProps) {
+export function useMusicControl(enabled: boolean, setEnabled: (enabled: boolean) => void) {
   const [status, setStatus] = useState<'ready' | 'waiting' | 'failed'>('ready');
   const requested = useRef(false);
   const active = enabled && status === 'ready';
@@ -21,9 +16,15 @@ export function MusicControl({ enabled, setEnabled }: MusicControlProps) {
     setStatus(waitingForClick ? 'waiting' : 'failed');
   }, []);
 
-  return (
-    <div className="music-control">
-      <BackgroundMusic enabled={enabled && status !== 'failed'} onPlaybackError={onPlaybackError} onPlaying={onPlaying} />
+  return {
+    audio: (
+      <BackgroundMusic
+        enabled={enabled && status !== 'failed'}
+        onPlaybackError={onPlaybackError}
+        onPlaying={onPlaying}
+      />
+    ),
+    button: (
       <button
         type="button"
         aria-label={active ? 'Pause background music' : 'Play background music'}
@@ -37,6 +38,6 @@ export function MusicControl({ enabled, setEnabled }: MusicControlProps) {
         <span aria-hidden="true">{active ? 'Ⅱ' : '▶'}</span>
         Music
       </button>
-    </div>
-  );
+    ),
+  };
 }

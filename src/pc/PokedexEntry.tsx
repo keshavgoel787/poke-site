@@ -1,5 +1,5 @@
 import { track } from '../analytics/track';
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import type { CareerEntry } from '../data/portfolioData';
 import { PixelSprite } from './PixelSprite';
 import { ProjectPreview } from './ProjectPreview';
@@ -7,12 +7,13 @@ import { ProjectPreview } from './ProjectPreview';
 type PokedexEntryProps = {
   entry: CareerEntry;
   onStep?: (delta: -1 | 1) => void;
+  musicButton?: ReactNode;
   onClose: () => void;
 };
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
+export function PokedexEntry({ entry, onClose, onStep, musicButton }: PokedexEntryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -149,6 +150,7 @@ export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
       {onStep && (
         <footer>
           <button type="button" onClick={() => onStep(-1)}>Previous</button>
+          {musicButton}
           <button type="button" onClick={() => onStep(1)}>Next</button>
         </footer>
       )}

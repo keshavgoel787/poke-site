@@ -771,6 +771,18 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   text-decoration: none;
 }
 .pokedex-entry footer button { flex: 1; }
+.pokedex-entry footer button[aria-pressed] {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 0.35rem;
+  background: #fffbd8;
+}
+.pokedex-entry footer button[aria-pressed="true"] { background: var(--panel-cyan); }
+@media (max-width: 24rem) {
+  .pokedex-entry footer { gap: 0.35rem; padding-inline: 0.45rem; }
+  .pokedex-entry footer button { padding-inline: 0.25rem; }
+}
 .project-actions {
   display: flex;
   flex-wrap: wrap;

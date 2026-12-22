@@ -6,6 +6,7 @@ export const backgroundTrack = {
   creatorUrl: 'https://www.youtube.com/@NewBrawlgamemusic2',
   sourceUrl: 'https://www.youtube.com/watch?v=zRGCzCn5azI&t=1s',
   audioUrl: 'https://d2y16y8vzs5mvx.cloudfront.net/music/littleroot.mp3',
+  loopUrl: '/audio/littleroot-loop.mp3',
 } as const;
 
 type BackgroundMusicProps = {
@@ -22,6 +23,17 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
     const audio = audioRef.current!;
     let request = 0;
     let waitingForClick = false;
+    const tryOriginal = () => {
+      if (!enabled || audio.getAttribute('src') !== backgroundTrack.loopUrl) return false;
+      audio.src = backgroundTrack.audioUrl;
+      void syncPlayback();
+      return true;
+    };
+    const handleMediaError = () => {
+      if (!enabled || tryOriginal()) return;
+      request++;
+      onPlaybackError?.(false);
+    };
     const retryOnClick = () => {
       waitingForClick = false;
       // Call play inside the gesture, before navigation or other click handlers.
@@ -35,12 +47,13 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
       }
 
       if (waitingForClick) return;
-      if (!audio.hasAttribute('src')) audio.src = backgroundTrack.audioUrl;
+      if (!audio.hasAttribute('src')) audio.src = backgroundTrack.loopUrl;
       audio.volume = 0.18;
       try {
         await audio.play();
       } catch (error) {
         if (request !== current) return;
+        if (error instanceof DOMException && error.name === 'NotSupportedError' && tryOriginal()) return;
         waitingForClick = initialAutoplay.current && error instanceof DOMException && error.name === 'NotAllowedError';
         initialAutoplay.current = false;
         if (waitingForClick) {
@@ -55,10 +68,12 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
       }
     };
 
+    audio.addEventListener('error', handleMediaError);
     void syncPlayback();
     document.addEventListener('visibilitychange', syncPlayback);
     return () => {
       request++;
+      audio.removeEventListener('error', handleMediaError);
       document.removeEventListener('click', retryOnClick, true);
       document.removeEventListener('visibilitychange', syncPlayback);
       audio.pause();

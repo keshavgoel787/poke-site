@@ -2,7 +2,7 @@ import { track } from '../analytics/track';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { playBleep } from '../audio/playBleep';
-import { MusicControl } from '../audio/MusicControl';
+import { useMusicControl } from '../audio/MusicControl';
 import { getRoster, publishedRosterTabs } from '../data/portfolioData';
 import { pokemonPath, resolvePokemonRoute } from '../navigation/routes';
 import { CreatureGrid } from './CreatureGrid';
@@ -34,6 +34,7 @@ export function CareerPC() {
     musicEnabled,
     setMusicEnabled,
   } = usePreferences();
+  const music = useMusicControl(musicEnabled, setMusicEnabled);
 
   const playEnabledBleep = () => {
     if (soundEnabled) {
@@ -130,7 +131,7 @@ export function CareerPC() {
     <section className="career-pc" data-booting aria-labelledby="career-pc-title">
       <header className="career-pc__header">
         <h2 id="career-pc-title">Keshav&apos;s Pokémon</h2>
-        <MusicControl enabled={musicEnabled} setEnabled={setMusicEnabled} />
+        <div className="music-control">{music.audio}{music.button}</div>
         <button type="button" aria-label="SFX" aria-pressed={soundEnabled} onClick={toggleSound}>
           SFX
         </button>
@@ -180,7 +181,9 @@ export function CareerPC() {
           ariaLabel={interestsActive ? 'Interest entries' : 'Career entries'}
         />
       </section>
-      {selectedEntry ? <PokedexEntry entry={selectedEntry} onStep={stepEntry} onClose={closeEntry} /> : null}
+      {selectedEntry && (
+        <PokedexEntry entry={selectedEntry} onStep={stepEntry} onClose={closeEntry} musicButton={music.button} />
+      )}
     </section>
   );
 }

@@ -26,6 +26,7 @@ blocked, the first click or tap anywhere retries playback once. If playback
 still fails, select Play to try again. SFX start off. The controls remember
 separate choices and stay in the header unless there is room for Music in
 the bottom-left margin. Reduced motion uses still sprites.
+Each detail footer controls the same player, so switching entries keeps the track position.
 
 The ForgetMeNot portal preview comes from [the project repository](https://github.com/keshavgoel787/ForgetMeNot/blob/main/Patient_Portal.png).
 BreatheEasy shows the [original route screenshot](https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png).
@@ -67,5 +68,9 @@ Deployment and DNS changes, including changes for `keshavgoel.dev`, require expl
 user approval. This repository's verification workflow does not deploy or modify DNS.
 
 ## Music credit
+
+The site loops a 53.83-second edit of the credited track at 160 kbps.
+If the local recording fails to load, the player tries the original CloudFront file.
+Browser autoplay restrictions do not trigger that download.
 
 Background music: [Littleroot Town - Pokémon Omega Ruby & Alpha Sapphire Music Extended HD](https://www.youtube.com/watch?v=zRGCzCn5azI&t=1s), credited to [Craig Maywell Vlogs](https://www.youtube.com/@NewBrawlgamemusic2). Used with permission for non-commercial use.

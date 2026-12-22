@@ -303,6 +303,35 @@ describe('CareerPC', () => {
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
   });
 
+  it('shares one music player with the dialog and keeps it paused through Next and Close', async () => {
+    const user = userEvent.setup();
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    renderCareerPC('/pokemon/experience');
+    const audio = screen.getByTestId('background-music');
+    await user.click(screen.getByRole('button', { name: 'AWS' }));
+    const dialog = within(screen.getByRole('dialog'));
+    expect(screen.getAllByTestId('background-music')).toHaveLength(1);
+    await user.click(dialog.getByRole('button', { name: 'Pause background music' }));
+    await user.click(dialog.getByRole('button', { name: 'Next' }));
+    expect(dialog.getByRole('button', { name: 'Play background music' })).toBeVisible();
+    await user.click(dialog.getByRole('button', { name: 'Close' }));
+    expect(screen.getByRole('button', { name: 'Play background music' })).toBeVisible();
+    expect(screen.getByTestId('background-music')).toBe(audio);
+    expect(window.localStorage.getItem('career-pc:music')).toBe('off');
+    expect(play).toHaveBeenCalledOnce();
+  });
+
+  it('does not double play on a first click inside a direct-linked dialog', async () => {
+    const user = userEvent.setup();
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'));
+    renderCareerPC('/pokemon/projects/remetra');
+    const dialog = within(screen.getByRole('dialog'));
+    await user.click(await dialog.findByRole('button', { name: 'Play background music' }));
+    expect(dialog.getByRole('button', { name: 'Pause background music' })).toBeVisible();
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
   it('plays enabled sound only for user-initiated menu, tab, and grid actions', async () => {
     const user = userEvent.setup();
     const audio = installWorkingAudioContext();

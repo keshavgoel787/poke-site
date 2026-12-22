@@ -6,14 +6,14 @@ const play = vi.fn(() => Promise.resolve());
 const pause = vi.fn();
 
 beforeEach(() => {
-  play.mockClear();
+  play.mockReset().mockResolvedValue();
   pause.mockClear();
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(play);
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(pause);
   Object.defineProperty(document, 'hidden', { configurable: true, value: false });
 });
 
-it('renders the credited CloudFront track as a looping background audio element', () => {
+it('keeps the looping audio unloaded while disabled', () => {
   render(<BackgroundMusic enabled={false} />);
 
   const audio = screen.getByTestId('background-music');
@@ -29,7 +29,7 @@ it('plays only while sound is enabled and the page is visible', () => {
   expect(pause).toHaveBeenCalled();
 
   rerender(<BackgroundMusic enabled />);
-  expect(screen.getByTestId('background-music')).toHaveAttribute('src', backgroundTrack.audioUrl);
+  expect(screen.getByTestId('background-music')).toHaveAttribute('src', '/audio/littleroot-loop.mp3');
   expect(play).toHaveBeenCalledTimes(1);
 
   Object.defineProperty(document, 'hidden', { configurable: true, value: true });
@@ -47,18 +47,31 @@ it('removes the pending first-click retry when the player unmounts', async () =>
   const { unmount } = render(<BackgroundMusic enabled onPlaybackError={blocked} />);
 
   await waitFor(() => expect(blocked).toHaveBeenCalledWith(true));
+  expect(screen.getByTestId('background-music')).toHaveAttribute('src', '/audio/littleroot-loop.mp3');
   unmount();
   fireEvent.click(document.body);
   expect(play).toHaveBeenCalledOnce();
 });
 
-it('does not retry media failures on unrelated clicks', async () => {
+it('falls back to CloudFront only once for a failed local recording', async () => {
   const fail = vi.fn();
-  play.mockRejectedValueOnce(new DOMException('Unsupported audio', 'NotSupportedError'));
+  play.mockRejectedValue(new DOMException('Unsupported audio', 'NotSupportedError'));
   render(<BackgroundMusic enabled onPlaybackError={fail} />);
   await waitFor(() => expect(fail).toHaveBeenCalledWith(false));
+  expect(screen.getByTestId('background-music')).toHaveAttribute('src', backgroundTrack.audioUrl);
   fireEvent.click(document.body);
-  expect(play).toHaveBeenCalledOnce();
+  expect(play).toHaveBeenCalledTimes(2);
+});
+
+it('recovers from a streaming error during playback without replaying on Pause', async () => {
+  const { rerender } = render(<BackgroundMusic enabled />);
+  const audio = screen.getByTestId('background-music');
+  await waitFor(() => expect(audio).toHaveAttribute('src', '/audio/littleroot-loop.mp3'));
+  fireEvent.error(audio);
+  expect(audio).toHaveAttribute('src', backgroundTrack.audioUrl);
+  rerender(<BackgroundMusic enabled={false} />);
+  fireEvent.error(audio);
+  expect(play).toHaveBeenCalledTimes(2);
 });
 
 it('ignores stale playback errors after a newer request', async () => {
