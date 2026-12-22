@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
 import { TrainerProfile } from './TrainerProfile';
@@ -68,6 +68,31 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
 
   const trainerCard = screen.getByRole('region', { name: 'Trainer Card' });
   expect(trainerCard).toContainElement(screen.getByRole('navigation', { name: 'Professional links' }));
+});
+
+it('clears success two seconds after the latest copy but never clears the fallback address', async () => {
+  vi.useFakeTimers();
+  try {
+    userEvent.setup();
+    render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+    const copy = screen.getByRole('button', { name: 'Copy email' });
+    const clickCopy = () => act(async () => { copy.click(); });
+    await clickCopy();
+    act(() => vi.advanceTimersByTime(1000));
+    await clickCopy();
+    act(() => vi.advanceTimersByTime(1999));
+    expect(screen.getByRole('status')).toHaveTextContent(/copied/i);
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+    await clickCopy();
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denied'));
+    await clickCopy();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.getByRole('status')).toHaveTextContent('kgoel9657@gmail.com');
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it.each([true, false])('provides a usable address when clipboard success is %s', async (allowed) => {

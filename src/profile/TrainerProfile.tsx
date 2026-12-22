@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track, type PortfolioEvent } from '../analytics/track';
 import { trainerProfile as profile } from '../data/portfolioData';
 import { CareerPC } from '../pc/CareerPC';
@@ -10,14 +10,23 @@ const events: Record<string, PortfolioEvent> = {
 };
 
 function ProfessionalLinks() {
-  const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState<{ text: string; copied: boolean } | null>(null);
+  const lastCopy = useRef(0);
+
+  useEffect(() => {
+    if (!feedback?.copied) return;
+    const timer = window.setTimeout(() => setFeedback(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
+
   const copy = async (address: string) => {
+    const attempt = ++lastCopy.current;
     try {
       await navigator.clipboard.writeText(address);
-      setMessage('Email copied!');
+      if (attempt === lastCopy.current) setFeedback({ text: 'Email copied!', copied: true });
       track('email-copy');
     } catch {
-      setMessage(address);
+      if (attempt === lastCopy.current) setFeedback({ text: address, copied: false });
     }
   };
 
@@ -51,7 +60,7 @@ function ProfessionalLinks() {
           );
         })}
       </ul>
-      {message && <p role="status">{message}</p>}
+      {feedback && <p role="status">{feedback.text}</p>}
     </nav>
   );
 }
