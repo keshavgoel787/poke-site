@@ -206,3 +206,10 @@ it('surfaces outcomes for every published entry and repositories for projects', 
     'https://github.com/Joeweh/BreatheEasy',
   ]);
 });
+
+it('explains each project contribution beyond the award or usage count', () => {
+  const projects = getRoster('projects')!.entries;
+  expect(projects[0].context).toMatch(/six clinical guides/i);
+  expect(projects[1].context).toMatch(/Snowflake/i);
+  expect(projects[2].context).toMatch(/distance.*time/i);
+});

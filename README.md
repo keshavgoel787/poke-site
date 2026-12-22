@@ -4,7 +4,7 @@ A Pokémon PC-inspired portfolio built with React, TypeScript, and Vite.
 
 ## Experience
 
-The portfolio has a three-screen flow:
+The portfolio has two panels and a shareable detail view:
 
 1. The **Trainer Card** introduces Keshav, shows the chibi trainer scene, links to the
    résumé and professional profiles, and provides a separate **Keshav's Pokémon** card.
@@ -12,11 +12,26 @@ The portfolio has a three-screen flow:
    DraftKings, ProcureMate AI, Johnson & Johnson, and WPS Data Lab; **Projects** lists
    Remetra, ForgetMeNot, and BreatheEasy.
 3. Selecting any roster card opens its route-driven Pokédex-style detail dialog. A
-   detail can also be opened directly at `/pokemon/:tab/:entryId`.
+   detail can also be opened directly at `/pokemon/:tab/:entryId`. Previous and Next stay in the current roster. Back returns to the original card.
 
 The published résumé at `public/resume.pdf` is sourced from the updated
 `/Users/keshavgoel/Downloads/Keshav Goel Resumes/KeshavGoelResume_Updated.pdf`
 file and is checked byte-for-byte as part of release verification.
+
+Open or download the résumé from the Trainer Card. Email opens a mail client;
+Copy email also works without one and shows the address if copying is blocked.
+Tab moves between cards and arrow keys follow the grid. Escape closes details.
+Music and SFX start off, remember separate choices, and stay in the header
+unless there is room for Music in the bottom-left margin. Reduced motion
+uses still sprites.
+
+The ForgetMeNot portal preview comes from [the project repository](https://github.com/keshavgoel787/ForgetMeNot/blob/main/Patient_Portal.png).
+BreatheEasy links to the original route screenshot. Remetra links to its source.
+
+Vercel Analytics and Umami record page views. Optional Umami events cover
+résumé opens/downloads, GitHub, LinkedIn, email clicks/copies, entry opens,
+project repositories and successful user-initiated music playback. The only
+custom event property is the public roster entry ID. No clipboard data is sent.
 
 ## Local development
 
