@@ -18,6 +18,7 @@ type BackgroundMusicProps = {
 export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const initialAutoplay = useRef(enabled);
+  const sourcesExhausted = useRef(false);
 
   useEffect(() => {
     const audio = audioRef.current!;
@@ -31,6 +32,7 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
     };
     const handleMediaError = () => {
       if (!enabled || tryOriginal()) return;
+      sourcesExhausted.current = true;
       request++;
       onPlaybackError?.(false);
     };
@@ -47,13 +49,19 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
       }
 
       if (waitingForClick) return;
-      if (!audio.hasAttribute('src')) audio.src = backgroundTrack.loopUrl;
+      if (!audio.hasAttribute('src') || sourcesExhausted.current) {
+        sourcesExhausted.current = false;
+        audio.src = backgroundTrack.loopUrl;
+      }
       audio.volume = 0.18;
       try {
         await audio.play();
       } catch (error) {
         if (request !== current) return;
-        if (error instanceof DOMException && error.name === 'NotSupportedError' && tryOriginal()) return;
+        if (error instanceof DOMException && error.name === 'NotSupportedError') {
+          handleMediaError();
+          return;
+        }
         waitingForClick = initialAutoplay.current && error instanceof DOMException && error.name === 'NotAllowedError';
         initialAutoplay.current = false;
         if (waitingForClick) {

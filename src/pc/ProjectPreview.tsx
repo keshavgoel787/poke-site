@@ -32,7 +32,7 @@ export function ProjectPreview({ entry }: { entry: CareerEntry }) {
   return (
     <figure className="project-preview" aria-label={creatureName + ' preview'}>
       <a href={media.src} target="_blank" rel="noopener noreferrer"
-        aria-label={'Open full-size ' + creatureName + ' screenshot'}>
+        aria-label={'View full size: ' + creatureName + ' screenshot'}>
         <img src={media.src} alt={media.alt} loading="lazy" onError={() => setFailed(true)} />
         <span>View full size ↗</span>
       </a>

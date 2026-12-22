@@ -321,6 +321,23 @@ describe('CareerPC', () => {
     expect(play).toHaveBeenCalledOnce();
   });
 
+  it('starts fresh on manual Play after both recordings fail', async () => {
+    const user = userEvent.setup();
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    renderCareerPC('/pokemon/experience');
+    const audio = screen.getByTestId('background-music');
+    fireEvent.error(audio);
+    expect(audio.getAttribute('src')).toContain('cloudfront.net');
+    fireEvent.error(audio);
+    expect(play).toHaveBeenCalledTimes(2);
+    await user.click(screen.getByRole('button', { name: 'Play background music' }));
+    expect(audio).toHaveAttribute('src', '/audio/littleroot-loop.mp3');
+    expect(play).toHaveBeenCalledTimes(3);
+    fireEvent.error(audio);
+    expect(audio.getAttribute('src')).toContain('cloudfront.net');
+    expect(play).toHaveBeenCalledTimes(4);
+  });
+
   it('does not double play on a first click inside a direct-linked dialog', async () => {
     const user = userEvent.setup();
     const play = vi.mocked(HTMLMediaElement.prototype.play);

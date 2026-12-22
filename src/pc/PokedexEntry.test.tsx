@@ -53,6 +53,7 @@ describe('PokedexEntry', () => {
       expect(preview).toHaveTextContent(/meal.*symptom.*insights/i);
     } else {
       const image = within(preview).getByRole('img');
+      expect(within(preview).getByRole('link')).toHaveAccessibleName(/^View full size/i);
       fireEvent.error(image);
       expect(image).not.toBeInTheDocument();
       expect(source).toBeVisible();
