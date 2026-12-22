@@ -119,7 +119,6 @@ describe('CareerPC', () => {
     expect(screen.queryByText('VDart')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'AWS' })).toBeVisible();
     expect(screen.getAllByRole('listitem', { name: /move:/i }).length).toBeGreaterThan(0);
-    expect(screen.getByTestId('background-music')).not.toHaveAttribute('src');
   });
 
   it('presents each party member with curated metadata and a result', async () => {
@@ -186,9 +185,28 @@ describe('CareerPC', () => {
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
 
+  it('starts music on first visit without logging a manual play and remembers Pause', async () => {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    vi.stubGlobal('umami', { track: send });
+    const page = renderCareerPC('/pokemon/experience');
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'SFX' })).toHaveAttribute('aria-pressed', 'false');
+    await user.click(screen.getByRole('button', { name: 'Pause background music' }));
+    expect(send).not.toHaveBeenCalledWith('music-play');
+    page.unmount();
+
+    renderCareerPC('/pokemon/projects');
+    expect(screen.getByTestId('background-music')).not.toHaveAttribute('src');
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Play background music' })).toBeVisible();
+    vi.unstubAllGlobals();
+  });
+
   it('keeps SFX separate from the bottom-left music control', async () => {
     const user = userEvent.setup();
     const audio = installWorkingAudioContext();
+    window.localStorage.setItem('career-pc:music', 'off');
     renderCareerPC('/pokemon/experience');
     const sound = screen.getByRole('button', { name: 'SFX' });
     const music = screen.getByRole('button', { name: 'Play background music' });
@@ -232,14 +250,16 @@ describe('CareerPC', () => {
     vi.unstubAllGlobals();
   });
 
-  it('keeps both audio controls in the header and resets Play on rejection', async () => {
+  it('offers one-click manual playback in the header after blocked autoplay', async () => {
     const user = userEvent.setup();
-    vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValueOnce(new Error('Blocked'));
+    vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'));
     renderCareerPC('/pokemon/experience');
-    const music = screen.getByRole('button', {name: 'Play background music'});
+    const music = await screen.findByRole('button', {name: 'Play background music'});
     expect(music.closest('header')).toContainElement(screen.getByRole('button', {name: 'SFX'}));
+    expect(window.localStorage.getItem('career-pc:music')).toBeNull();
     await user.click(music);
-    expect(music).toHaveAccessibleName('Play background music');
+    expect(music).toHaveAccessibleName('Pause background music');
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
   });
 
   it('plays enabled sound only for user-initiated menu, tab, and grid actions', async () => {

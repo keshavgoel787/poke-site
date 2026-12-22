@@ -21,9 +21,10 @@ file and is checked byte-for-byte as part of release verification.
 Open or download the résumé from the Trainer Card. Email opens a mail client;
 Copy email also works without one and shows the address if copying is blocked.
 Tab moves between cards and arrow keys follow the grid. Escape closes details.
-Music and SFX start off, remember separate choices, and stay in the header
-unless there is room for Music in the bottom-left margin. Reduced motion
-uses still sprites.
+Music starts automatically when the browser allows it. If autoplay is
+blocked, select Play to start the track. SFX start off. The controls remember
+separate choices and stay in the header unless there is room for Music in
+the bottom-left margin. Reduced motion uses still sprites.
 
 The ForgetMeNot portal preview comes from [the project repository](https://github.com/keshavgoel787/ForgetMeNot/blob/main/Patient_Portal.png).
 BreatheEasy links to the original route screenshot. Remetra links to its source.
