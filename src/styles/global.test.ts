@@ -183,9 +183,7 @@ describe('handheld reference visual system', () => {
       );
     }
     expect(declarationsFor('.party-card__name')).not.toContain('text-shadow');
-    expect(globalStyles).toMatch(
-      /\.party-card__metadata\s*{[^}]*font-size: clamp\(0\.7rem, 2\.5vw, 0\.82rem\);/,
-    );
+    expect(declarationsFor('.party-card__metadata')).toContain('font-size: 0.94rem');
     expect(
       declarationsFor('dialog.pokedex-entry > .pokedex-entry__highlight'),
     ).toMatch(/line-height:\s*(?:1\.[2-9]|[2-9](?:\.\d+)?);/);
@@ -345,7 +343,7 @@ describe('handheld reference visual system', () => {
       /\.career-pc__header\s*>\s*h2\s*{[^}]*background: #71b9ee;[^}]*color: var\(--ink\);/,
     );
     expect(globalStyles).toMatch(
-      /ul\.party-grid\s*button\s*,[\s\S]*?\.party-card--informational\s*{[^}]*background: #d9c94b;[^}]*color: var\(--ink\);/,
+      /\.party-grid button\s*,[\s\S]*?\.party-card--informational\s*{[^}]*background: #d9c94b;[^}]*color: var\(--ink\);/,
     );
     expect(globalStyles).toMatch(
       /\.party-card__name\s*{[^}]*color: var\(--ink\);/,
@@ -355,27 +353,10 @@ describe('handheld reference visual system', () => {
     );
   });
 
-  it('keeps concise metadata rows from overriding the compact completion indicator', () => {
-    const metadataRule = globalStyles.match(
-      /([^{}]*\.party-card__organization[^{}]*)\{([^{}]*background: #fffbd8;[^{}]*)\}/,
-    );
-    const completionRule = globalStyles.match(
-      /\.party-card__completion\s*\{([^}]*)\}/,
-    );
-
-    expect(metadataRule).not.toBeNull();
-    expect(metadataRule?.[1]).toContain('.party-card__organization');
-    expect(metadataRule?.[1]).toContain('.party-card__role');
-    expect(metadataRule?.[1]).toContain('.party-card__metadata');
-    expect(metadataRule?.[1]).not.toContain('.party-card__category');
-    expect(metadataRule?.[2]).toMatch(/overflow:\s*hidden;/);
-    expect(metadataRule?.[2]).toMatch(/text-overflow:\s*ellipsis;/);
-    expect(metadataRule?.[2]).toMatch(/white-space:\s*nowrap;/);
-    expect(metadataRule?.[1]).not.toContain('.party-card__completion');
-    expect(completionRule?.[1]).toMatch(/position:\s*absolute;/);
-    expect(completionRule?.[1]).toMatch(/color:\s*#398aca;/);
-    expect(completionRule?.[1]).toMatch(/font-size:\s*0\.65rem;/);
-    expect(completionRule?.[1]).toMatch(/line-height:\s*1;/);
+  it('wraps results and gives roster sprites a separate track', () => {
+    expect(declarationsFor('.party-card__copy')).toContain('overflow-wrap: anywhere');
+    expect(declarationsFor('.party-grid button')).toContain('minmax(0, 1fr)');
+    expect(declarationsFor('.party-card__result')).toContain('background: #fffbd8');
   });
 
   it('gives sprite fallbacks a stable high-contrast backplate on every surface', () => {

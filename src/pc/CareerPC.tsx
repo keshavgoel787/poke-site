@@ -28,14 +28,12 @@ export function CareerPC() {
     ? undefined
     : box.entries.find((entry) => entry.id === localSelectedEntryId);
   const selectedEntry = interestsActive ? undefined : routeSelectedEntry ?? localSelectedEntry;
-  const selectedCardId = interestsActive ? undefined : selectedEntry?.id ?? box.entries[0].id;
   const recoveryState = location.state as RecoveryLocationState | null;
   const showRecoveryMessage =
     resolvedRoute.recovered || recoveryState?.pokemonRouteRecovered === true;
   const [focusedBoxId, setFocusedBoxId] = useState(box.id);
   const boxTabRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const boxPanelRef = useRef<HTMLElement>(null);
-  const launchingCardRef = useRef<HTMLButtonElement | null>(null);
   const launchingEntryIdRef = useRef<string | null>(null);
   const previousEntryIdRef = useRef(selectedEntry?.id);
   const {
@@ -98,28 +96,11 @@ export function CareerPC() {
       return;
     }
 
-    const expectedDescriptionId = `party-card-${previousEntryId}-completion`;
-    const launchingCard = launchingCardRef.current;
-    const card =
-      launchingCard?.isConnected &&
-      launchingCard.getAttribute('aria-describedby') === expectedDescriptionId
-        ? launchingCard
-        : Array.from(boxPanelRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
-            (button) => button.getAttribute('aria-describedby') === expectedDescriptionId,
-          );
-
-    card?.focus({ preventScroll: true });
+    document.getElementById(`entry-${previousEntryId}`)?.focus({ preventScroll: true });
     launchingEntryIdRef.current = null;
-    launchingCardRef.current = null;
   }, [selectedEntry?.id]);
 
   const selectEntry = (selectedId: string) => {
-    const expectedDescriptionId = `party-card-${selectedId}-completion`;
-    launchingEntryIdRef.current = selectedId;
-    launchingCardRef.current =
-      Array.from(boxPanelRef.current?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
-        (button) => button.getAttribute('aria-describedby') === expectedDescriptionId,
-      ) ?? null;
     playEnabledBleep();
     setLocalSelectedEntryId(selectedId);
   };
@@ -216,7 +197,6 @@ export function CareerPC() {
       >
         <CreatureGrid
           entries={box.entries}
-          selectedId={interestsActive ? undefined : selectedCardId}
           onSelect={interestsActive ? undefined : selectEntry}
           interactive={!interestsActive}
           ariaLabel={interestsActive ? 'Interest entries' : 'Career entries'}

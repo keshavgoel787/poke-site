@@ -12,6 +12,9 @@ export type CareerEntry = {
   dates?: string;
   location?: string;
   highlight: string;
+  result?: string;
+  award?: 'gold' | 'silver';
+  media?: { src: string; alt: string };
   professionalType: string;
   moves: ProfessionalMove[];
   spriteId: string;
@@ -62,6 +65,7 @@ export const rosterTabs: Roster[] = [
           'TypeScript CDK',
           'IAM / CloudWatch',
         ),
+        result: 'Cut security review from 4 weeks to 2 hours per ticket.',
         spriteId: 'amazon',
       },
       {
@@ -83,6 +87,7 @@ export const rosterTabs: Roster[] = [
           'Kubernetes / Flux',
           'Terraform / Datadog',
         ),
+        result: 'Saved 20 hours a week on cloud cost analysis.',
         spriteId: 'draftkings',
       },
       {
@@ -98,6 +103,7 @@ export const rosterTabs: Roster[] = [
           'Built a computer vision system across 20+ dental offices, eliminating 15+ hours per week of manual work per office.',
         professionalType: 'Computer Vision',
         moves: moves('Node.js', 'S3', 'Vercel', 'Roboflow', 'Claude API'),
+        result: 'Automated inventory at 20+ dental offices.',
         spriteId: 'procuremateai',
       },
       {
@@ -113,6 +119,7 @@ export const rosterTabs: Roster[] = [
           'Built Node.js Slack microservices delivering trial data on demand, eliminating 15 hours per week of manual exports.',
         professionalType: 'AI/ML Engineering',
         moves: moves('Node.js', 'Microsoft Graph', 'SharePoint', 'Kubernetes', 'AWS Athena', 'S3'),
+        result: 'Saved 15 hours a week on clinical trial data exports.',
         spriteId: 'johnson-johnson',
       },
       {
@@ -128,6 +135,7 @@ export const rosterTabs: Roster[] = [
           'Built a 539-observation state-year panel and hierarchical REML models explaining 77% of enforcement variation.',
         professionalType: 'Data Science Research',
         moves: moves('Python', 'statsmodels', 'Hierarchical REML', 'Panel Data'),
+        result: 'Explained 77% of variation in enforcement.',
         spriteId: 'wps-data-lab',
       },
     ],
@@ -147,6 +155,8 @@ export const rosterTabs: Roster[] = [
           'Shipped a cross-platform iOS and Android symptom-tracking app used by 250 users logging 10K+ entries.',
         professionalType: 'Health Technology',
         moves: moves('React Native', 'FastAPI', 'PostgreSQL / pgvector', 'Gemini', 'Docker'),
+        result: '250 users logged 10K+ entries.',
+        link: { label: 'View on GitHub', href: 'https://github.com/GenerateNU/remetra' },
         spriteId: 'remetra',
       },
       {
@@ -168,6 +178,9 @@ export const rosterTabs: Roster[] = [
           'React',
           'OpenCV',
         ),
+        result: '2nd at HackRU among 300 teams',
+        award: 'silver',
+        link: { label: 'View on GitHub', href: 'https://github.com/keshavgoel787/ForgetMeNot' },
         spriteId: 'forget-me-not',
       },
       {
@@ -181,6 +194,9 @@ export const rosterTabs: Roster[] = [
           'Placed 1st at CSBase Hacks among 250 teams with a lower-pollution navigation app.',
         professionalType: 'Mobile Engineering',
         moves: moves('Flutter', 'Dart', 'Google Maps API', 'Shelf', 'Docker'),
+        result: '1st at CSBase Hacks among 250 teams',
+        award: 'gold',
+        link: { label: 'View on GitHub', href: 'https://github.com/Joeweh/BreatheEasy' },
         spriteId: 'breathe-easy',
       },
     ],

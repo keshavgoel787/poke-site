@@ -125,7 +125,7 @@ describe('CareerPC', () => {
     );
   });
 
-  it('presents each party member with curated metadata and a completion bar', async () => {
+  it('presents each party member with curated metadata and a result', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience');
     const draftKings = screen.getByRole('button', {
@@ -139,7 +139,10 @@ describe('CareerPC', () => {
     expect(draftKings).toHaveTextContent('Software Engineering Intern');
     expect(draftKings).toHaveTextContent('Jun 2026 - Aug 2026');
     expect(draftKings).toHaveAccessibleName('DraftKings');
-    expect(draftKings).toHaveAccessibleDescription('Entry complete');
+    expect(draftKings).toHaveAccessibleDescription(/20 hours/);
+    expect(draftKings).not.toHaveAttribute('aria-pressed');
+    expect(draftKings).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(draftKings.tabIndex).toBe(0);
     expect(draftKings).not.toHaveTextContent(/\b(?:HP|level|gender)\b/i);
 
     await user.click(screen.getByRole('tab', { name: 'Projects' }));
@@ -397,12 +400,30 @@ describe('CareerPC', () => {
     expect(projects).toHaveFocus();
   });
 
+  it('matches the displayed columns and skips missing cells', async () => {
+    const user = userEvent.setup();
+    renderCareerPC('/pokemon/experience');
+    const grid = screen.getByRole('list', { name: 'Career entries' });
+    const cards = within(grid).getAllByRole('button');
+    cards[0].focus();
+    grid.style.gridTemplateColumns = '300px';
+    await user.keyboard('{ArrowDown}');
+    expect(cards[1]).toHaveFocus();
+    grid.style.gridTemplateColumns = '300px 300px';
+    cards[0].focus();
+    await user.keyboard('{ArrowDown}');
+    expect(cards[2]).toHaveFocus();
+    await user.keyboard('{ArrowRight}{ArrowDown}');
+    expect(cards[3]).toHaveFocus();
+  });
+
   it('moves grid focus with the arrow keys', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience');
     const amazon = screen.getByRole('button', { name: 'AWS' });
     const draftKings = screen.getByRole('button', { name: 'DraftKings' });
 
+    screen.getByRole('list', {name: 'Career entries'}).style.gridTemplateColumns = '300px 300px';
     amazon.focus();
     await user.keyboard('{ArrowRight}');
 
@@ -415,24 +436,25 @@ describe('CareerPC', () => {
     const amazon = screen.getByRole('button', { name: 'AWS' });
     const draftKings = screen.getByRole('button', { name: 'DraftKings' });
 
+    screen.getByRole('list', {name: 'Career entries'}).style.gridTemplateColumns = '300px 300px';
     amazon.focus();
     await user.keyboard('{ArrowRight}{Enter}');
 
-    expect(draftKings).toHaveAttribute('aria-pressed', 'true');
+    expect(draftKings).not.toHaveAttribute('aria-pressed');
     expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/experience$/);
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
 
-  it('wraps grid focus and selects a focused item with Space', async () => {
+  it('moves grid focus and selects a focused item with Space', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/projects');
     const breatheEasy = screen.getByRole('button', { name: 'BreatheEasy' });
     const forgetMeNot = screen.getByRole('button', { name: 'ForgetMeNot' });
 
     breatheEasy.focus();
-    await user.keyboard('{ArrowLeft} ');
+    await user.keyboard('{ArrowUp} ');
 
-    expect(forgetMeNot).toHaveAttribute('aria-pressed', 'true');
+    expect(forgetMeNot).not.toHaveAttribute('aria-pressed');
     expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/projects$/);
     expect(screen.getByRole('dialog', { name: 'ForgetMeNot details' })).toBeVisible();
   });

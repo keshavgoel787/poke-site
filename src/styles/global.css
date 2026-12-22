@@ -335,14 +335,14 @@ ul {
 
 .career-pc__header > h2 {
   width: fit-content;
-  min-width: min(100%, 20rem);
+  min-width: 0;
   margin: 0;
-  padding: 0.45rem 1rem;
+  padding: 0.3rem 0.6rem;
   border: 0.2rem solid #398aca;
   background: #71b9ee;
   color: var(--ink);
   box-shadow: 0.18rem 0.18rem 0 #397eb1;
-  font-size: clamp(1.2rem, 5vw, 2.2rem);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
   text-align: center;
   text-transform: uppercase;
 }
@@ -409,7 +409,7 @@ ul {
   border: 0.18rem solid #d8c813;
   background: #f3df28;
   color: var(--ink);
-  font-size: clamp(0.68rem, 3.2vw, 0.95rem);
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.15;
   text-align: center;
@@ -452,180 +452,74 @@ ul {
   min-width: 0;
 }
 
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational {
+.party-grid button,
+.party-card--informational {
   position: relative;
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  grid-template-rows: repeat(4, minmax(1.25rem, auto));
+  grid-template-columns: clamp(3rem, 7vw, 4.5rem) minmax(0, 1fr);
+  gap: 0.65rem;
   align-items: center;
   width: 100%;
-  min-width: 0;
-  min-height: 9.25rem;
-  padding: 0.55rem;
-  overflow: hidden;
-  border: 0.3rem solid #687180;
+  height: 100%;
+  padding: 0.6rem;
+  border: 3px solid #687180;
   background: #d9c94b;
   color: var(--ink);
-  box-shadow: inset 0 0 0 0.18rem #eef1dc;
   text-align: left;
-  transition: transform 80ms steps(1, end), background-color 80ms steps(1, end);
-}
-
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button {
+  box-shadow: inset 0 0 0 2px #fffbd8;
+  line-height: 1.15;
   cursor: pointer;
 }
 
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button::after {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 1.8rem;
-  height: 0.55rem;
+.party-grid .pixel-sprite {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.party-card--informational { cursor: default; }
+
+.party-grid button:is(:hover, :focus-visible) {
   background: #71b9ee;
+  border-color: #2877c8;
+}
+
+.party-grid button::after {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.75rem;
+  width: 3px;
+  height: 3px;
+  color: var(--ink);
+  background: currentColor;
+  box-shadow: 3px 3px, 6px 6px, 3px 9px, 0 12px;
   content: "";
 }
 
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button:hover {
-  background: #71b9ee;
-  transform: translate(-2px, -2px);
-}
-
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button[aria-pressed="true"] {
-  background: #f3df28;
-  color: var(--ink);
-  box-shadow:
-    inset 0 0 0 0.28rem #398aca,
-    inset 0 0 0 0.18rem #eef1dc,
-    inset 0 -0.5rem 0 #d8c813;
-}
-
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button
-  > .pixel-sprite,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational
-  > .pixel-sprite {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  justify-self: center;
-}
-
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button
-  > .party-card__name,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational
-  > .party-card__name {
-  align-self: end;
-  padding-right: 2rem;
-  color: var(--ink);
-  font-size: clamp(0.9rem, 3.5vw, 1.2rem);
-  font-weight: 400;
-  line-height: 1.05;
+.party-card__copy {
+  display: grid;
+  gap: 0.2rem;
   overflow-wrap: anywhere;
-  text-transform: uppercase;
-}
-
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button
-  > .party-card__organization,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational
-  > .party-card__organization,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button
-  > .party-card__role,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational
-  > .party-card__role,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  button
-  > .party-card__metadata,
-.career-pc
-  > [role="tabpanel"]
-  > ul.party-grid
-  .party-card--informational
-  > .party-card__metadata {
-  grid-column: 2;
-  min-width: 0;
-  width: 100%;
-  padding: 0.1rem 0.25rem;
-  background: #fffbd8;
-  color: var(--ink);
-  font-size: clamp(0.7rem, 2.5vw, 0.82rem);
-  line-height: 1.1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow-wrap: anywhere;
-}
-
-.party-card--informational {
-  cursor: default;
-}
-
-.party-card--informational:hover,
-.party-card--informational:focus-within {
-  transform: none;
+  font-size: 1rem;
 }
 
 .party-card__name {
-  font-weight: 400;
+  padding-right: 1rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  text-transform: uppercase;
 }
 
-.party-card__role {
-  font-weight: 400;
+.party-card__summary { display: grid; gap: 0.18rem; }
+.party-card__metadata { font-size: 0.94rem; color: #283544; }
+.party-card__result {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.35rem;
+  background: #fffbd8;
 }
-
-.party-card__metadata {
-  font-weight: 400;
-}
-
-.party-card__completion {
-  position: absolute;
-  right: 0.55rem;
-  bottom: 0.5rem;
-  color: #398aca;
-  font-size: 0.65rem;
-  line-height: 1;
-}
+.party-card__result svg { flex: none; }
 
 .pixel-sprite {
   position: relative;
@@ -1007,21 +901,7 @@ dialog.pokedex-entry > button {
     gap: 0.8rem;
   }
 
-  .career-pc > [role="tabpanel"] > ul.party-grid button {
-    min-height: 10.25rem;
-  }
 
-  .career-pc
-    > [role="tabpanel"]
-    > ul.party-grid
-    .party-card--informational {
-    min-height: 10.25rem;
-  }
-
-  .pixel-sprite {
-    width: 7rem;
-    height: 7rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
