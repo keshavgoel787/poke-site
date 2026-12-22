@@ -39,6 +39,35 @@ describe('PokedexEntry', () => {
     vi.unstubAllGlobals();
   });
 
+  it.each(rosterTabs[1].entries)('puts $creatureName evidence before the skills and description', (entry) => {
+    render(<PokedexEntry entry={entry} onClose={vi.fn()} />);
+    const source = screen.getByRole('link', { name: 'View on GitHub' });
+    const preview = screen.getByRole('figure', { name: /preview|walkthrough/i });
+    const moves = screen.getByRole('list', { name: 'Moves' });
+    expect(source).toAppearBefore(preview);
+    expect(preview).toAppearBefore(screen.getByText(entry.context!));
+    expect(preview).toAppearBefore(moves);
+    for (const { skill } of entry.moves) expect(within(moves).getByText(skill)).toBeVisible();
+    if (entry.id === 'remetra') {
+      expect(preview).toHaveAccessibleName(/walkthrough/i);
+      expect(preview).toHaveTextContent(/meal.*symptom.*insights/i);
+    } else {
+      const image = within(preview).getByRole('img');
+      fireEvent.error(image);
+      expect(image).not.toBeInTheDocument();
+      expect(source).toBeVisible();
+    }
+  });
+
+  it('resets the preview and sprite on Next, even after a failed image', () => {
+    const { rerender } = render(<PokedexEntry entry={rosterTabs[1].entries[1]} onClose={vi.fn()} />);
+    const sprite = screen.getByRole('img', { name: 'ForgetMeNot' });
+    fireEvent.error(screen.getByRole('img', { name: /memory topics/i }));
+    rerender(<PokedexEntry entry={rosterTabs[1].entries[2]} onClose={vi.fn()} />);
+    expect(screen.getByRole('img', { name: 'BreatheEasy' })).not.toBe(sprite);
+    expect(screen.getByRole('img', { name: /route/i })).toBeVisible();
+  });
+
   it('offers the published demo for each project that has one', () => {
     const { rerender } = render(<PokedexEntry entry={rosterTabs[1].entries[1]} onClose={vi.fn()} />);
     expect(screen.getByRole('img', {name: /memory topics/i})).toHaveAttribute('loading', 'lazy');

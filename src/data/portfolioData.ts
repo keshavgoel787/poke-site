@@ -17,6 +17,7 @@ export type CareerEntry = {
   context?: string;
   demo?: { href: string; label: string };
   media?: { src: string; alt: string };
+  walkthrough?: [string, string, string];
   professionalType: string;
   moves: ProfessionalMove[];
   spriteId: string;
@@ -164,6 +165,7 @@ export const rosterTabs: Roster[] = [
         moves: moves('React Native', 'FastAPI', 'PostgreSQL / pgvector', 'Gemini', 'Docker'),
         context: 'Remetra helps people with autoimmune conditions compare meals with symptoms to spot possible food triggers. I used six clinical guides to tag foods and ranked possible triggers for each person.',
         result: '250 users logged 10K+ entries.',
+        walkthrough: ['Log a meal', 'Log symptoms', 'View insights'],
         link: { label: 'View on GitHub', href: 'https://github.com/GenerateNU/remetra' },
         spriteId: 'remetra',
       },
@@ -207,6 +209,7 @@ export const rosterTabs: Roster[] = [
         context: 'BreatheEasy ranks walking routes by air quality so pedestrians can choose a route with less pollution. I built the Dart backend to balance air quality, distance and travel time.',
         result: '1st at CSBase Hacks among 250 teams',
         award: 'gold',
+        media: { src: '/projects/breathe-easy.png', alt: 'BreatheEasy showing a walking route with travel time, distance and air quality' },
         demo: { label: 'Route screenshot', href: 'https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png' },
         link: { label: 'View on GitHub', href: 'https://github.com/Joeweh/BreatheEasy' },
         spriteId: 'breathe-easy',

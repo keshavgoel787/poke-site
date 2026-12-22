@@ -595,10 +595,15 @@ ul {
 @keyframes blink-open { 0%, 90%, 100% { opacity: 1; } 86% { opacity: 0; } }
 @keyframes blink-shut { 0%, 90%, 100% { opacity: 0; } 86% { opacity: 1; } }
 
-.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--a,
-.pokedex-entry__intro .pixel-sprite__frame--a { animation-name: react-a; }
-.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--b,
-.pokedex-entry__intro .pixel-sprite__frame--b { animation-name: react-b; }
+.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--a { animation-name: react-a; }
+.party-grid button:is(:hover, :focus-visible) .pixel-sprite__frame--b { animation-name: react-b; }
+.pokedex-entry__intro .pixel-sprite__frame--a { --reaction: greet-a; }
+.pokedex-entry__intro .pixel-sprite__frame--b { --reaction: greet-b; }
+.pokedex-entry__intro .pixel-sprite[data-animate="true"] .pixel-sprite__frame {
+  animation: var(--reaction) 450ms steps(1, end), var(--pose) var(--idle, 5s) 450ms steps(1, end) infinite;
+}
+@keyframes greet-a { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes greet-b { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes react-a { 0% { opacity: 0; } 8%, 100% { opacity: 1; } }
 @keyframes react-b { 0% { opacity: 1; } 8%, 100% { opacity: 0; } }
 
@@ -742,14 +747,17 @@ dialog.pokedex-entry::backdrop { background: rgba(12, 23, 32, 0.42); }
 }
 .pokedex-entry__highlight p + p { margin-top: 0.5rem; }
 dialog.pokedex-entry ul[aria-label="Moves"] {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   line-height: 1.25;
 }
-.pokedex-entry li {
-  padding: 0.35rem 0.5rem;
-  border-left: 6px solid #71b9ee;
-  background: #f3edba;
+.pokedex-entry ul[aria-label="Moves"] li {
+  max-width: 100%;
+  padding: 0.12rem 0.5rem 0.2rem;
+  background: var(--panel-cyan);
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 -3px #71b9ee;
 }
 dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
 .pokedex-entry button, .pokedex-entry a {
@@ -763,9 +771,63 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   text-decoration: none;
 }
 .pokedex-entry footer button { flex: 1; }
-.pokedex-entry a { margin-top: 0.65rem; }
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.project-actions a { flex: 1 1 7rem; text-align: center; line-height: 1.1; }
+.project-preview {
+  margin: 0.65rem 0 0;
+  border: 3px solid var(--ink);
+  background: repeating-linear-gradient(#eff8ff 0 5px, #d8edff 5px 8px);
+}
+.project-preview a {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 29dvh, 15rem);
+  object-fit: contain;
+}
+.project-preview :is(figcaption, a span) {
+  width: 100%;
+  text-align: center;
+  background: var(--panel-cyan);
+  text-transform: uppercase;
+}
+.project-preview ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+}
+.project-preview li {
+  display: grid;
+  position: relative;
+  align-content: start;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0 0.35rem;
+  text-align: center;
+  line-height: 1.1;
+}
+.project-preview li + li::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  left: -0.25rem;
+  width: 0.5rem;
+  height: 0.25rem;
+  background: var(--select-blue);
+  box-shadow: -4px -4px var(--select-blue), -4px 4px var(--select-blue);
+}
 .pokedex-entry :is(button, a):hover { background: #d8edff; }
-.pokedex-entry__body > img { display: block; width: 100%; margin-top: 0.75rem; }
 
 @keyframes trainer-card-in {
   from {
@@ -823,13 +885,6 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   0%, 98%, 100% { transform: none; }
   83%, 94% { transform: translateY(-2px); }
   88% { transform: translateY(-4px); }
-}
-
-@media (min-width: 40rem) {
-
-  dialog.pokedex-entry ul[aria-label="Moves"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 768px) {

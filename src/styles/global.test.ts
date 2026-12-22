@@ -399,6 +399,12 @@ describe('handheld reference visual system', () => {
     expect(globalStyles).toContain('@keyframes sprite-frame-b');
   });
 
+  it('wraps move badges and returns detail sprites to their idle pose after reacting', () => {
+    expect(declarationsFor('dialog.pokedex-entry ul[aria-label="Moves"]')).toContain('flex-wrap: wrap');
+    expect(declarationsFor('.pokedex-entry__intro .pixel-sprite[data-animate="true"] .pixel-sprite__frame'))
+      .toMatch(/animation:.*var\(--reaction\)[^;]*,\s*var\(--pose\)[^;]*infinite/);
+  });
+
   it('presents roster details as a fixed modal with a backdrop', () => {
     expect(declarationsFor('.pokedex-entry__body')).toContain('overflow: auto');
     expect(declarationsFor('html:has(dialog[open])')).toContain('overflow: hidden');

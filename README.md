@@ -28,7 +28,8 @@ separate choices and stay in the header unless there is room for Music in
 the bottom-left margin. Reduced motion uses still sprites.
 
 The ForgetMeNot portal preview comes from [the project repository](https://github.com/keshavgoel787/ForgetMeNot/blob/main/Patient_Portal.png).
-BreatheEasy links to the original route screenshot. Remetra links to its source.
+BreatheEasy shows the [original route screenshot](https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png).
+Remetra's illustrated walkthrough follows the [project documentation](https://github.com/GenerateNU/remetra); it is not a screenshot.
 
 Vercel Analytics and Umami record page views. Optional Umami events cover
 résumé opens/downloads, GitHub, LinkedIn, email clicks/copies, entry opens,

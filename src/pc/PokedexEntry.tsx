@@ -2,6 +2,7 @@ import { track } from '../analytics/track';
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
 import type { CareerEntry } from '../data/portfolioData';
 import { PixelSprite } from './PixelSprite';
+import { ProjectPreview } from './ProjectPreview';
 
 type PokedexEntryProps = {
   entry: CareerEntry;
@@ -122,6 +123,16 @@ export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
             )}
           </div>
         </div>
+        {entry.link && (
+          <div className="project-actions">
+            <a href={entry.link.href} target="_blank" rel="noopener noreferrer"
+              onClick={() => track('project-repository-click', entry.id)}>
+              {entry.link.label}
+            </a>
+            {entry.demo && <a href={entry.demo.href} target="_blank" rel="noopener noreferrer">{entry.demo.label}</a>}
+          </div>
+        )}
+        {entry.category === 'Project' && <ProjectPreview key={entry.id} entry={entry} />}
         <div className="pokedex-entry__highlight">
           {entry.context && <p>{entry.context}</p>}
           <p>{displayedHighlight}</p>
@@ -134,14 +145,6 @@ export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
             </li>
           ))}
         </ul>
-        {entry.link && (
-          <a href={entry.link.href} target="_blank" rel="noopener noreferrer"
-            onClick={() => track('project-repository-click', entry.id)}>
-            {entry.link.label}
-          </a>
-        )}
-        {entry.demo && <a href={entry.demo.href} target="_blank" rel="noopener noreferrer">{entry.demo.label}</a>}
-        {entry.media && <img loading="lazy" src={entry.media.src} alt={entry.media.alt} />}
       </div>
       {onStep && (
         <footer>
