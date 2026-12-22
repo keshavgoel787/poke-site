@@ -1,4 +1,5 @@
-import { createPortal } from 'react-dom';
+import { useCallback, useRef, useState } from 'react';
+import { track } from '../analytics/track';
 import { BackgroundMusic } from './BackgroundMusic';
 
 type MusicControlProps = {
@@ -7,21 +8,34 @@ type MusicControlProps = {
 };
 
 export function MusicControl({ enabled, setEnabled }: MusicControlProps) {
-  const label = enabled ? 'Pause background music' : 'Play background music';
+  const [blocked, setBlocked] = useState(false);
+  const requested = useRef(false);
+  const active = enabled && !blocked;
+  const onPlaying = useCallback(() => {
+    if (requested.current) track('music-play');
+    requested.current = false;
+  }, []);
+  const onPlaybackError = useCallback(() => {
+    requested.current = false;
+    setBlocked(true);
+  }, []);
 
-  return createPortal(
+  return (
     <div className="music-control">
-      <BackgroundMusic enabled={enabled} />
+      <BackgroundMusic enabled={active} onPlaybackError={onPlaybackError} onPlaying={onPlaying} />
       <button
         type="button"
-        aria-label={label}
-        aria-pressed={enabled}
-        onClick={() => setEnabled(!enabled)}
+        aria-label={active ? 'Pause background music' : 'Play background music'}
+        aria-pressed={active}
+        onClick={() => {
+          requested.current = !active;
+          setBlocked(false);
+          setEnabled(!active);
+        }}
       >
-        <span aria-hidden="true">{enabled ? 'Ⅱ' : '▶'}</span>
-        <span>Music</span>
+        <span aria-hidden="true">{active ? 'Ⅱ' : '▶'}</span>
+        Music
       </button>
-    </div>,
-    document.body,
+    </div>
   );
 }

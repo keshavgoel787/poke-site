@@ -10,73 +10,42 @@ export const backgroundTrack = {
 
 type BackgroundMusicProps = {
   enabled: boolean;
+  onPlaybackError?: () => void;
+  onPlaying?: () => void;
 };
 
-export function BackgroundMusic({ enabled }: BackgroundMusicProps) {
+export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    const removeGestureRetry = () => {
-      document.removeEventListener('pointerdown', retryAfterGesture, true);
-      document.removeEventListener('keydown', retryAfterGesture, true);
-    };
-
-    const addGestureRetry = () => {
-      document.addEventListener('pointerdown', retryAfterGesture, {
-        capture: true,
-        once: true,
-      });
-      document.addEventListener('keydown', retryAfterGesture, {
-        capture: true,
-        once: true,
-      });
-    };
-
-    function retryAfterGesture() {
-      removeGestureRetry();
-      syncPlayback();
-    }
-
-    const syncPlayback = () => {
-      const audio = audioRef.current;
-
-      if (!audio) {
-        return;
-      }
-
+    const audio = audioRef.current!;
+    let request = 0;
+    const syncPlayback = async () => {
+      const current = ++request;
       if (!enabled || document.hidden) {
-        removeGestureRetry();
         audio.pause();
         return;
       }
 
+      if (!audio.hasAttribute('src')) audio.src = backgroundTrack.audioUrl;
       audio.volume = 0.18;
       try {
-        const playback = audio.play();
-        void playback?.then(removeGestureRetry).catch(addGestureRetry);
+        await audio.play();
       } catch {
-        addGestureRetry();
+        if (request === current) onPlaybackError?.();
+        return;
       }
+      if (request === current) onPlaying?.();
     };
 
-    syncPlayback();
+    void syncPlayback();
     document.addEventListener('visibilitychange', syncPlayback);
-
     return () => {
+      request++;
       document.removeEventListener('visibilitychange', syncPlayback);
-      removeGestureRetry();
-      audioRef.current?.pause();
+      audio.pause();
     };
-  }, [enabled]);
+  }, [enabled, onPlaybackError, onPlaying]);
 
-  return (
-    <audio
-      ref={audioRef}
-      data-testid="background-music"
-      src={backgroundTrack.audioUrl}
-      preload="auto"
-      loop
-      aria-hidden="true"
-    />
-  );
+  return <audio ref={audioRef} data-testid="background-music" preload="none" loop aria-hidden="true" />;
 }

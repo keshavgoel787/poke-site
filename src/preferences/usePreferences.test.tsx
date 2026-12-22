@@ -18,10 +18,10 @@ describe('usePreferences', () => {
     }));
   });
 
-  it('defaults sound on and persists a disabled preference', () => {
+  it('defaults sound off and persists a disabled preference', () => {
     const { result } = renderHook(() => usePreferences());
 
-    expect(result.current.soundEnabled).toBe(true);
+    expect(result.current.soundEnabled).toBe(false);
 
     act(() => result.current.setSoundEnabled(false));
 
@@ -39,7 +39,7 @@ describe('usePreferences', () => {
     expect(window.localStorage.getItem('career-pc:music')).toBe('on');
     expect(window.localStorage.getItem('career-pc:sound')).toBeNull();
     expect(result.current.musicEnabled).toBe(true);
-    expect(result.current.soundEnabled).toBe(true);
+    expect(result.current.soundEnabled).toBe(false);
   });
 
   it('hydrates the stored music preference independently', () => {
@@ -48,7 +48,7 @@ describe('usePreferences', () => {
     const { result } = renderHook(() => usePreferences());
 
     expect(result.current.musicEnabled).toBe(true);
-    expect(result.current.soundEnabled).toBe(true);
+    expect(result.current.soundEnabled).toBe(false);
   });
 
   it('respects a stored disabled music preference', () => {
@@ -87,7 +87,7 @@ describe('usePreferences', () => {
     expect(result.current.soundEnabled).toBe(false);
   });
 
-  it('defaults sound on when storage reading throws', () => {
+  it('defaults sound off when storage reading throws', () => {
     vi.stubGlobal('localStorage', {
       getItem: () => {
         throw new DOMException('Storage is unavailable', 'SecurityError');
@@ -97,7 +97,7 @@ describe('usePreferences', () => {
 
     const { result } = renderHook(() => usePreferences());
 
-    expect(result.current.soundEnabled).toBe(true);
+    expect(result.current.soundEnabled).toBe(false);
   });
 
   it('keeps rendering and updates sound when storage writing throws', () => {
@@ -110,9 +110,9 @@ describe('usePreferences', () => {
     const { result } = renderHook(() => usePreferences());
 
     expect(() => {
-      act(() => result.current.setSoundEnabled(false));
+      act(() => result.current.setSoundEnabled(true));
     }).not.toThrow();
-    expect(result.current.soundEnabled).toBe(false);
+    expect(result.current.soundEnabled).toBe(true);
   });
 
   it('reads the active reduced-motion system preference', () => {

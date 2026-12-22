@@ -377,7 +377,8 @@ describe('handheld reference visual system', () => {
     );
   });
 
-  it('keeps the compact music control fixed in the bottom-left corner', () => {
+  it('only floats the music control when the side gutter can fit it', () => {
+    expect(globalStyles).toMatch(/@media \(min-width: 90rem\)\s*{\s*\.music-control\s*{\s*position: fixed/);
     expect(declarationsFor('.music-control')).toMatch(/position:\s*fixed;/);
     expect(declarationsFor('.music-control')).toMatch(/left:\s*0\.75rem;/);
     expect(declarationsFor('.music-control')).toMatch(/bottom:\s*0\.75rem;/);

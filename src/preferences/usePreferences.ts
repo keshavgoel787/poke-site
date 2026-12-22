@@ -28,7 +28,7 @@ function getReducedMotionPreference() {
 
 export function usePreferences() {
   const [soundEnabled, setSoundEnabledState] = useState(() =>
-    getStoredPreference(SOUND_PREFERENCE_KEY, true),
+    getStoredPreference(SOUND_PREFERENCE_KEY),
   );
   const [musicEnabled, setMusicEnabledState] = useState(() =>
     getStoredPreference(MUSIC_PREFERENCE_KEY),

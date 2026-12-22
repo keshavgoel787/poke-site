@@ -128,10 +128,10 @@ export function CareerPC() {
 
   return (
     <section className="career-pc" data-booting aria-labelledby="career-pc-title">
-      <MusicControl enabled={musicEnabled} setEnabled={setMusicEnabled} />
       <header className="career-pc__header">
         <h2 id="career-pc-title">Keshav&apos;s Pokémon</h2>
-        <button type="button" aria-pressed={soundEnabled} onClick={toggleSound}>
+        <MusicControl enabled={musicEnabled} setEnabled={setMusicEnabled} />
+        <button type="button" aria-label="SFX" aria-pressed={soundEnabled} onClick={toggleSound}>
           SFX
         </button>
       </header>

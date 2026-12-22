@@ -17,9 +17,9 @@ it('renders the credited CloudFront track as a looping background audio element'
   render(<BackgroundMusic enabled={false} />);
 
   const audio = screen.getByTestId('background-music');
-  expect(audio).toHaveAttribute('src', backgroundTrack.audioUrl);
+  expect(audio).not.toHaveAttribute('src');
   expect(audio).toHaveAttribute('loop');
-  expect(audio).toHaveAttribute('preload', 'auto');
+  expect(audio).toHaveAttribute('preload', 'none');
 });
 
 it('plays only while sound is enabled and the page is visible', () => {
@@ -29,6 +29,7 @@ it('plays only while sound is enabled and the page is visible', () => {
   expect(pause).toHaveBeenCalled();
 
   rerender(<BackgroundMusic enabled />);
+  expect(screen.getByTestId('background-music')).toHaveAttribute('src', backgroundTrack.audioUrl);
   expect(play).toHaveBeenCalledTimes(1);
 
   Object.defineProperty(document, 'hidden', { configurable: true, value: true });
@@ -46,18 +47,23 @@ it('silently tolerates browser autoplay blocking', () => {
   expect(() => render(<BackgroundMusic enabled />)).not.toThrow();
 });
 
-it('retries blocked autoplay on the first user gesture', async () => {
-  play
-    .mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'))
-    .mockResolvedValueOnce(undefined);
-
-  render(<BackgroundMusic enabled />);
-
-  await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+it('reports a blocked attempt without retrying on unrelated input', async () => {
+  const fail = vi.fn();
+  play.mockRejectedValueOnce(new Error('blocked'));
+  render(<BackgroundMusic enabled onPlaybackError={fail} />);
+  await waitFor(() => expect(fail).toHaveBeenCalledOnce());
   fireEvent.pointerDown(document.body);
+  expect(play).toHaveBeenCalledOnce();
+});
 
-  await waitFor(() => expect(play).toHaveBeenCalledTimes(2));
-
-  fireEvent.pointerDown(document.body);
-  expect(play).toHaveBeenCalledTimes(2);
+it('ignores stale playback errors after a newer request', async () => {
+  let reject!: (reason: Error) => void;
+  play.mockImplementationOnce(() => new Promise<void>((_, fail) => { reject = fail; }));
+  const fail = vi.fn();
+  const {rerender} = render(<BackgroundMusic enabled onPlaybackError={fail} />);
+  rerender(<BackgroundMusic enabled={false} onPlaybackError={fail} />);
+  rerender(<BackgroundMusic enabled onPlaybackError={fail} />);
+  reject(new Error('stale'));
+  await Promise.resolve();
+  expect(fail).not.toHaveBeenCalled();
 });
