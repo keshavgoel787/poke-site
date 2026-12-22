@@ -92,7 +92,7 @@ function renderCareerPC(path: string, priorPath?: string, nextPath?: string) {
 describe('CareerPC', () => {
   beforeEach(() => {
     const values = new Map<string, string>();
-    vi.spyOn(HTMLMediaElement.prototype, 'play').mockClear().mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockReset().mockResolvedValue();
     vi.spyOn(HTMLMediaElement.prototype, 'pause').mockClear().mockImplementation(() => undefined);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => values.get(key) ?? null,
@@ -197,6 +197,7 @@ describe('CareerPC', () => {
     page.unmount();
 
     renderCareerPC('/pokemon/projects');
+    await user.click(document.body);
     expect(screen.getByTestId('background-music')).not.toHaveAttribute('src');
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
     expect(screen.getByRole('button', { name: 'Play background music' })).toBeVisible();
@@ -248,6 +249,46 @@ describe('CareerPC', () => {
     expect(musicPlay).toHaveBeenCalledTimes(1);
     expect(send.mock.calls).toEqual([['music-play']]);
     vi.unstubAllGlobals();
+  });
+
+  it('retries blocked autoplay on the first page click and stays silent after Pause', async () => {
+    const user = userEvent.setup();
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'));
+    const send = vi.fn();
+    vi.stubGlobal('umami', { track: send });
+    renderCareerPC('/pokemon/experience');
+    const music = await screen.findByRole('button', { name: 'Play background music' });
+
+    await user.click(screen.getByRole('tab', { name: /projects/i }));
+    expect(music).toHaveAccessibleName('Pause background music');
+    expect(screen.getByRole('button', { name: 'Remetra' })).toBeVisible();
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(send).not.toHaveBeenCalledWith('music-play');
+    expect(window.localStorage.getItem('career-pc:music')).toBeNull();
+
+    await user.click(music);
+    await user.click(document.body);
+    expect(music).toHaveAccessibleName('Play background music');
+    expect(play).toHaveBeenCalledTimes(2);
+    vi.unstubAllGlobals();
+  });
+
+  it('tries only once on a background click and leaves manual Play available if still blocked', async () => {
+    const user = userEvent.setup();
+    const blocked = new DOMException('Blocked', 'NotAllowedError');
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(blocked).mockRejectedValueOnce(blocked);
+    renderCareerPC('/pokemon/experience');
+    const music = await screen.findByRole('button', { name: 'Play background music' });
+
+    await user.click(document.body);
+    expect(play).toHaveBeenCalledTimes(2);
+    await user.click(document.body);
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(music).toHaveAccessibleName('Play background music');
+    await user.click(music);
+    expect(music).toHaveAccessibleName('Pause background music');
   });
 
   it('offers one-click manual playback in the header after blocked autoplay', async () => {

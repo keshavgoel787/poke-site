@@ -8,28 +8,29 @@ type MusicControlProps = {
 };
 
 export function MusicControl({ enabled, setEnabled }: MusicControlProps) {
-  const [blocked, setBlocked] = useState(false);
+  const [status, setStatus] = useState<'ready' | 'waiting' | 'failed'>('ready');
   const requested = useRef(false);
-  const active = enabled && !blocked;
+  const active = enabled && status === 'ready';
   const onPlaying = useCallback(() => {
+    setStatus('ready');
     if (requested.current) track('music-play');
     requested.current = false;
   }, []);
-  const onPlaybackError = useCallback(() => {
+  const onPlaybackError = useCallback((waitingForClick: boolean) => {
     requested.current = false;
-    setBlocked(true);
+    setStatus(waitingForClick ? 'waiting' : 'failed');
   }, []);
 
   return (
     <div className="music-control">
-      <BackgroundMusic enabled={active} onPlaybackError={onPlaybackError} onPlaying={onPlaying} />
+      <BackgroundMusic enabled={enabled && status !== 'failed'} onPlaybackError={onPlaybackError} onPlaying={onPlaying} />
       <button
         type="button"
         aria-label={active ? 'Pause background music' : 'Play background music'}
         aria-pressed={active}
         onClick={() => {
           requested.current = !active;
-          setBlocked(false);
+          setStatus('ready');
           setEnabled(!active);
         }}
       >

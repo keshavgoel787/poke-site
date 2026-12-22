@@ -10,16 +10,23 @@ export const backgroundTrack = {
 
 type BackgroundMusicProps = {
   enabled: boolean;
-  onPlaybackError?: () => void;
+  onPlaybackError?: (waitingForClick: boolean) => void;
   onPlaying?: () => void;
 };
 
 export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const initialAutoplay = useRef(enabled);
 
   useEffect(() => {
     const audio = audioRef.current!;
     let request = 0;
+    let waitingForClick = false;
+    const retryOnClick = () => {
+      waitingForClick = false;
+      // Call play inside the gesture, before navigation or other click handlers.
+      void syncPlayback();
+    };
     const syncPlayback = async () => {
       const current = ++request;
       if (!enabled || document.hidden) {
@@ -27,21 +34,32 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
         return;
       }
 
+      if (waitingForClick) return;
       if (!audio.hasAttribute('src')) audio.src = backgroundTrack.audioUrl;
       audio.volume = 0.18;
       try {
         await audio.play();
-      } catch {
-        if (request === current) onPlaybackError?.();
+      } catch (error) {
+        if (request !== current) return;
+        waitingForClick = initialAutoplay.current && error instanceof DOMException && error.name === 'NotAllowedError';
+        initialAutoplay.current = false;
+        if (waitingForClick) {
+          document.addEventListener('click', retryOnClick, { capture: true, once: true });
+        }
+        onPlaybackError?.(waitingForClick);
         return;
       }
-      if (request === current) onPlaying?.();
+      if (request === current) {
+        initialAutoplay.current = false;
+        onPlaying?.();
+      }
     };
 
     void syncPlayback();
     document.addEventListener('visibilitychange', syncPlayback);
     return () => {
       request++;
+      document.removeEventListener('click', retryOnClick, true);
       document.removeEventListener('visibilitychange', syncPlayback);
       audio.pause();
     };

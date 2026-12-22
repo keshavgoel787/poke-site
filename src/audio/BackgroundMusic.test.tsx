@@ -41,18 +41,23 @@ it('plays only while sound is enabled and the page is visible', () => {
   expect(play).toHaveBeenCalledTimes(2);
 });
 
-it('silently tolerates browser autoplay blocking', () => {
+it('removes the pending first-click retry when the player unmounts', async () => {
   play.mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'));
+  const blocked = vi.fn();
+  const { unmount } = render(<BackgroundMusic enabled onPlaybackError={blocked} />);
 
-  expect(() => render(<BackgroundMusic enabled />)).not.toThrow();
+  await waitFor(() => expect(blocked).toHaveBeenCalledWith(true));
+  unmount();
+  fireEvent.click(document.body);
+  expect(play).toHaveBeenCalledOnce();
 });
 
-it('reports a blocked attempt without retrying on unrelated input', async () => {
+it('does not retry media failures on unrelated clicks', async () => {
   const fail = vi.fn();
-  play.mockRejectedValueOnce(new Error('blocked'));
+  play.mockRejectedValueOnce(new DOMException('Unsupported audio', 'NotSupportedError'));
   render(<BackgroundMusic enabled onPlaybackError={fail} />);
-  await waitFor(() => expect(fail).toHaveBeenCalledOnce());
-  fireEvent.pointerDown(document.body);
+  await waitFor(() => expect(fail).toHaveBeenCalledWith(false));
+  fireEvent.click(document.body);
   expect(play).toHaveBeenCalledOnce();
 });
 
