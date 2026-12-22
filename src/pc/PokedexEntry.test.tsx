@@ -100,6 +100,18 @@ describe('PokedexEntry', () => {
     expect(within(move).getByText('LangGraph')).toBeVisible();
   });
 
+  it('lets keyboard visitors scroll the details before reaching the footer', async () => {
+    const user = userEvent.setup();
+    render(<PokedexEntry entry={draftKings} onClose={vi.fn()} onStep={vi.fn()} />);
+
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('region', { name: 'Entry details' })).toHaveFocus();
+    await user.keyboard('{PageDown}');
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveFocus();
+  });
+
   it('focuses Close on open and wraps Tab focus inside the dialog', async () => {
     const user = userEvent.setup();
     const linkedEntry: CareerEntry = {
@@ -113,11 +125,14 @@ describe('PokedexEntry', () => {
 
     expect(close).toHaveFocus();
 
+    await user.tab({ shift: true });
+    expect(link).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('region', { name: 'Entry details' })).toHaveFocus();
     await user.tab();
     expect(link).toHaveFocus();
-
-    await user.tab({ shift: true });
-    expect(close).toHaveFocus();
   });
 
   it('requests close when Escape is pressed', async () => {

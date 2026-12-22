@@ -110,7 +110,7 @@ export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
         </h2>
         <button ref={closeRef} type="button" onClick={onClose}>Close</button>
       </header>
-      <div className="pokedex-entry__body" ref={bodyRef} role="region" aria-label="Entry details">
+      <div className="pokedex-entry__body" ref={bodyRef} role="region" aria-label="Entry details" tabIndex={0}>
         <div className="pokedex-entry__intro">
           <PixelSprite key={entry.id} spriteId={entry.spriteId} label={entry.creatureName} animate />
           <div>
