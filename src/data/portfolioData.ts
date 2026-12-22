@@ -14,6 +14,8 @@ export type CareerEntry = {
   highlight: string;
   result?: string;
   award?: 'gold' | 'silver';
+  context?: string;
+  demo?: { href: string; label: string };
   media?: { src: string; alt: string };
   professionalType: string;
   moves: ProfessionalMove[];
@@ -65,6 +67,7 @@ export const rosterTabs: Roster[] = [
           'TypeScript CDK',
           'IAM / CloudWatch',
         ),
+        context: 'Security reviewers needed to check access scopes and sign-in flows for Microsoft Entra applications.',
         result: 'Cut security review from 4 weeks to 2 hours per ticket.',
         spriteId: 'amazon',
       },
@@ -87,6 +90,7 @@ export const rosterTabs: Roster[] = [
           'Kubernetes / Flux',
           'Terraform / Datadog',
         ),
+        context: 'Teams needed a faster way to investigate cloud spending across three business areas.',
         result: 'Saved 20 hours a week on cloud cost analysis.',
         spriteId: 'draftkings',
       },
@@ -103,6 +107,7 @@ export const rosterTabs: Roster[] = [
           'Built a computer vision system across 20+ dental offices, eliminating 15+ hours per week of manual work per office.',
         professionalType: 'Computer Vision',
         moves: moves('Node.js', 'S3', 'Vercel', 'Roboflow', 'Claude API'),
+        context: 'Dental offices needed a faster way to check inventory without counting supplies by hand.',
         result: 'Automated inventory at 20+ dental offices.',
         spriteId: 'procuremateai',
       },
@@ -119,6 +124,7 @@ export const rosterTabs: Roster[] = [
           'Built Node.js Slack microservices delivering trial data on demand, eliminating 15 hours per week of manual exports.',
         professionalType: 'AI/ML Engineering',
         moves: moves('Node.js', 'Microsoft Graph', 'SharePoint', 'Kubernetes', 'AWS Athena', 'S3'),
+        context: 'Clinical researchers needed trial data without waiting for someone to export it manually.',
         result: 'Saved 15 hours a week on clinical trial data exports.',
         spriteId: 'johnson-johnson',
       },
@@ -135,6 +141,7 @@ export const rosterTabs: Roster[] = [
           'Built a 539-observation state-year panel and hierarchical REML models explaining 77% of enforcement variation.',
         professionalType: 'Data Science Research',
         moves: moves('Python', 'statsmodels', 'Hierarchical REML', 'Panel Data'),
+        context: 'I studied why agricultural enforcement varied across states and years.',
         result: 'Explained 77% of variation in enforcement.',
         spriteId: 'wps-data-lab',
       },
@@ -155,6 +162,7 @@ export const rosterTabs: Roster[] = [
           'Shipped a cross-platform iOS and Android symptom-tracking app used by 250 users logging 10K+ entries.',
         professionalType: 'Health Technology',
         moves: moves('React Native', 'FastAPI', 'PostgreSQL / pgvector', 'Gemini', 'Docker'),
+        context: 'Remetra helps people with autoimmune conditions compare meals with symptoms to spot possible food triggers.',
         result: '250 users logged 10K+ entries.',
         link: { label: 'View on GitHub', href: 'https://github.com/GenerateNU/remetra' },
         spriteId: 'remetra',
@@ -178,8 +186,10 @@ export const rosterTabs: Roster[] = [
           'React',
           'OpenCV',
         ),
+        context: 'ForgetMeNot turns family photos and familiar voices into narrated memories for people living with dementia.',
         result: '2nd at HackRU among 300 teams',
         award: 'silver',
+        media: { src: '/projects/forgetmenot.png', alt: 'ForgetMeNot portal with selectable memory topics around a blue flower' },
         link: { label: 'View on GitHub', href: 'https://github.com/keshavgoel787/ForgetMeNot' },
         spriteId: 'forget-me-not',
       },
@@ -194,8 +204,10 @@ export const rosterTabs: Roster[] = [
           'Placed 1st at CSBase Hacks among 250 teams with a lower-pollution navigation app.',
         professionalType: 'Mobile Engineering',
         moves: moves('Flutter', 'Dart', 'Google Maps API', 'Shelf', 'Docker'),
+        context: 'BreatheEasy ranks walking routes by air quality so pedestrians can choose a route with less pollution.',
         result: '1st at CSBase Hacks among 250 teams',
         award: 'gold',
+        demo: { label: 'Route screenshot', href: 'https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png' },
         link: { label: 'View on GitHub', href: 'https://github.com/Joeweh/BreatheEasy' },
         spriteId: 'breathe-easy',
       },

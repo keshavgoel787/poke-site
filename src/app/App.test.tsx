@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
@@ -138,4 +139,15 @@ it('redirects a catch-all route to the Trainer Card', () => {
 
   expect(screen.getByTestId('current-route')).toHaveTextContent('/');
   expect(screen.getByRole('region', { name: 'Trainer Card' })).toBeVisible();
+});
+
+it('opens an entry from the home roster and restores its launcher', async () => {
+  const user = userEvent.setup();
+  renderApp('/');
+  const card = screen.getByRole('button', {name: 'AWS'});
+  await user.click(card);
+  expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/experience/amazon');
+  await user.keyboard('{Escape}');
+  expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/$/);
+  expect(card).toHaveFocus();
 });

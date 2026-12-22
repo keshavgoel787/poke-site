@@ -1,18 +1,23 @@
-import { useEffect, useId, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import { track } from '../analytics/track';
+import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react';
 import type { CareerEntry } from '../data/portfolioData';
 import { PixelSprite } from './PixelSprite';
 
 type PokedexEntryProps = {
   entry: CareerEntry;
+  onStep?: (delta: -1 | 1) => void;
   onClose: () => void;
 };
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function PokedexEntry({ entry, onClose }: PokedexEntryProps) {
+export function PokedexEntry({ entry, onClose, onStep }: PokedexEntryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [entry.id]);
   const displayedHighlight = entry.highlight.replace(/hours per week/gi, 'hrs/week');
 
   useEffect(() => {
@@ -91,7 +96,7 @@ export function PokedexEntry({ entry, onClose }: PokedexEntryProps) {
       ref={dialogRef}
       className="pokedex-entry"
       aria-modal="true"
-      aria-labelledby={titleId}
+      aria-label={`${entry.creatureName} details`}
       onClick={closeFromBackdrop}
       onKeyDown={containFocus}
       onCancel={(event) => {
@@ -99,38 +104,51 @@ export function PokedexEntry({ entry, onClose }: PokedexEntryProps) {
         onClose();
       }}
     >
-      <h2 id={titleId} className="pokedex-entry__creature">
-        <span>{entry.creatureName}</span> details
-      </h2>
-      <PixelSprite spriteId={entry.spriteId} label={entry.creatureName} animate />
-      <h3 className="pokedex-entry__organization">{entry.organization}</h3>
-      <p className="pokedex-entry__category">{entry.category}</p>
-      <p className="pokedex-entry__role">{entry.role}</p>
-      {entry.category === 'Experience' && entry.dates ? (
-        <p className="pokedex-entry__meta">{entry.dates}</p>
-      ) : null}
-      {entry.category === 'Experience' && entry.location ? (
-        <p className="pokedex-entry__meta">{entry.location}</p>
-      ) : null}
-      <p className="pokedex-entry__highlight">{displayedHighlight}</p>
-
-      <div aria-label="Types">
-        <span>{entry.professionalType}</span>
+      <header>
+        <h2 className="pokedex-entry__organization" aria-live="polite">
+          {entry.creatureName}
+        </h2>
+        <button ref={closeRef} type="button" onClick={onClose}>Close</button>
+      </header>
+      <div className="pokedex-entry__body" ref={bodyRef} role="region" aria-label="Entry details">
+        <div className="pokedex-entry__intro">
+          <PixelSprite key={entry.id} spriteId={entry.spriteId} label={entry.creatureName} animate />
+          <div>
+            <div aria-label="Types"><span>{entry.category}</span> <span>{entry.professionalType}</span></div>
+            {entry.organization !== entry.creatureName && <p>{entry.organization}</p>}
+            <p>{entry.role}</p>
+            {entry.category === 'Experience' && (
+              <div className="pokedex-entry__meta"><span>{entry.dates}</span><span>{entry.location}</span></div>
+            )}
+          </div>
+        </div>
+        <div className="pokedex-entry__highlight">
+          {entry.context && <p>{entry.context}</p>}
+          <p>{displayedHighlight}</p>
+        </div>
+        <ul aria-label="Moves">
+          {entry.moves.map(move => (
+            <li key={move.name} aria-label={`Move: ${move.name}`}>
+              <strong>{move.name}</strong>
+              {move.skill !== move.name && <span>{move.skill}</span>}
+            </li>
+          ))}
+        </ul>
+        {entry.link && (
+          <a href={entry.link.href} target="_blank" rel="noopener noreferrer"
+            onClick={() => track('project-repository-click', entry.id)}>
+            {entry.link.label}
+          </a>
+        )}
+        {entry.demo && <a href={entry.demo.href} target="_blank" rel="noopener noreferrer">{entry.demo.label}</a>}
+        {entry.media && <img loading="lazy" src={entry.media.src} alt={entry.media.alt} />}
       </div>
-
-      <ul aria-label="Moves">
-        {entry.moves.map((move, index) => (
-          <li key={`${move.name}-${index}`} aria-label={`Move: ${move.name}`}>
-            <strong>{move.name}</strong>
-            {move.skill !== move.name ? <span>{move.skill}</span> : null}
-          </li>
-        ))}
-      </ul>
-
-      {entry.link ? <a href={entry.link.href}>{entry.link.label}</a> : null}
-      <button ref={closeRef} type="button" onClick={onClose}>
-        Close
-      </button>
+      {onStep && (
+        <footer>
+          <button type="button" onClick={() => onStep(-1)}>Previous</button>
+          <button type="button" onClick={() => onStep(1)}>Next</button>
+        </footer>
+      )}
     </dialog>
   );
 }

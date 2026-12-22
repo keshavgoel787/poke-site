@@ -164,7 +164,7 @@ describe('handheld reference visual system', () => {
 
   it('keeps visible technology names at the regular popup text weight', () => {
     expect(
-      declarationsFor('dialog.pokedex-entry > ul[aria-label="Moves"] strong'),
+      declarationsFor('dialog.pokedex-entry ul[aria-label="Moves"] strong'),
     ).toMatch(/font-weight:\s*400;/);
   });
 
@@ -185,11 +185,11 @@ describe('handheld reference visual system', () => {
     expect(declarationsFor('.party-card__name')).not.toContain('text-shadow');
     expect(declarationsFor('.party-card__metadata')).toContain('font-size: 0.94rem');
     expect(
-      declarationsFor('dialog.pokedex-entry > .pokedex-entry__highlight'),
-    ).toMatch(/line-height:\s*(?:1\.[2-9]|[2-9](?:\.\d+)?);/);
+      declarationsFor('.pokedex-entry__highlight'),
+    ).toMatch(/line-height:\s*(?:1\.[2-9]\d*|[2-9](?:\.\d+)?);/);
     expect(
-      declarationsFor('dialog.pokedex-entry > ul[aria-label="Moves"]'),
-    ).toMatch(/line-height:\s*(?:1\.[2-9]|[2-9](?:\.\d+)?);/);
+      declarationsFor('dialog.pokedex-entry ul[aria-label="Moves"]'),
+    ).toMatch(/line-height:\s*(?:1\.[2-9]\d*|[2-9](?:\.\d+)?);/);
   });
 
   it('renders the selected pixel landscape as a fixed, covered page background', () => {
@@ -394,7 +394,8 @@ describe('handheld reference visual system', () => {
   });
 
   it('presents roster details as a fixed modal with a backdrop', () => {
-    expect(globalStyles).toMatch(/dialog\.pokedex-entry\[open\]\s*{/);
+    expect(declarationsFor('.pokedex-entry__body')).toContain('overflow: auto');
+    expect(declarationsFor('html:has(dialog[open])')).toContain('overflow: hidden');
     expect(globalStyles).toMatch(
       /dialog\.pokedex-entry\[open\][\s\S]*position: fixed;[\s\S]*width: min\(calc\(100% - 1rem\), 48rem\);[\s\S]*max-height: calc\(100dvh - 1rem\);[\s\S]*overflow: auto;/,
     );

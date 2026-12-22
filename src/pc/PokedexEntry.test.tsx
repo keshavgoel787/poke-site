@@ -15,9 +15,7 @@ describe('PokedexEntry', () => {
     expect(entry.tagName).toBe('DIALOG');
     expect(entry).toHaveAttribute('open');
     expect(entry).toHaveClass('pokedex-entry');
-    expect(
-      within(entry).getByRole('heading', { name: 'DraftKings details', level: 2 }),
-    ).toBeVisible();
+    expect(within(entry).getAllByRole('heading')).toHaveLength(1);
     expect(within(entry).getByRole('heading', { name: 'DraftKings' })).toBeVisible();
     expect(within(entry).getByText('Jun 2026 - Aug 2026')).toBeVisible();
     expect(within(entry).getByText('Boston, MA')).toBeVisible();
@@ -26,6 +24,27 @@ describe('PokedexEntry', () => {
     expect(within(entry).getByText('Software Engineering Intern')).toBeVisible();
     expect(within(entry).getByText('Software Engineering')).toBeVisible();
     expect(within(entry).getAllByRole('listitem', { name: /move:/i })).toHaveLength(5);
+  });
+
+  it('explains the project and links to source in a new tab', () => {
+    const send = vi.fn();
+    vi.stubGlobal('umami', {track: send});
+    render(<PokedexEntry entry={rosterTabs[1].entries[0]} onClose={vi.fn()} />);
+    expect(screen.getByText(/meals/i)).toBeVisible();
+    const link = screen.getByRole('link', {name: 'View on GitHub'});
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('href', 'https://github.com/GenerateNU/remetra');
+    fireEvent.click(link);
+    expect(send.mock.calls).toEqual([['project-repository-click', {entry: 'remetra'}]]);
+    vi.unstubAllGlobals();
+  });
+
+  it('offers the published demo for each project that has one', () => {
+    const { rerender } = render(<PokedexEntry entry={rosterTabs[1].entries[1]} onClose={vi.fn()} />);
+    expect(screen.getByRole('img', {name: /memory topics/i})).toHaveAttribute('loading', 'lazy');
+    rerender(<PokedexEntry entry={rosterTabs[1].entries[2]} onClose={vi.fn()} />);
+    expect(screen.getByRole('link', {name: 'Route screenshot'})).toHaveAttribute('href',
+      'https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png');
   });
 
   it('renders the optional entry link when one is provided', () => {

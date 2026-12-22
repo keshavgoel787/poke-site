@@ -117,7 +117,7 @@ describe('CareerPC', () => {
     ).toBeVisible();
     expect(screen.queryByText('Generate')).not.toBeInTheDocument();
     expect(screen.queryByText('VDart')).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'AWS details' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'AWS' })).toBeVisible();
     expect(screen.getAllByRole('listitem', { name: /move:/i }).length).toBeGreaterThan(0);
     expect(screen.getByTestId('background-music')).toHaveAttribute(
       'src',
@@ -177,14 +177,14 @@ describe('CareerPC', () => {
     }
   });
 
-  it('opens a selected card dialog without changing the active tab route', async () => {
+  it('opens a selected card dialog on a shareable route', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience');
 
     await user.click(screen.getByRole('button', { name: 'DraftKings' }));
 
     expect(screen.getByTestId('current-route')).toHaveTextContent(
-      /^\/pokemon\/experience$/,
+      /^\/pokemon\/experience\/draftkings$/,
     );
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
@@ -441,7 +441,7 @@ describe('CareerPC', () => {
     await user.keyboard('{ArrowRight}{Enter}');
 
     expect(draftKings).not.toHaveAttribute('aria-pressed');
-    expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/experience$/);
+    expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/experience\/draftkings$/);
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
 
@@ -455,7 +455,7 @@ describe('CareerPC', () => {
     await user.keyboard('{ArrowUp} ');
 
     expect(forgetMeNot).not.toHaveAttribute('aria-pressed');
-    expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/projects$/);
+    expect(screen.getByTestId('current-route')).toHaveTextContent(/^\/pokemon\/projects\/forgetmenot$/);
     expect(screen.getByRole('dialog', { name: 'ForgetMeNot details' })).toBeVisible();
   });
 
@@ -536,7 +536,7 @@ describe('CareerPC', () => {
     expect(selectedCard).toHaveFocus();
   });
 
-  it('closes a locally selected dialog without changing history and restores launcher focus', async () => {
+  it('closes a locally selected dialog in one history step and restores launcher focus', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience', '/before-pc');
     const launcher = screen.getByRole('button', { name: 'DraftKings' });
@@ -558,7 +558,7 @@ describe('CareerPC', () => {
     expect(screen.getByTestId('current-route')).toHaveTextContent('/before-pc');
   });
 
-  it('closes a locally selected dialog with Escape without changing history and restores launcher focus', async () => {
+  it('closes a locally selected dialog with Escape in one history step and restores launcher focus', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience', '/before-pc');
     const launcher = screen.getByRole('button', { name: 'DraftKings' });
@@ -574,7 +574,7 @@ describe('CareerPC', () => {
     expect(screen.getByTestId('current-route')).toHaveTextContent('/before-pc');
   });
 
-  it('closes a locally selected dialog from its backdrop without changing history and restores launcher focus', async () => {
+  it('closes a locally selected dialog from its backdrop in one history step and restores launcher focus', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience', '/before-pc');
     const launcher = screen.getByRole('button', { name: 'DraftKings' });
@@ -603,41 +603,36 @@ describe('CareerPC', () => {
     expect(screen.getByTestId('current-route')).toHaveTextContent('/before-pc');
   });
 
-  it('clears local selection across same-tab history navigation to direct entry routes', async () => {
+  it('cycles in one history slot and restores the original launcher on Back', async () => {
     const user = userEvent.setup();
-    renderCareerPC(
-      '/pokemon/experience',
-      '/pokemon/experience/amazon',
-      '/pokemon/experience/draftkings',
-    );
-
-    await user.click(screen.getByRole('button', { name: 'DraftKings' }));
-    await user.click(screen.getByRole('button', { name: 'Back in history' }));
-
-    expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/experience/amazon');
-    expect(screen.getByRole('dialog', { name: 'AWS details' })).toBeVisible();
-
-    await user.click(screen.getByRole('button', { name: 'Forward in history' }));
-    expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/experience');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Forward in history' }));
-    expect(screen.getByTestId('current-route')).toHaveTextContent(
-      '/pokemon/experience/draftkings',
-    );
-    expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
-
-    await user.click(screen.getByRole('button', { name: 'Close' }));
-
-    expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/experience');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const send = vi.fn();
+    vi.stubGlobal('umami', {track: send});
+    renderCareerPC('/pokemon/projects');
+    const card = screen.getByRole('button', {name: 'Remetra'});
+    await user.click(card);
+    await user.click(screen.getByRole('button', {name: 'Previous'}));
+    expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/projects/breathe-easy');
+    const body = screen.getByRole('region', {name: 'Entry details'});
+    body.scrollTop = 130;
+    await user.click(screen.getByRole('button', {name: 'Next'}));
+    expect(body.scrollTop).toBe(0);
+    await user.click(screen.getByRole('button', {name: 'Next'}));
+    expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/projects/forgetmenot');
+    await user.click(screen.getByRole('button', {name: 'Back in history'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(card).toHaveFocus();
+    await user.click(screen.getByRole('button', {name: 'Forward in history'}));
+    expect(screen.getByRole('dialog', {name: 'ForgetMeNot details'})).toBeVisible();
+    expect(send).toHaveBeenCalledTimes(4);
+    expect(send).toHaveBeenLastCalledWith('project-open', {entry: 'forgetmenot'});
+    vi.unstubAllGlobals();
   });
 
   it('clears local selection before recovering a same-tab invalid entry route', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience', '/pokemon/experience/missing');
-
     await user.click(screen.getByRole('button', { name: 'DraftKings' }));
+    await user.click(screen.getByRole('button', { name: 'Back in history' }));
     await user.click(screen.getByRole('button', { name: 'Back in history' }));
 
     expect(screen.getByTestId('current-route')).toHaveTextContent('/pokemon/experience');

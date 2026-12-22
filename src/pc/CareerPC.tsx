@@ -1,3 +1,4 @@
+import { track } from '../analytics/track';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { playBleep } from '../audio/playBleep';
@@ -9,6 +10,7 @@ import { PokedexEntry } from './PokedexEntry';
 import { usePreferences } from '../preferences/usePreferences';
 
 type RecoveryLocationState = {
+  launcherId?: string;
   pokemonRouteRecovered?: boolean;
 };
 
@@ -19,23 +21,13 @@ export function CareerPC() {
   const resolvedRoute = resolvePokemonRoute(tab, entryId);
   const box = getRoster(resolvedRoute.tab) ?? publishedRosterTabs[0];
   const interestsActive = box.id === 'interests';
-  const routeSelectedEntry = box.entries.find(
-    (entry) => entry.id === resolvedRoute.entryId,
-  );
-  const [localSelectedEntryId, setLocalSelectedEntryId] = useState<string | null>(null);
-  const hasEntryUrlSegment = entryId !== undefined;
-  const localSelectedEntry = hasEntryUrlSegment
-    ? undefined
-    : box.entries.find((entry) => entry.id === localSelectedEntryId);
-  const selectedEntry = interestsActive ? undefined : routeSelectedEntry ?? localSelectedEntry;
+  const selectedEntry = box.entries.find(entry => entry.id === resolvedRoute.entryId);
   const recoveryState = location.state as RecoveryLocationState | null;
   const showRecoveryMessage =
     resolvedRoute.recovered || recoveryState?.pokemonRouteRecovered === true;
   const [focusedBoxId, setFocusedBoxId] = useState(box.id);
   const boxTabRefs = useRef<Array<HTMLAnchorElement | null>>([]);
-  const boxPanelRef = useRef<HTMLElement>(null);
-  const launchingEntryIdRef = useRef<string | null>(null);
-  const previousEntryIdRef = useRef(selectedEntry?.id);
+  const launcher = useRef<{ id: string; internal: boolean } | null>(null);
   const {
     soundEnabled,
     setSoundEnabled,
@@ -69,49 +61,36 @@ export function CareerPC() {
 
   useEffect(() => {
     setFocusedBoxId(box.id);
-    setLocalSelectedEntryId(null);
   }, [box.id]);
 
-  useEffect(() => {
-    if (hasEntryUrlSegment) {
-      setLocalSelectedEntryId(null);
-    }
-  }, [hasEntryUrlSegment]);
-
+  const launcherId = recoveryState?.launcherId;
   useEffect(() => {
     if (selectedEntry) {
-      launchingEntryIdRef.current = selectedEntry.id;
+      launcher.current = { id: launcherId ?? selectedEntry.id, internal: Boolean(launcherId) };
+    } else if (launcher.current) {
+      const { id, internal } = launcher.current;
+      document.getElementById(`entry-${id}`)?.focus({ preventScroll: internal });
+      launcher.current = null;
     }
-  }, [selectedEntry]);
+  }, [selectedEntry, launcherId]);
 
-  useEffect(() => {
-    const previousEntryId = previousEntryIdRef.current;
-    previousEntryIdRef.current = selectedEntry?.id;
-
-    if (
-      selectedEntry?.id ||
-      !previousEntryId ||
-      launchingEntryIdRef.current !== previousEntryId
-    ) {
-      return;
-    }
-
-    document.getElementById(`entry-${previousEntryId}`)?.focus({ preventScroll: true });
-    launchingEntryIdRef.current = null;
-  }, [selectedEntry?.id]);
-
-  const selectEntry = (selectedId: string) => {
+  const selectEntry = (id: string) => {
     playEnabledBleep();
-    setLocalSelectedEntryId(selectedId);
+    track(box.id === 'projects' ? 'project-open' : 'experience-open', id);
+    navigate(pokemonPath(box.id, id), {
+      replace: Boolean(selectedEntry),
+      state: selectedEntry ? location.state : { launcherId: id },
+    });
+  };
+
+  const stepEntry = (delta: -1 | 1) => {
+    const index = box.entries.findIndex(entry => entry.id === selectedEntry?.id);
+    selectEntry(box.entries[(index + delta + box.entries.length) % box.entries.length].id);
   };
 
   const closeEntry = () => {
-    if (routeSelectedEntry) {
-      navigate(pokemonPath(resolvedRoute.tab), { replace: true });
-      return;
-    }
-
-    setLocalSelectedEntryId(null);
+    if (launcherId) navigate(-1);
+    else navigate(pokemonPath(box.id), { replace: true });
   };
 
   const moveTabFocus = (event: KeyboardEvent<HTMLAnchorElement>, currentIndex: number) => {
@@ -188,7 +167,6 @@ export function CareerPC() {
       </nav>
 
       <section
-        ref={boxPanelRef}
         id="box-panel-active"
         role="tabpanel"
         aria-labelledby={`box-tab-${box.id}`}
@@ -202,7 +180,7 @@ export function CareerPC() {
           ariaLabel={interestsActive ? 'Interest entries' : 'Career entries'}
         />
       </section>
-      {selectedEntry ? <PokedexEntry entry={selectedEntry} onClose={closeEntry} /> : null}
+      {selectedEntry ? <PokedexEntry entry={selectedEntry} onStep={stepEntry} onClose={closeEntry} /> : null}
     </section>
   );
 }
