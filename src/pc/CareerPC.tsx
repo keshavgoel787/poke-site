@@ -168,6 +168,7 @@ export function CareerPC() {
       </nav>
 
       <section
+        key={box.id}
         id="box-panel-active"
         role="tabpanel"
         aria-labelledby={`box-tab-${box.id}`}

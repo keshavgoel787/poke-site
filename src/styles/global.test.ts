@@ -183,7 +183,11 @@ describe('handheld reference visual system', () => {
       );
     }
     expect(declarationsFor('.party-card__name')).not.toContain('text-shadow');
-    expect(declarationsFor('.party-card__metadata')).toContain('font-size: 0.94rem');
+    const metadata = declarationsFor('.party-card__metadata');
+    expect(Number(metadata.match(/font-size:\s*([\d.]+)rem/)?.[1])).toBeGreaterThan(1);
+    expect(declarationsFor('.party-card__result')).toContain('color: #145497');
+    expect(declarationsFor('[role="tablist"] [role="tab"][aria-selected="true"]'))
+      .toMatch(/inset 0 [1-9]\d*px/);
     expect(
       declarationsFor('.pokedex-entry__highlight'),
     ).toMatch(/line-height:\s*(?:1\.[2-9]\d*|[2-9](?:\.\d+)?);/);

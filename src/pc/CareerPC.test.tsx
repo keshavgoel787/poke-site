@@ -185,6 +185,17 @@ describe('CareerPC', () => {
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
 
+  it('restarts the roster entrance on tab change without losing keyboard focus', async () => {
+    const user = userEvent.setup();
+    renderCareerPC('/pokemon/experience');
+    const oldPanel = screen.getByRole('tabpanel');
+    const projects = screen.getByRole('tab', { name: /projects/i });
+    await user.click(projects);
+    expect(screen.getByRole('tabpanel')).not.toBe(oldPanel);
+    expect(projects).toHaveFocus();
+    expect(projects).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('starts music on first visit without logging a manual play and remembers Pause', async () => {
     const user = userEvent.setup();
     const send = vi.fn();
