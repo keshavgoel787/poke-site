@@ -9,7 +9,7 @@ The portfolio has two panels and a shareable detail view:
 1. The **Trainer Card** introduces Keshav, shows the chibi trainer scene, links to the
    résumé and professional profiles, and provides a separate **Keshav's Pokémon** card.
 2. **Keshav's PC** contains exactly two roster tabs. **Experience** lists AWS,
-   DraftKings, ProcureMate AI, Johnson & Johnson, and WPS Data Lab; **Projects** lists
+   DraftKings, Yale Gerstein Lab, ProcureMate AI, Johnson & Johnson, and WPS Data Lab; **Projects** lists
    Remetra, ForgetMeNot, and BreatheEasy.
 3. Selecting any roster card opens its route-driven Pokédex-style detail dialog. A
    detail can also be opened directly at `/pokemon/:tab/:entryId`. Previous and Next stay in the current roster. Back returns to the original card.
@@ -42,7 +42,8 @@ Each published project has a 1200×630 pixel-art share card in
 `public/projects/<id>-share.png`. The Vite build creates a copy of the app HTML
 with project-specific social metadata at `dist/pokemon/projects/<id>.html`.
 When adding a project, include its PNG and a matching rewrite before the
-catch-all in `vercel.json`. Keep the card number in sync with roster order.
+catch-all in `vercel.json`. Assign each new experience or project the next unused
+`dexNumber`. Keep existing numbers stable to match published share cards.
 
 Vercel Analytics and Umami record page views. Optional Umami events cover
 résumé opens/downloads, GitHub, LinkedIn, email clicks/copies, entry opens,

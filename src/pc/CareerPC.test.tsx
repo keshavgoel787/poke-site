@@ -544,7 +544,7 @@ describe('CareerPC', () => {
     expect(projects).toHaveFocus();
   });
 
-  it('matches the displayed columns and skips missing cells', async () => {
+  it('matches the displayed columns and reaches the last experience', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience');
     const grid = screen.getByRole('list', { name: 'Career entries' });
@@ -558,7 +558,18 @@ describe('CareerPC', () => {
     await user.keyboard('{ArrowDown}');
     expect(cards[2]).toHaveFocus();
     await user.keyboard('{ArrowRight}{ArrowDown}');
-    expect(cards[3]).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'WPS Data Lab' })).toHaveFocus();
+  });
+
+  it('keeps focus on the current project when the cell below is empty', async () => {
+    const user = userEvent.setup();
+    renderCareerPC('/pokemon/projects');
+    const grid = screen.getByRole('list', { name: 'Career entries' });
+    grid.style.gridTemplateColumns = '300px 300px';
+    const second = within(grid).getByRole('button', { name: 'ForgetMeNot' });
+    second.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(second).toHaveFocus();
   });
 
   it('moves grid focus with the arrow keys', async () => {

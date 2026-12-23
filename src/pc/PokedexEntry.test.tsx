@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { rosterTabs, type CareerEntry } from '../data/portfolioData';
+import { getRosterEntry, rosterTabs, type CareerEntry } from '../data/portfolioData';
 import { PokedexEntry } from './PokedexEntry';
 
 const amazon = rosterTabs[0].entries[0];
@@ -24,6 +24,25 @@ describe('PokedexEntry', () => {
     expect(within(entry).getByText('Software Engineering Intern')).toBeVisible();
     expect(within(entry).getByText('Software Engineering')).toBeVisible();
     expect(within(entry).getAllByRole('listitem', { name: /move:/i })).toHaveLength(5);
+  });
+
+  it.each([
+    ['wps-data-lab', 'WPS-Data-Lab'],
+    ['gerstein-lab', 'gerstein-lab-research'],
+  ])('opens %s research separately without reporting a project click', (id, repository) => {
+    const send = vi.fn();
+    vi.stubGlobal('umami', { track: send });
+    try {
+      render(<PokedexEntry entry={getRosterEntry('experience', id)!} onClose={vi.fn()} />);
+      const link = screen.getByRole('link', { name: /view research/i });
+      expect(link).toHaveAttribute('href', 'https://github.com/keshavgoel787/' + repository);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      fireEvent.click(link);
+      expect(send).not.toHaveBeenCalledWith('project-repository-click', expect.anything());
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('explains the project and links to source in a new tab', () => {
@@ -78,11 +97,13 @@ describe('PokedexEntry', () => {
     expect(screen.getByRole('link', { name: /GitHub/i })).toBeVisible();
   });
 
-  it('continues numbering into projects and shows only the earned trophies', () => {
+  it('preserves published project numbers and shows only the earned trophies', () => {
     const draw = (entry: CareerEntry) => <PokedexEntry entry={entry} onClose={vi.fn()} />;
     const { rerender } = render(draw(amazon));
     expect(screen.getByText('No. 001')).toBeVisible();
     expect(screen.queryByLabelText(/trophy/i)).toBeNull();
+    rerender(draw(rosterTabs[1].entries[0]));
+    expect(screen.getByText('No. 006')).toBeVisible();
     rerender(draw(rosterTabs[1].entries[1]));
     expect(screen.getByText('No. 007')).toBeVisible();
     expect(screen.getByLabelText('Silver trophy')).toBeVisible();

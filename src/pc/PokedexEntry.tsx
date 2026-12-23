@@ -1,11 +1,9 @@
 import { track } from '../analytics/track';
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { publishedRosterTabs, type CareerEntry } from '../data/portfolioData';
+import type { CareerEntry } from '../data/portfolioData';
 import { PixelSprite } from './PixelSprite';
 import { ProjectPreview } from './ProjectPreview';
 import { Trophy } from './Trophy';
-
-const dex = publishedRosterTabs.flatMap(tab => tab.entries);
 
 type PokedexEntryProps = {
   entry: CareerEntry;
@@ -21,7 +19,6 @@ export function PokedexEntry({ entry, onClose, onStep, musicButton }: PokedexEnt
   const closeRef = useRef<HTMLButtonElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
-  const number = dex.findIndex(item => item.id === entry.id) + 1;
   const displayedHighlight = entry.highlight.replace(/hours per week/gi, 'hrs/week');
 
   useEffect(() => {
@@ -125,7 +122,7 @@ export function PokedexEntry({ entry, onClose, onStep, musicButton }: PokedexEnt
       }}
     >
       <header>
-        {number > 0 && <span className="dex-number">No. {String(number).padStart(3, '0')}</span>}
+        {entry.dexNumber && <span className="dex-number">No. {String(entry.dexNumber).padStart(3, '0')}</span>}
         <h2 className="pokedex-entry__organization" aria-live="polite">
           {entry.creatureName}
         </h2>
@@ -140,14 +137,17 @@ export function PokedexEntry({ entry, onClose, onStep, musicButton }: PokedexEnt
               {entry.organization !== entry.creatureName && <p>{entry.organization}</p>}
               <p>{entry.role}</p>
               {entry.category === 'Experience' && (
-                <div className="pokedex-entry__meta"><span>{entry.dates}</span><span>{entry.location}</span></div>
+                <div className="pokedex-entry__meta">
+                  <span>{entry.dates}</span>
+                  {entry.location && <span>{entry.location}</span>}
+                </div>
               )}
             </div>
           </div>
           {entry.link && (
             <div className="project-actions">
               <a href={entry.link.href} target="_blank" rel="noopener noreferrer"
-                onClick={() => track('project-repository-click', entry.id)}>
+                onClick={entry.category === 'Project' ? () => track('project-repository-click', entry.id) : undefined}>
                 {entry.link.label}
               </a>
             </div>

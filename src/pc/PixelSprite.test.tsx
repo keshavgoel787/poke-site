@@ -66,6 +66,7 @@ describe('PixelSprite', () => {
   );
 
   it.each([
+    'gerstein-lab',
     'bhangra',
     'sigma-beta-rho',
     'games-collecting',

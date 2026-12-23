@@ -14,6 +14,7 @@ it('provides exactly the approved roster tabs and visible entries', () => {
   expect(rosterTabs[0].entries.map((entry) => entry.organization)).toEqual([
     'Amazon Web Services (AWS)',
     'DraftKings',
+    'Yale Gerstein Lab',
     'ProcureMate AI',
     'Johnson & Johnson',
     'WPS Data Lab',
@@ -26,6 +27,7 @@ it('provides exactly the approved roster tabs and visible entries', () => {
   expect(visibleEntries().map((entry) => entry.creatureName)).toEqual([
     'AWS',
     'DraftKings',
+    'Yale Gerstein Lab',
     'ProcureMate AI',
     'Johnson & Johnson',
     'WPS Data Lab',
@@ -94,6 +96,10 @@ it('uses one source-verified highlight and one or more source-verified moves per
         'Built a LangGraph agent querying Snowflake across 3 verticals, cutting cloud-cost analysis by 20 hours per week.',
       moves: ['LangGraph', 'Snowflake', 'TypeScript StateGraph', 'Kubernetes / Flux', 'Terraform / Datadog'],
     },
+    'gerstein-lab': {
+      highlight: 'My kinship algorithm classified all 206,609 pairs the same way as PLINK 2.',
+      moves: ['Python', 'NumPy', 'PLINK 2', 'Circom'],
+    },
     procuremateai: {
       highlight:
         'Built a computer vision system across 20+ dental offices, eliminating 15+ hours per week of manual work per office.',
@@ -134,11 +140,10 @@ it('uses one source-verified highlight and one or more source-verified moves per
   }
 });
 
-it('provides dates and location for every experience entry', () => {
+it('provides dates and verified locations for experience entries', () => {
   const experienceEntries = rosterTabs[0].entries;
 
   expect(experienceEntries.every((entry) => entry.dates?.trim())).toBe(true);
-  expect(experienceEntries.every((entry) => entry.location?.trim())).toBe(true);
   expect(experienceEntries.map(({ role, dates, location }) => ({ role, dates, location }))).toEqual([
     {
       role: 'Software Development Engineer Intern',
@@ -149,6 +154,11 @@ it('provides dates and location for every experience entry', () => {
       role: 'Software Engineering Intern',
       dates: 'Jun 2026 - Aug 2026',
       location: 'Boston, MA',
+    },
+    {
+      role: 'Computer Science Research Assistant',
+      dates: 'Oct 2026 - Present',
+      location: undefined,
     },
     {
       role: 'Software Engineering Intern',
@@ -197,10 +207,10 @@ it('provides verified professional links for the trainer profile', () => {
 
 it('surfaces outcomes for every published entry and repositories for projects', () => {
   const entries = professionalEntries();
-  [/4 weeks to 2 hours/, /20 hours/, /20\+ dental/, /15 hours/, /77%/, /250 users.*10K\+/, /2nd.*300/, /1st.*250/]
+  [/4 weeks to 2 hours/, /20 hours/, /206,609/, /20\+ dental/, /15 hours/, /77%/, /250 users.*10K\+/, /2nd.*300/, /1st.*250/]
     .forEach((pattern, i) => expect(entries[i].result).toMatch(pattern));
   expect(entries.filter(e => e.award).map(e => e.id)).toEqual(['forgetmenot', 'breathe-easy']);
-  expect(entries.slice(5).map(e => e.link?.href)).toEqual([
+  expect(getRoster('projects')!.entries.map(e => e.link?.href)).toEqual([
     'https://github.com/GenerateNU/remetra',
     'https://github.com/keshavgoel787/ForgetMeNot',
     'https://github.com/Joeweh/BreatheEasy',

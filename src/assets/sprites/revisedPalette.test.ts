@@ -12,6 +12,8 @@ import foodExplorerA from './food-explorer-a.svg?raw';
 import foodExplorerB from './food-explorer-b.svg?raw';
 import gamesCollectingA from './games-collecting-a.svg?raw';
 import gamesCollectingB from './games-collecting-b.svg?raw';
+import gersteinLabA from './gerstein-lab-a.svg?raw';
+import gersteinLabB from './gerstein-lab-b.svg?raw';
 import hikingA from './hiking-a.svg?raw';
 import hikingB from './hiking-b.svg?raw';
 import johnsonJohnsonA from './johnson-johnson-a.svg?raw';
@@ -42,6 +44,7 @@ const approvedPalette = new Set([
 const spritePairs = [
   { name: 'AWS', frameA: amazonA, frameB: amazonB },
   { name: 'DraftKings', frameA: draftKingsA, frameB: draftKingsB },
+  { name: 'Yale Gerstein Lab', frameA: gersteinLabA, frameB: gersteinLabB },
   { name: 'ProcureMate AI', frameA: procureMateA, frameB: procureMateB },
   { name: 'Johnson & Johnson', frameA: johnsonJohnsonA, frameB: johnsonJohnsonB },
   { name: 'WPS Data Lab', frameA: wpsDataLabA, frameB: wpsDataLabB },

@@ -15,6 +15,8 @@ import gamesCollectingA from '../assets/sprites/games-collecting-a.svg';
 import gamesCollectingB from '../assets/sprites/games-collecting-b.svg';
 import generateA from '../assets/sprites/generate-a.svg';
 import generateB from '../assets/sprites/generate-b.svg';
+import gersteinLabA from '../assets/sprites/gerstein-lab-a.svg';
+import gersteinLabB from '../assets/sprites/gerstein-lab-b.svg';
 import hikingA from '../assets/sprites/hiking-a.svg';
 import hikingB from '../assets/sprites/hiking-b.svg';
 import interestsA from '../assets/sprites/interests-a.svg';
@@ -60,6 +62,7 @@ const sprites: Record<string, SpriteFrames> = {
   'games-collecting': { frameA: gamesCollectingA, frameB: gamesCollectingB },
   generate: { frameA: generateA, frameB: generateB },
   generex: { frameA: generateA, frameB: generateB },
+  'gerstein-lab': { frameA: gersteinLabA, frameB: gersteinLabB },
   hiking: { frameA: hikingA, frameB: hikingB },
   interests: { frameA: interestsA, frameB: interestsB },
   'johnson-johnson': { frameA: johnsonJohnsonA, frameB: johnsonJohnsonB },

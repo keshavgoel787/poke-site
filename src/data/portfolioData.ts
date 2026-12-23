@@ -4,6 +4,7 @@ export type ProfessionalMove = { name: string; skill: string };
 
 export type CareerEntry = {
   id: string;
+  dexNumber?: number;
   creatureName: string;
   organization: string;
   role: string;
@@ -50,6 +51,7 @@ export const rosterTabs: Roster[] = [
     entries: [
       {
         id: 'amazon',
+        dexNumber: 1,
         creatureName: 'AWS',
         organization: 'Amazon Web Services (AWS)',
         role: 'Software Development Engineer Intern',
@@ -73,6 +75,7 @@ export const rosterTabs: Roster[] = [
       },
       {
         id: 'draftkings',
+        dexNumber: 2,
         creatureName: 'DraftKings',
         organization: 'DraftKings',
         role: 'Software Engineering Intern',
@@ -95,7 +98,25 @@ export const rosterTabs: Roster[] = [
         spriteId: 'draftkings',
       },
       {
+        id: 'gerstein-lab',
+        dexNumber: 9,
+        creatureName: 'Yale Gerstein Lab',
+        organization: 'Yale Gerstein Lab',
+        role: 'Computer Science Research Assistant',
+        category: 'Experience',
+        cardMetadata: 'Oct 2026 - Present',
+        dates: 'Oct 2026 - Present',
+        highlight: 'My kinship algorithm classified all 206,609 pairs the same way as PLINK 2.',
+        professionalType: 'Computational Genomics',
+        moves: moves('Python', 'NumPy', 'PLINK 2', 'Circom'),
+        context: 'I analyze DNA to estimate how closely two people are related. I also built a prototype that verifies a family relationship without revealing either person’s genetic data.',
+        result: 'Matched PLINK 2 on all 206,609 pairs tested.',
+        link: { label: 'View Research', href: 'https://github.com/keshavgoel787/gerstein-lab-research' },
+        spriteId: 'gerstein-lab',
+      },
+      {
         id: 'procuremateai',
+        dexNumber: 3,
         creatureName: 'ProcureMate AI',
         organization: 'ProcureMate AI',
         role: 'Software Engineering Intern',
@@ -113,6 +134,7 @@ export const rosterTabs: Roster[] = [
       },
       {
         id: 'johnson-johnson',
+        dexNumber: 4,
         creatureName: 'Johnson & Johnson',
         organization: 'Johnson & Johnson',
         role: 'Software Engineering Co-op',
@@ -130,6 +152,7 @@ export const rosterTabs: Roster[] = [
       },
       {
         id: 'wps-data-lab',
+        dexNumber: 5,
         creatureName: 'WPS Data Lab',
         organization: 'WPS Data Lab',
         role: 'Data Science Research Assistant',
@@ -143,6 +166,7 @@ export const rosterTabs: Roster[] = [
         moves: moves('Python', 'statsmodels', 'Hierarchical REML', 'Panel Data'),
         context: 'I combined EPA records with injury and staffing data to study how states enforce agricultural worker protections.',
         result: 'Explained 77% of variation in worker protection enforcement.',
+        link: { label: 'View Research', href: 'https://github.com/keshavgoel787/WPS-Data-Lab' },
         spriteId: 'wps-data-lab',
       },
     ],
@@ -153,6 +177,7 @@ export const rosterTabs: Roster[] = [
     entries: [
       {
         id: 'remetra',
+        dexNumber: 6,
         creatureName: 'Remetra',
         organization: 'Remetra',
         role: 'Autoimmune symptom-tracking application',
@@ -170,6 +195,7 @@ export const rosterTabs: Roster[] = [
       },
       {
         id: 'forgetmenot',
+        dexNumber: 7,
         creatureName: 'ForgetMeNot',
         organization: 'ForgetMeNot',
         role: 'AI dementia-care platform',
@@ -196,6 +222,7 @@ export const rosterTabs: Roster[] = [
       },
       {
         id: 'breathe-easy',
+        dexNumber: 8,
         creatureName: 'BreatheEasy',
         organization: 'BreatheEasy',
         role: 'Lower-pollution navigation application',
