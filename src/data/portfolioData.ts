@@ -220,10 +220,10 @@ export const rosterTabs: Roster[] = [
     entries: [
       { id: 'bhangra', creatureName: 'Bhangra', organization: 'Bhangra', role: 'Captain', category: 'Interest', cardMetadata: 'Dance · Performance', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'bhangra' },
       { id: 'sigma-beta-rho', creatureName: 'Sigma Beta Rho', organization: 'Sigma Beta Rho', role: 'Fundraising & Academic Lead', category: 'Interest', cardMetadata: 'Leadership · Community', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'sigma-beta-rho' },
-      { id: 'games-collecting', creatureName: 'Games & Collecting', organization: 'Games & Collecting', role: 'Pokémon · Destiny 2 · League', category: 'Interest', cardMetadata: 'Cards · Games', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'games-collecting' },
-      { id: 'hiking', creatureName: 'Hiking', organization: 'Hiking', role: 'Trails & outdoors', category: 'Interest', cardMetadata: 'Explore · Recharge', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'hiking' },
+      { id: 'games-collecting', creatureName: 'Games & Collecting', organization: 'Games & Collecting', role: 'Pokémon · Destiny\u00a02 · League · Elden\u00a0Ring', category: 'Interest', cardMetadata: 'Cards · Games', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'games-collecting' },
+      { id: 'hiking', creatureName: 'Hiking', organization: 'Hiking', role: 'Exploring trails', category: 'Interest', cardMetadata: 'Explore · Recharge', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'hiking' },
       { id: 'music', creatureName: 'Music', organization: 'Music', role: 'House & R&B', category: 'Interest', cardMetadata: 'Listen · Discover', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'music' },
-      { id: 'food-explorer', creatureName: 'Food Explorer', organization: 'Food Explorer', role: 'Restaurants & cuisines', category: 'Interest', cardMetadata: 'Taste · Explore', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'food-explorer' },
+      { id: 'food-explorer', creatureName: 'Food', organization: 'Food', role: 'Trying new restaurants', category: 'Interest', cardMetadata: 'Taste · Explore', highlight: '', professionalType: 'Interest', moves: [], spriteId: 'food-explorer' },
     ],
   },
 ];

@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, vi } from 'vitest';
 import { TrainerProfile } from './TrainerProfile';
@@ -68,6 +68,44 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
 
   const trainerCard = screen.getByRole('region', { name: 'Trainer Card' });
   expect(trainerCard).toContainElement(screen.getByRole('navigation', { name: 'Professional links' }));
+});
+
+it('flips to six noninteractive interests and back without losing focus or changing the roster', async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+  const links = screen.getByRole('navigation', { name: 'Professional links' });
+  const toggle = screen.getByRole('button', { name: /flip/i });
+  expect(screen.queryByRole('list', { name: 'Interests' })).toBeNull();
+  toggle.focus();
+  await user.keyboard('{Enter}');
+  expect(toggle).toHaveFocus();
+  expect(toggle).toHaveAccessibleName(/back/i);
+  expect(screen.queryByRole('heading', { name: 'Keshav Goel' })).toBeNull();
+  const interests = within(screen.getByRole('list', { name: 'Interests' }));
+  expect(interests.getAllByRole('listitem')).toHaveLength(6);
+  expect(interests.queryByRole('button')).toBeNull();
+  expect(interests.queryByRole('link')).toBeNull();
+  for (const caption of ['Captain', 'Fundraising & Academic Lead', 'Pokémon · Destiny 2 · League · Elden Ring',
+    'Exploring trails', 'House & R&B', 'Trying new restaurants']) {
+    expect(interests.getByText(caption)).toBeVisible();
+  }
+  expect(links).toBeVisible();
+  expect(screen.getAllByRole('tab')).toHaveLength(2);
+  expect(screen.getByRole('tab', { name: 'Experience' })).toHaveAttribute('aria-selected', 'true');
+  await user.click(toggle);
+  expect(toggle).toHaveAccessibleName(/flip/i);
+  expect(screen.getByRole('heading', { name: 'Keshav Goel' })).toBeVisible();
+  expect(screen.queryByRole('list', { name: 'Interests' })).toBeNull();
+});
+
+it('uses still interest sprites for visitors who prefer reduced motion', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+  const user = userEvent.setup();
+  render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+  await user.click(screen.getByRole('button', { name: /flip/i }));
+  const list = screen.getByRole('list', { name: 'Interests' });
+  expect(list.querySelectorAll('img')).toHaveLength(6);
+  expect(screen.getByRole('main')).toHaveAttribute('data-reduced-motion', 'true');
 });
 
 it('clears success two seconds after the latest copy but never clears the fallback address', async () => {
