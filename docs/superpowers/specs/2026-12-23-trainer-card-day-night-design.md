@@ -14,7 +14,7 @@ Start on the professional side on each fresh visit. A small FLIP button beside t
 | --- | --- |
 | Bhangra | Captain |
 | Sigma Beta Rho | Fundraising & Academic Lead |
-| Games & Collecting | Pokémon · Destiny 2 · League |
+| Games & Collecting | Pokémon · Destiny 2 · League · Elden Ring |
 | Hiking | Exploring trails |
 | Music | House & R&B |
 | Food | Trying new restaurants |
