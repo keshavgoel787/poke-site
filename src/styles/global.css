@@ -689,6 +689,12 @@ ul {
 .pixel-sprite[data-sprite="remetra"] { --idle: 5s; }
 .pixel-sprite[data-sprite="forget-me-not"] { --idle: 4.5s; }
 .pixel-sprite[data-sprite="breathe-easy"] { --idle: 6.5s; --motion: float; }
+.pixel-sprite[data-sprite="bhangra"] { --idle: 1.4s; }
+.pixel-sprite[data-sprite="sigma-beta-rho"] { --idle: 2.65s; }
+.pixel-sprite[data-sprite="games-collecting"] { --idle: 2.2s; }
+.pixel-sprite[data-sprite="hiking"] { --idle: 3.5s; }
+.pixel-sprite[data-sprite="music"] { --idle: 1.75s; }
+.pixel-sprite[data-sprite="food-explorer"] { --idle: 2.4s; }
 
 .pixel-sprite[data-animate="true"] {
   animation: var(--motion, none) var(--idle, 5s) steps(1, end) infinite;
@@ -700,6 +706,10 @@ ul {
 
 .pixel-sprite__frame--a { --pose: sprite-frame-a; }
 .pixel-sprite__frame--b { --pose: sprite-frame-b; }
+.trainer-card__interests .pixel-sprite__frame--a { --pose: interest-frame-a; }
+.trainer-card__interests .pixel-sprite__frame--b { --pose: interest-frame-b; }
+@keyframes interest-frame-a { 0%, 90%, 100% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes interest-frame-b { 0%, 90%, 100% { opacity: 0; } 72% { opacity: 1; } }
 .pixel-sprite[data-animate="true"] .pixel-sprite__frame {
   animation-name: var(--pose);
 }
