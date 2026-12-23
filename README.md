@@ -18,6 +18,12 @@ The published résumé at `public/resume.pdf` is sourced from the updated
 `/Users/keshavgoel/Downloads/Keshav Goel Resumes/KeshavGoelResume_Updated.pdf`
 file and is checked byte-for-byte as part of release verification.
 
+Flip the Trainer Card to see six interests, then select Back to return to the
+professional profile. Both sides keep the same links. Reduced motion swaps
+the two sides instantly. The landscape follows the visitor's local clock:
+sunrise at 05:00, daytime at 08:00, sunset at 17:00 and night at 20:00.
+No location permission is needed.
+
 Open or download the résumé from the Trainer Card. Email opens a mail client;
 Copy email also works without one and shows the address if copying is blocked.
 Tab moves between cards and arrow keys follow the grid. Escape closes details.

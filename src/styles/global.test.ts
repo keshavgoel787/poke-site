@@ -212,6 +212,11 @@ describe('handheld reference visual system', () => {
     );
   });
 
+  it('keeps the moon and stars behind the clickable portfolio', () => {
+    expect(declarationsFor('.night-sky')).toContain('pointer-events: none;');
+    expect(declarationsFor('.night-sky')).toContain('z-index: -1;');
+  });
+
   it('lets long pages grow with the content at all sizes', () => {
     for (const target of ['html:root', 'body', '#root', '.trainer-screen']) {
       expect(declarationsFor(target)).not.toMatch(/overflow: hidden|(?:^|\s)height: 100dvh/);

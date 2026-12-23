@@ -34,15 +34,16 @@ body {
 }
 
 body::before {
+  --light: linear-gradient(rgba(12, 23, 32, 0.28), rgba(12, 23, 32, 0.28));
   position: fixed;
   z-index: 0;
   inset: 0;
   background-color: var(--screen-blue);
   background-image:
-    linear-gradient(rgba(12, 23, 32, 0.28), rgba(12, 23, 32, 0.28)),
+    var(--light),
     url("/pixel-landscape-bg.png");
   background-image:
-    linear-gradient(rgba(12, 23, 32, 0.28), rgba(12, 23, 32, 0.28)),
+    var(--light),
     image-set(url("/pixel-landscape-bg.webp") type("image/webp"), url("/pixel-landscape-bg.png") type("image/png"));
   background-position: center center;
   background-repeat: no-repeat;
@@ -51,6 +52,36 @@ body::before {
   image-rendering: pixelated;
   content: "";
   pointer-events: none;
+}
+
+body:has([data-sky="sunrise"])::before {
+  --light: linear-gradient(#c58fc4aa, #ffb187dc 48%, #ffcc8588 76%, #ffae6655 85%, #66366955);
+}
+
+body:has([data-sky="sunset"])::before {
+  --light: linear-gradient(#492c80f5, #944085da 32%, #ff795add 64%, #ffab5488 77%, #6a285999 84%, #371e51bb);
+}
+
+body:has([data-sky="night"])::before {
+  --light: linear-gradient(#080f32fa, #172958f2 42%, #283675b8 76%, #101d48da);
+}
+
+.night-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 50vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Center the moon in the right margin only when it fits beside the 72rem card. */
+.night-sky__moon { display: none; }
+@media (min-width: 81rem) {
+  .night-sky__moon {
+    display: block;
+    transform: translate(calc(75vw + 18rem - 24px), 10vh);
+  }
 }
 
 button,

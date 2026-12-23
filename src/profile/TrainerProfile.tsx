@@ -5,6 +5,7 @@ import { CareerPC } from '../pc/CareerPC';
 import { PixelSprite } from '../pc/PixelSprite';
 import { usePreferences } from '../preferences/usePreferences';
 import { TrainerWalkScene } from './TrainerWalkScene';
+import { useLocalSky } from './useLocalSky';
 
 const events: Record<string, PortfolioEvent> = {
   Résumé: 'resume-open', GitHub: 'github-click', LinkedIn: 'linkedin-click', Email: 'email-click',
@@ -66,11 +67,31 @@ function ProfessionalLinks() {
   );
 }
 
+function NightSky() {
+  return (
+    <svg className="night-sky" aria-hidden="true" shapeRendering="crispEdges">
+      <defs>
+        <pattern id="stars" width="225" height="172" patternUnits="userSpaceOnUse">
+          <path fill="#a9d8f3" d="M15 24h2v2h-2zM112 86h3v3h-3zM52 136h2v2h-2zM190 58h2v2h-2zM158 9h2v2h-2z"/>
+          <path fill="#fffbd8" d="M80 50h2v3h3v2h-3v3h-2v-3h-3v-2h3zM28 95h3v3h-3zM180 143h3v3h-3z"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#stars)" />
+      <svg className="night-sky__moon" viewBox="0 0 16 16" width="48" height="48">
+        <path fill="#fffbd8" d="M6 1h4v1H8v1H7v2H6v4h1v2h2v1h4v-1h2v1h-1v1h-2v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/>
+        <path fill="#ffd76a" d="M2 9h1v2h1v1h2v1h6v1h-2v1H6v-1H4v-1H3v-1H2z"/>
+      </svg>
+    </svg>
+  );
+}
+
 export function TrainerProfile() {
   const { reducedMotion } = usePreferences();
+  const sky = useLocalSky();
   const [flipped, setFlipped] = useState(false);
   return (
-    <main className="trainer-screen" data-reduced-motion={reducedMotion}>
+    <main className="trainer-screen" data-reduced-motion={reducedMotion} data-sky={sky}>
+      {sky === 'night' && <NightSky />}
       <section className="trainer-card" aria-labelledby="trainer-card-title">
         <header className="trainer-card__header">
           <span id="trainer-card-title">Trainer Card</span>
