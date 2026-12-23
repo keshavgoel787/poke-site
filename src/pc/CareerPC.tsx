@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { playBleep } from '../audio/playBleep';
 import { useMusicControl } from '../audio/MusicControl';
-import { getRoster, publishedRosterTabs } from '../data/portfolioData';
+import { getRoster, portfolioTitle, publishedRosterTabs } from '../data/portfolioData';
 import { pokemonPath, resolvePokemonRoute } from '../navigation/routes';
 import { CreatureGrid } from './CreatureGrid';
 import { PokedexEntry } from './PokedexEntry';
@@ -35,6 +35,10 @@ export function CareerPC() {
     setMusicEnabled,
   } = usePreferences();
   const music = useMusicControl(musicEnabled, setMusicEnabled);
+
+  useEffect(() => {
+    document.title = portfolioTitle(selectedEntry);
+  }, [selectedEntry]);
 
   const playEnabledBleep = () => {
     if (soundEnabled) {

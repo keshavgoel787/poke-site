@@ -185,6 +185,16 @@ describe('CareerPC', () => {
     expect(screen.getByRole('dialog', { name: 'DraftKings details' })).toBeVisible();
   });
 
+  it('updates project titles when stepping and restores the portfolio title on close', async () => {
+    const user = userEvent.setup();
+    renderCareerPC('/pokemon/projects/remetra');
+    expect(document.title).toBe('Remetra | Keshav Goel');
+    await user.click(screen.getByRole('button', {name: 'Next'}));
+    expect(document.title).toBe('ForgetMeNot | Keshav Goel');
+    await user.click(screen.getByRole('button', {name: 'Close'}));
+    expect(document.title).toBe('Keshav Goel | Software Engineering & Data Science');
+  });
+
   it('restarts the roster entrance on tab change without losing keyboard focus', async () => {
     const user = userEvent.setup();
     renderCareerPC('/pokemon/experience');

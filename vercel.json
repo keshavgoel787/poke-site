@@ -1,1 +1,8 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "rewrites": [
+    { "source": "/pokemon/projects/remetra", "destination": "/pokemon/projects/remetra.html" },
+    { "source": "/pokemon/projects/forgetmenot", "destination": "/pokemon/projects/forgetmenot.html" },
+    { "source": "/pokemon/projects/breathe-easy", "destination": "/pokemon/projects/breathe-easy.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

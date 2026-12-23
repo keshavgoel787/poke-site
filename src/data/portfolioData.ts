@@ -228,6 +228,12 @@ export const rosterTabs: Roster[] = [
   },
 ];
 
+export function portfolioTitle(entry?: CareerEntry) {
+  return entry?.category === 'Project'
+    ? entry.creatureName + ' | Keshav Goel'
+    : 'Keshav Goel | Software Engineering & Data Science';
+}
+
 export const publishedRosterTabs = rosterTabs.filter((roster) => roster.id !== 'interests');
 
 export const trainerProfile: TrainerProfile = {

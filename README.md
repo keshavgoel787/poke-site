@@ -32,6 +32,12 @@ The ForgetMeNot portal preview comes from [the project repository](https://githu
 BreatheEasy shows the [original route screenshot](https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png).
 Remetra's illustrated walkthrough follows the [project documentation](https://github.com/GenerateNU/remetra); it is not a screenshot.
 
+Each published project has a 1200×630 pixel-art share card in
+`public/projects/<id>-share.png`. The Vite build creates a copy of the app HTML
+with project-specific social metadata at `dist/pokemon/projects/<id>.html`.
+When adding a project, include its PNG and a matching rewrite before the
+catch-all in `vercel.json`. Keep the card number in sync with roster order.
+
 Vercel Analytics and Umami record page views. Optional Umami events cover
 résumé opens/downloads, GitHub, LinkedIn, email clicks/copies, entry opens,
 project repositories and successful user-initiated music playback. The only
@@ -58,8 +64,9 @@ output for a local release check.
 
 ## Deployment
 
-Deploy the generated `dist/` directory as a static site. The host must rewrite every
-application route to `/index.html` so direct links such as
+Deploy the generated `dist/` directory as a static site. Serve project detail
+URLs from their generated HTML files and fall back to `/index.html` for other
+application routes so direct links such as
 `/pokemon/projects/remetra` and retained legacy links such as
 `/pc/experience/draftkings` load the application. Netlify-compatible hosts can use
 `public/_redirects`; Vercel can use `vercel.json`.
