@@ -30,7 +30,7 @@ export function ProjectPreview({ entry }: { entry: CareerEntry }) {
   }
   if (!media || failed) return null;
   return (
-    <figure className="project-preview" aria-label={creatureName + ' preview'}>
+    <figure className="project-preview" data-project={entry.id} aria-label={creatureName + ' preview'}>
       <a href={media.src} target="_blank" rel="noopener noreferrer"
         aria-label={'View full size: ' + creatureName + ' screenshot'}>
         <img src={media.src} alt={media.alt} loading="lazy" onError={() => setFailed(true)} />

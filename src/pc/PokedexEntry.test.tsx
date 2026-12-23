@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { rosterTabs, type CareerEntry } from '../data/portfolioData';
@@ -69,12 +69,56 @@ describe('PokedexEntry', () => {
     expect(screen.getByRole('img', { name: /route/i })).toBeVisible();
   });
 
-  it('offers the published demo for each project that has one', () => {
+  it('keeps one full-size screenshot action alongside GitHub', () => {
     const { rerender } = render(<PokedexEntry entry={rosterTabs[1].entries[1]} onClose={vi.fn()} />);
     expect(screen.getByRole('img', {name: /memory topics/i})).toHaveAttribute('loading', 'lazy');
     rerender(<PokedexEntry entry={rosterTabs[1].entries[2]} onClose={vi.fn()} />);
-    expect(screen.getByRole('link', {name: 'Route screenshot'})).toHaveAttribute('href',
-      'https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png');
+    expect(screen.queryByRole('link', {name: 'Route screenshot'})).toBeNull();
+    expect(screen.getByRole('link', { name: /View full size/i })).toHaveAttribute('href', '/projects/breathe-easy.png');
+    expect(screen.getByRole('link', { name: /GitHub/i })).toBeVisible();
+  });
+
+  it('continues numbering into projects and shows only the earned trophies', () => {
+    const draw = (entry: CareerEntry) => <PokedexEntry entry={entry} onClose={vi.fn()} />;
+    const { rerender } = render(draw(amazon));
+    expect(screen.getByText('No. 001')).toBeVisible();
+    expect(screen.queryByLabelText(/trophy/i)).toBeNull();
+    rerender(draw(rosterTabs[1].entries[1]));
+    expect(screen.getByText('No. 007')).toBeVisible();
+    expect(screen.getByLabelText('Silver trophy')).toBeVisible();
+    rerender(draw(rosterTabs[1].entries[2]));
+    expect(screen.getByText('No. 008')).toBeVisible();
+    expect(screen.getByLabelText('Gold trophy')).toBeVisible();
+  });
+
+  it('shows a scroll cue only while more detail is below the visible area', () => {
+    let resize = () => {};
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { resize = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    try {
+      const { rerender } = render(<PokedexEntry entry={amazon} onClose={vi.fn()} onStep={vi.fn()} />);
+      const region = screen.getByRole('region');
+      const cue = () => screen.queryByText('Scroll for more');
+      expect(cue()).toBeNull();
+      let height = 300;
+      Object.defineProperties(region, { scrollHeight: { value: 500 }, clientHeight: { get: () => height } });
+      act(() => resize());
+      expect(cue()).toBeInTheDocument();
+      region.scrollTop = 200;
+      fireEvent.scroll(region);
+      expect(cue()).toBeNull();
+      rerender(<PokedexEntry entry={draftKings} onClose={vi.fn()} onStep={vi.fn()} />);
+      expect(region.scrollTop).toBe(0);
+      expect(cue()).toBeInTheDocument();
+      height = 500;
+      act(() => resize());
+      expect(cue()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('renders the optional entry link when one is provided', () => {

@@ -13,9 +13,10 @@ type BackgroundMusicProps = {
   enabled: boolean;
   onPlaybackError?: (waitingForClick: boolean) => void;
   onPlaying?: () => void;
+  onAudibleChange?: (playing: boolean) => void;
 };
 
-export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: BackgroundMusicProps) {
+export function BackgroundMusic({ enabled, onPlaybackError, onPlaying, onAudibleChange }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const initialAutoplay = useRef(enabled);
   const sourcesExhausted = useRef(false);
@@ -88,5 +89,10 @@ export function BackgroundMusic({ enabled, onPlaybackError, onPlaying }: Backgro
     };
   }, [enabled, onPlaybackError, onPlaying]);
 
-  return <audio ref={audioRef} data-testid="background-music" preload="none" loop aria-hidden="true" />;
+  const quiet = () => onAudibleChange?.(false);
+  return (
+    <audio ref={audioRef} data-testid="background-music" preload="none" loop aria-hidden="true"
+      onPlaying={() => onAudibleChange?.(true)} onPause={quiet} onWaiting={quiet}
+      onError={quiet} onEmptied={quiet} />
+  );
 }

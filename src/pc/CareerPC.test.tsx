@@ -314,6 +314,24 @@ describe('CareerPC', () => {
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
   });
 
+  it('shows the equalizer only while the audio is playing', async () => {
+    const user = userEvent.setup();
+    vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValueOnce(new DOMException('Blocked', 'NotAllowedError'));
+    renderCareerPC('/pokemon/experience');
+    const audio = screen.getByTestId('background-music');
+    const bars = () => screen.queryByTitle('Now playing');
+    const button = await screen.findByRole('button', { name: 'Play background music' });
+    expect(bars()).toBeNull();
+    await user.click(button);
+    fireEvent.playing(audio);
+    expect(bars()).toBeVisible();
+    fireEvent.waiting(audio);
+    expect(bars()).toBeNull();
+    fireEvent.playing(audio);
+    await user.click(button);
+    expect(bars()).toBeNull();
+  });
+
   it('shares one music player with the dialog and keeps it paused through Next and Close', async () => {
     const user = userEvent.setup();
     const play = vi.mocked(HTMLMediaElement.prototype.play);

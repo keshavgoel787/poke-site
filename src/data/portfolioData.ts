@@ -15,7 +15,6 @@ export type CareerEntry = {
   result?: string;
   award?: 'gold' | 'silver';
   context?: string;
-  demo?: { href: string; label: string };
   media?: { src: string; alt: string };
   walkthrough?: [string, string, string];
   professionalType: string;
@@ -210,7 +209,6 @@ export const rosterTabs: Roster[] = [
         result: '1st at CSBase Hacks among 250 teams',
         award: 'gold',
         media: { src: '/projects/breathe-easy.png', alt: 'BreatheEasy showing a walking route with travel time, distance and air quality' },
-        demo: { label: 'Route screenshot', href: 'https://github.com/Joeweh/BreatheEasy/blob/basiclayout/assets/mobile-demo-6-1-2024.png' },
         link: { label: 'View on GitHub', href: 'https://github.com/Joeweh/BreatheEasy' },
         spriteId: 'breathe-easy',
       },

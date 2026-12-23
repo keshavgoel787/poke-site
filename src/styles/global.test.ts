@@ -403,6 +403,14 @@ describe('handheld reference visual system', () => {
     expect(globalStyles).toContain('@keyframes sprite-frame-b');
   });
 
+  it('distinguishes non-interactive skills from raised buttons and keeps motion optional', () => {
+    const skill = declarationsFor('.pokedex-entry ul[aria-label="Moves"] li');
+    expect(skill).not.toContain('box-shadow');
+    expect(declarationsFor('dialog.pokedex-entry ul[aria-label="Moves"]')).toContain('font-size: 1.125rem');
+    expect(globalStyles).toMatch(/prefers-reduced-motion: no-preference[\s\S]+\.music-bars/);
+    expect(declarationsFor('.scroll-cue')).not.toMatch(/top:\s*-/);
+  });
+
   it('wraps move badges and returns detail sprites to their idle pose after reacting', () => {
     expect(declarationsFor('dialog.pokedex-entry ul[aria-label="Moves"]')).toContain('flex-wrap: wrap');
     expect(declarationsFor('.pokedex-entry__intro .pixel-sprite[data-animate="true"] .pixel-sprite__frame'))
