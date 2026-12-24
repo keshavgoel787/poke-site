@@ -45,6 +45,12 @@ describe('PokedexEntry', () => {
     }
   });
 
+  it('shows the WPS publication credit alongside the research result', () => {
+    render(<PokedexEntry entry={getRosterEntry('experience', 'wps-data-lab')!} onClose={vi.fn()} />);
+    expect(screen.getByText(/co-author.*American Journal of Industrial Medicine/i)).toBeVisible();
+    expect(screen.getByText(/77%/)).toBeVisible();
+  });
+
   it('explains the project and links to source in a new tab', () => {
     const send = vi.fn();
     vi.stubGlobal('umami', {track: send});
