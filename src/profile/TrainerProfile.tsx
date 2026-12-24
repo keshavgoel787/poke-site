@@ -6,6 +6,7 @@ import { PixelSprite } from '../pc/PixelSprite';
 import { usePreferences } from '../preferences/usePreferences';
 import { TrainerWalkScene } from './TrainerWalkScene';
 import { useLocalSky } from './useLocalSky';
+import { SeasonalWeather } from './SeasonalWeather';
 
 const events: Record<string, PortfolioEvent> = {
   Résumé: 'resume-open', GitHub: 'github-click', LinkedIn: 'linkedin-click', Email: 'email-click',
@@ -92,6 +93,7 @@ export function TrainerProfile() {
   return (
     <main className="trainer-screen" data-reduced-motion={reducedMotion} data-sky={sky}>
       {sky === 'night' && <NightSky />}
+      <SeasonalWeather sky={sky} reducedMotion={reducedMotion} />
       <section className="trainer-card" aria-labelledby="trainer-card-title">
         <header className="trainer-card__header">
           <span id="trainer-card-title">Trainer Card</span>

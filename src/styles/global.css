@@ -66,7 +66,7 @@ body:has([data-sky="night"])::before {
   --light: linear-gradient(#080f32fa, #172958f2 42%, #283675b8 76%, #101d48da);
 }
 
-.night-sky {
+.weather, .night-sky {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -74,6 +74,8 @@ body:has([data-sky="night"])::before {
   pointer-events: none;
   z-index: -1;
 }
+
+.weather { height: 100%; image-rendering: pixelated; }
 
 /* Center the moon in the right margin only when it fits beside the 72rem card. */
 .night-sky__moon { display: none; }
