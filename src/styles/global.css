@@ -1044,28 +1044,83 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
 .album button.album__frame {
   position: relative;
   width: 100%;
-  height: clamp(8rem, min(48vw, 32dvh), 16rem);
+  aspect-ratio: 160 / 72;
   background: var(--ink);
   padding: 0;
   overflow: hidden;
   cursor: zoom-in;
 }
-.album[data-expanded="true"] .album__frame { height: max(10rem, 100dvh - 18rem); cursor: zoom-out; }
+.album[data-expanded="true"] .album__frame { aspect-ratio: auto; height: max(10rem, 100dvh - 18rem); cursor: zoom-out; }
 .album__frame > img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.album[data-expanded="true"] .pokedex-entry__body { padding-inline: 0; }
 .album__zoom { position: absolute; right: 4px; bottom: 4px; background: #fffbd8; width: 2rem; font-size: 1.4rem; }
-.album__preview {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 4%;
-  background: linear-gradient(var(--tint, transparent), transparent), url('/pixel-landscape-bg.webp') center bottom / cover;
-  image-rendering: pixelated;
+.album__preview { display: block; width: 100%; height: 100%; }
+.album__frame > .album__preview { position: absolute; inset: 0; }
+.album[data-expanded="true"] .album__frame:has(svg) { height: auto; aspect-ratio: 160 / 72; }
+.album__selector { display: flex; gap: 4px; margin: 0 0 0.6rem; }
+.album__selector button {
+  flex: 1;
+  border: 2px solid #ccba19;
+  background: #fffbd8;
+  padding: 0.2rem;
+  font-size: clamp(0.9rem, 4vw, 1.1rem);
+  text-transform: none;
 }
-.album__preview[data-scene="1"] { --tint: #ff7c52; justify-items: start; padding-left: 15%; }
-.album__preview[data-scene="2"] { --tint: #080f32; justify-items: end; padding-right: 15%; }
-.album__preview .pixel-sprite { width: min(30vw, 16dvh); height: auto; aspect-ratio: 1; }
-.album[data-expanded="true"] .album__preview .pixel-sprite { width: min(46vw, 31dvh); }
+.album__selector button[aria-pressed="true"] { background: #72b9ee; border-color: #398aca; }
+.album__details { margin-top: 0.7rem; text-align: left; font-size: 1.15rem; }
+.album__details h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #145497;
+  text-transform: uppercase;
+  font: inherit;
+  margin: 0 0 0.35rem;
+}
+.album__details small { background: #f8e789; color: var(--ink); padding: 0 0.35rem; text-transform: uppercase; }
+.album__details ol { margin: 0; padding: 0; list-style: none; counter-reset: rank; }
+.album__details li, .album__details > p {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  background: #fffef0;
+  border-left: 4px solid #72b9ee;
+  margin-top: 4px;
+}
+.album__details > p { justify-content: space-between; margin-bottom: 0.5rem; }
+.album__details li { counter-increment: rank; }
+.album__details li::before { content: counter(rank, decimal-leading-zero); color: #145497; }
+.album__details li span:last-child { margin-left: auto; text-align: right; color: #145497; }
+.album__player {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem;
+  gap: 1rem;
+  background: #172943;
+  color: white;
+  margin-bottom: 0.7rem;
+}
+.album__player .pixel-sprite {
+  width: 30%;
+  height: auto;
+  aspect-ratio: 1;
+  background: repeating-linear-gradient(135deg,#759bdf 0 10px,#97bef4 10px 20px);
+  border: 4px solid white;
+}
+.album__player > div { flex: 1; }
+.album__player h3 { color: white; font-size: 1.4rem; margin: 0.2rem 0 0; }
+.album__player div[aria-hidden] { display: flex; gap: 3px; align-items: end; }
+.album__player i { flex: 1; background: repeating-linear-gradient(0deg,#72b9ee 0 4px,#172943 4px 6px); }
+.album__controls[data-thumbnails="true"] { gap: 4px; align-items: center; }
+.album__controls[data-thumbnails="true"] button[aria-current] {
+  flex: 1;
+  padding: 0;
+  height: clamp(44px, 12vw, 64px);
+  border: 2px solid #398aca;
+  overflow: hidden;
+}
+.album__controls[data-thumbnails="true"] button[aria-current="true"] { border-color: #c43f21; }
+.album__controls img { width: 100%; height: 100%; object-fit: cover; }
 .album #photo-caption { color: #145497; margin-top: 0.35rem; }
 .album__controls { display: flex; justify-content: center; flex-wrap: wrap; }
 .album__controls button[aria-current] { background: transparent; border: none; }

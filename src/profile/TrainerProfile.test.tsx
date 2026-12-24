@@ -127,6 +127,57 @@ it('browses placeholder albums in one dialog and returns to the original launche
   expect(trigger).toHaveFocus();
 });
 
+it('shows themed content and resets galleries and selectors while moving through all eight interests', async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+  const click = (name: string) => user.click(screen.getByRole('button', { name }));
+  await click('Flip to interests');
+  await click('Bhangra');
+  const dialog = screen.getByRole('dialog');
+  const next = async (name: string) => {
+    await click('Next interest');
+    expect(dialog).toHaveAccessibleName(name);
+    expect(within(dialog).queryByRole('link')).toBeNull();
+  };
+  expect(dialog).toHaveTextContent(/Captain.*BU Bhangra/);
+  expect(dialog).toHaveTextContent('Favorite sets');
+  await next('Sigma Beta Rho');
+  expect(dialog).toHaveTextContent('Chapter photo');
+  await next('Games & Collecting');
+  for (const [game, label] of [['Destiny 2','Favorite raids'],['Elden Ring','Favorite bosses'],
+    ['League','Favorite champions'],['Pokémon','Favorite games']]) {
+    await click(game);
+    expect(dialog).toHaveTextContent(label);
+  }
+  await next('Reading');
+  expect(dialog).toHaveTextContent('Currently reading');
+  await click('Next preview');
+  expect(dialog).toHaveTextContent('Last finished');
+  await next('Music');
+  expect(dialog).toHaveTextContent(/sample/i);
+  expect(dialog).toHaveTextContent('On repeat');
+  expect(dialog.querySelector('audio')).toBeNull();
+  await next('Food');
+  expect(dialog).toHaveTextContent('Favorite restaurants');
+  expect(dialog).toHaveTextContent('Preview 1 / 3 · Spicy ramen');
+  await next('Memories');
+  await click('Show preview 2');
+  expect(dialog).toHaveTextContent('Friends');
+  await next('Fitness');
+  await click('Hiking');
+  expect(dialog).toHaveTextContent('Trail journal');
+  await click('Next preview');
+  expect(dialog).toHaveTextContent('Preview 2 / 3');
+  await click('Gym');
+  expect(dialog).toHaveTextContent('Preview 1 / 3');
+  expect(dialog).toHaveTextContent('Favorite lifts');
+  await click('Hiking');
+  await click('Expand preview');
+  await next('Bhangra');
+  await click('Previous interest');
+  expect(dialog).toHaveTextContent('Favorite lifts');
+});
+
 it('dismisses the album when browser Forward opens a career entry', async () => {
   const user = userEvent.setup();
   const router = createMemoryRouter([

@@ -55,7 +55,7 @@ type SpriteFrames = {
   frameB?: string;
 };
 
-const sprites: Record<string, SpriteFrames> = {
+export const sprites: Record<string, SpriteFrames> = {
   amazon: { frameA: amazonA, frameB: amazonB },
   bhangra: { frameA: bhangraA, frameB: bhangraB },
   'breathe-easy': { frameA: breatheEasyA, frameB: breatheEasyB },
@@ -114,7 +114,7 @@ export function PixelSprite({ spriteId, label, animate }: PixelSpriteProps) {
       role="img"
       aria-label={label}
       data-sprite={spriteId}
-      data-animate={animate ? 'true' : 'false'}
+      data-animate={animate && sprite.frameB ? 'true' : 'false'}
     >
       <img
         className="pixel-sprite__frame pixel-sprite__frame--a"

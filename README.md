@@ -4,9 +4,11 @@ A Pokémon PC-inspired portfolio built with React, TypeScript, and Vite.
 
 ## Interest photos
 
-Flip the Trainer Card and select an interest. Each album uses three pixel previews until
+Flip the Trainer Card and select an interest. Photo albums use three pixel previews until
 you add images to `public/interests/` and set the matching entry in `src/data/interestAlbums.ts`
 to include `photos: [{ src: '/interests/example.jpg', alt: 'Describe the scene', caption: 'Optional caption' }]`.
+For Fitness, set Gym images on `fitness` and trail images on `hiking`. Music is a silent example panel.
+The labeled sample lists in that file are illustrative, not live activity or confirmed favorites.
 Only listed photos appear. The arrow keys browse photos; Escape shrinks an enlarged photo or closes the album.
 
 ## Experience

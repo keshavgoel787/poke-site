@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { interests } from '../data/interestAlbums';
+import { InterestPreview } from './InterestPreview';
+import { InterestDetails, Selector } from './InterestDetails';
+import { hiking, interests } from '../data/interestAlbums';
 import { PixelSprite } from '../pc/PixelSprite';
 
 type Props = { index: number; trigger: HTMLButtonElement; onClose: () => void };
@@ -10,8 +12,13 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const [slide, setSlide] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { creatureName, spriteId, description, photos } = interests[current];
-  const count = photos?.length || 3;
+  const [activity, setActivity] = useState('Gym');
+  const entry = interests[current];
+  const { creatureName, id } = entry;
+  const trail = id === 'fitness' && activity === 'Hiking';
+  const spriteId = trail ? 'hiking' : entry.spriteId;
+  const { photos, previews, description, thumbnails } = trail ? hiking : entry;
+  const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
   const item = photos?.length ? 'photo' : 'preview';
 
@@ -32,7 +39,9 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   }
   function changeInterest(delta: number) {
     setCurrent((current + delta + interests.length) % interests.length);
-    show(0);
+    setActivity('Gym');
+    setSlide(0);
+    setFailed(false);
     setExpanded(false);
   }
   function dismiss() {
@@ -51,8 +60,8 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
       }}
       onKeyDown={(event) => {
         if (event.key === 'Escape') dismiss();
-        else if (event.key === 'ArrowRight') show(slide + 1);
-        else if (event.key === 'ArrowLeft') show(slide - 1);
+        else if (count > 1 && event.key === 'ArrowRight') show(slide + 1);
+        else if (count > 1 && event.key === 'ArrowLeft') show(slide - 1);
         else return;
         event.preventDefault();
       }}
@@ -67,47 +76,68 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
         </button>
       </header>
       <div className="pokedex-entry__body" key={current}>
-        <button
-          className="album__frame"
-          aria-label={(expanded ? 'Shrink ' : 'Expand ') + item}
-          aria-expanded={expanded}
-          aria-describedby="photo-caption"
-          onClick={() => setExpanded(!expanded)}
-        >
-          {photo ? (
-            <img key={photo.src} src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
-          ) : (
-            <span className="album__preview" data-scene={slide % 3} aria-hidden="true">
-              <PixelSprite spriteId={spriteId} label={creatureName} animate={false} />
-            </span>
-          )}
-          <span className="album__zoom">{expanded ? '−' : '+'}</span>
-        </button>
-        <p id="photo-caption" aria-live="polite">
-          {photo ? 'Photo' : failed ? 'Photo unavailable' : 'Preview'} {slide + 1} / {count}
-          {photo && ' · ' + (photo.caption || photo.alt)}
-        </p>
-        {count > 1 && (
-          <div className="album__controls">
-            <button aria-label={'Previous ' + item} onClick={() => show(slide - 1)}>
-              ◀
-            </button>
-            {Array.from({ length: count }, (_, n) => (
-              <button
-                key={n}
-                aria-label={'Show ' + item + ' ' + (n + 1)}
-                aria-current={n === slide}
-                onClick={() => show(n)}
-              >
-                <span />
-              </button>
-            ))}
-            <button aria-label={'Next ' + item} onClick={() => show(slide + 1)}>
-              ▶
-            </button>
-          </div>
+        {id === 'fitness' && !expanded && (
+          <Selector
+            options={['Gym', 'Hiking']}
+            value={activity}
+            onChange={(next) => {
+              setActivity(next);
+              show(0);
+            }}
+          />
         )}
-        {!expanded && <p className="album__description">{description}</p>}
+        {count > 0 && (
+          <>
+            <button
+              className="album__frame"
+              aria-label={(expanded ? 'Shrink ' : 'Expand ') + item}
+              aria-expanded={expanded}
+              aria-describedby="photo-caption"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {photo ? (
+                <img key={photo.src} src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />
+              ) : (
+                <InterestPreview id={spriteId} slide={slide} />
+              )}
+              <span className="album__zoom">{expanded ? '−' : '+'}</span>
+            </button>
+            <p id="photo-caption" aria-live="polite">
+              {photo ? 'Photo' : failed ? 'Photo unavailable' : 'Preview'} {slide + 1} / {count}
+              {photo ? ' · ' + (photo.caption || photo.alt) : !failed && ' · ' + previews[slide]}
+            </p>
+            {count > 1 && (
+              <div className="album__controls" data-thumbnails={thumbnails && !expanded}>
+                <button aria-label={'Previous ' + item} onClick={() => show(slide - 1)}>
+                  ◀
+                </button>
+                {Array.from({ length: count }, (_, n) => (
+                  <button
+                    key={n}
+                    aria-label={'Show ' + item + ' ' + (n + 1)}
+                    aria-current={n === slide}
+                    onClick={() => show(n)}
+                  >
+                    {thumbnails && !expanded ? (
+                      photos?.[n] ? (
+                        <img alt="" src={photos[n].src} />
+                      ) : (
+                        <InterestPreview id={spriteId} slide={n} />
+                      )
+                    ) : (
+                      <span />
+                    )}
+                  </button>
+                ))}
+                <button aria-label={'Next ' + item} onClick={() => show(slide + 1)}>
+                  ▶
+                </button>
+              </div>
+            )}
+          </>
+        )}
+        {!expanded && description && <p className="album__description">{description}</p>}
+        <div hidden={expanded}><InterestDetails id={spriteId} slide={slide} /></div>
       </div>
       <footer>
         <button onClick={() => changeInterest(-1)}>Previous interest</button>
