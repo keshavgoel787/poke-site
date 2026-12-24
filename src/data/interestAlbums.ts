@@ -14,7 +14,9 @@ const albums: Record<string, Album> = {
     description:
       'I collect Pokémon cards and play the games, too. My other favorites are Destiny 2, League of Legends and Elden Ring.',
   },
-  hiking: { description: 'When I need to recharge, I like to get outside and explore a trail.' },
+  reading: { description: 'My bookshelf' },
+  memories: { description: 'Life in photos' },
+  fitness: { description: 'Gym & hiking' },
   music: { description: 'I love finding new music, especially house and R&B.' },
   'food-explorer': { description: 'I’m a big foodie. I love trying new restaurants.' },
 };

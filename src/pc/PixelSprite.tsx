@@ -40,6 +40,10 @@ import vdartB from '../assets/sprites/vdart-b.svg';
 import wpsDataLabA from '../assets/sprites/wps-data-lab-a.svg';
 import wpsDataLabB from '../assets/sprites/wps-data-lab-b.svg';
 
+import reading from '../assets/sprites/reading-a.svg';
+import memories from '../assets/sprites/memories-a.svg';
+import gym from '../assets/sprites/gym-a.svg';
+
 type PixelSpriteProps = {
   spriteId: string;
   label: string;
@@ -63,6 +67,9 @@ const sprites: Record<string, SpriteFrames> = {
   generate: { frameA: generateA, frameB: generateB },
   generex: { frameA: generateA, frameB: generateB },
   'gerstein-lab': { frameA: gersteinLabA, frameB: gersteinLabB },
+  reading: { frameA: reading },
+  memories: { frameA: memories },
+  gym: { frameA: gym },
   hiking: { frameA: hikingA, frameB: hikingB },
   interests: { frameA: interestsA, frameB: interestsB },
   'johnson-johnson': { frameA: johnsonJohnsonA, frameB: johnsonJohnsonB },

@@ -37,9 +37,11 @@ it('provides exactly the approved roster tabs and visible entries', () => {
     'Bhangra',
     'Sigma Beta Rho',
     'Games & Collecting',
-    'Hiking',
+    'Reading',
     'Music',
     'Food',
+    'Memories',
+    'Fitness',
   ]);
 });
 
@@ -56,9 +58,11 @@ it('provides the exact Interests roster content', () => {
     { creatureName: 'Bhangra', role: 'Captain', cardMetadata: 'Dance · Performance', category: 'Interest', spriteId: 'bhangra' },
     { creatureName: 'Sigma Beta Rho', role: 'Fundraising & Academic Lead', cardMetadata: 'Leadership · Community', category: 'Interest', spriteId: 'sigma-beta-rho' },
     { creatureName: 'Games & Collecting', role: 'Pokémon · Destiny\u00a02 · League · Elden\u00a0Ring', cardMetadata: 'Cards · Games', category: 'Interest', spriteId: 'games-collecting' },
-    { creatureName: 'Hiking', role: 'Exploring trails', cardMetadata: 'Explore · Recharge', category: 'Interest', spriteId: 'hiking' },
+    { creatureName: 'Reading', role: 'Bookshelf', cardMetadata: 'Books', category: 'Interest', spriteId: 'reading' },
     { creatureName: 'Music', role: 'House & R&B', cardMetadata: 'Listen · Discover', category: 'Interest', spriteId: 'music' },
     { creatureName: 'Food', role: 'Trying new restaurants', cardMetadata: 'Taste · Explore', category: 'Interest', spriteId: 'food-explorer' },
+    { creatureName: 'Memories', role: 'Life in photos', cardMetadata: 'Photo album', category: 'Interest', spriteId: 'memories' },
+    { creatureName: 'Fitness', role: 'Gym & hiking', cardMetadata: 'Gym · Hiking', category: 'Interest', spriteId: 'gym' },
   ]);
   expect(getRoster('interests')).toBe(rosterTabs[2]);
 });

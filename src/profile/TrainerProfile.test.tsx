@@ -71,7 +71,7 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
   expect(trainerCard).toContainElement(screen.getByRole('navigation', { name: 'Professional links' }));
 });
 
-it('flips to six interactive interests and back without losing focus or changing the roster', async () => {
+it('flips to eight interactive interests and back without losing focus or changing the roster', async () => {
   const user = userEvent.setup();
   render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
   const links = screen.getByRole('navigation', { name: 'Professional links' });
@@ -83,11 +83,11 @@ it('flips to six interactive interests and back without losing focus or changing
   expect(toggle).toHaveAccessibleName(/back/i);
   expect(screen.queryByRole('heading', { name: 'Keshav Goel' })).toBeNull();
   const interests = within(screen.getByRole('list', { name: 'Interests' }));
-  expect(interests.getAllByRole('listitem')).toHaveLength(6);
-  expect(interests.getAllByRole('button')).toHaveLength(6);
+  expect(interests.getAllByRole('listitem')).toHaveLength(8);
+  expect(interests.getAllByRole('button')).toHaveLength(8);
   expect(interests.queryByRole('link')).toBeNull();
   for (const caption of ['Captain', 'Fundraising & Academic Lead', 'Pokémon · Destiny 2 · League · Elden Ring',
-    'Exploring trails', 'House & R&B', 'Trying new restaurants']) {
+    'Bookshelf', 'Life in photos', 'Gym & hiking', 'House & R&B', 'Trying new restaurants']) {
     expect(interests.getByText(caption)).toBeVisible();
   }
   expect(links).toBeVisible();
@@ -164,7 +164,7 @@ it('uses still interest sprites for visitors who prefer reduced motion', async (
   render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
   await user.click(screen.getByRole('button', { name: /flip/i }));
   const list = screen.getByRole('list', { name: 'Interests' });
-  expect(list.querySelectorAll('img')).toHaveLength(6);
+  expect(list.querySelectorAll('img')).toHaveLength(8);
   expect(screen.getByRole('main')).toHaveAttribute('data-reduced-motion', 'true');
 });
 
