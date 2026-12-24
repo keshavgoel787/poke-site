@@ -1,6 +1,7 @@
 import userEvent from '@testing-library/user-event';
-import { act, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-dom';
+import { interests } from '../data/interestAlbums';
 import { beforeEach, vi } from 'vitest';
 import { TrainerProfile } from './TrainerProfile';
 
@@ -107,23 +108,54 @@ it('browses placeholder albums in one dialog and returns to the original launche
   await user.click(trigger);
   const dialog = screen.getByRole('dialog', { name: 'Bhangra' });
   expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Previous photo'));
+  await user.click(button('Previous preview'));
   expect(dialog).toHaveTextContent('Preview 3 / 3');
   await user.keyboard('{ArrowRight}');
   expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Show photo 2'));
-  await user.click(button('Expand photo'));
-  expect(button('Shrink photo')).toBeVisible();
+  await user.click(button('Show preview 2'));
+  await user.click(button('Expand preview'));
+  expect(button('Shrink preview')).toBeVisible();
   await user.click(button('Next interest'));
   expect(screen.getByRole('dialog')).toBe(dialog);
   expect(dialog).toHaveAccessibleName('Sigma Beta Rho');
   expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Expand photo'));
+  await user.click(button('Expand preview'));
   await user.keyboard('{Escape}');
-  expect(button('Expand photo')).toBeVisible();
+  expect(button('Expand preview')).toBeVisible();
   await user.keyboard('{Escape}');
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(trigger).toHaveFocus();
+});
+
+it('dismisses the album when browser Forward opens a career entry', async () => {
+  const user = userEvent.setup();
+  const router = createMemoryRouter([
+    { path: '/', element: <TrainerProfile /> },
+    { path: '/pokemon/:tab/:entryId', element: <TrainerProfile /> },
+  ], { initialEntries: ['/', '/pokemon/experience/amazon'], initialIndex: 0 });
+  render(<RouterProvider router={router} />);
+  await user.click(screen.getByRole('button', { name: /flip/i }));
+  await user.click(screen.getByRole('button', { name: 'Bhangra' }));
+  await act(async () => { await router.navigate(1); });
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(screen.getByRole('dialog')).toHaveTextContent('AWS');
+});
+
+it('recovers from a missing photo on the next slide', async () => {
+  const user = userEvent.setup();
+  const original = interests[0].photos;
+  interests[0].photos = [{ src: '/missing.jpg', alt: 'Missing' }, { src: '/next.jpg', alt: 'Next slide' }];
+  try {
+    render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+    await user.click(screen.getByRole('button', { name: /flip/i }));
+    await user.click(screen.getByRole('button', { name: 'Bhangra' }));
+    fireEvent.error(screen.getByAltText('Missing'));
+    expect(screen.getByText(/Photo unavailable/)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Next photo' }));
+    expect(screen.getByAltText('Next slide')).toBeVisible();
+  } finally {
+    interests[0].photos = original;
+  }
 });
 
 it('uses still interest sprites for visitors who prefer reduced motion', async () => {

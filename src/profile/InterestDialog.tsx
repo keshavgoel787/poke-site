@@ -13,6 +13,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const { creatureName, spriteId, description, photos } = interests[current];
   const count = photos?.length || 3;
   const photo = failed ? undefined : photos?.[slide];
+  const item = photos?.length ? 'photo' : 'preview';
 
   useEffect(() => {
     const dialog = ref.current!;
@@ -68,7 +69,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
       <div className="pokedex-entry__body" key={current}>
         <button
           className="album__frame"
-          aria-label={expanded ? 'Shrink photo' : 'Expand photo'}
+          aria-label={(expanded ? 'Shrink ' : 'Expand ') + item}
           aria-expanded={expanded}
           aria-describedby="photo-caption"
           onClick={() => setExpanded(!expanded)}
@@ -88,20 +89,20 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
         </p>
         {count > 1 && (
           <div className="album__controls">
-            <button aria-label="Previous photo" onClick={() => show(slide - 1)}>
+            <button aria-label={'Previous ' + item} onClick={() => show(slide - 1)}>
               ◀
             </button>
             {Array.from({ length: count }, (_, n) => (
               <button
                 key={n}
-                aria-label={'Show photo ' + (n + 1)}
+                aria-label={'Show ' + item + ' ' + (n + 1)}
                 aria-current={n === slide}
                 onClick={() => show(n)}
               >
                 <span />
               </button>
             ))}
-            <button aria-label="Next photo" onClick={() => show(slide + 1)}>
+            <button aria-label={'Next ' + item} onClick={() => show(slide + 1)}>
               ▶
             </button>
           </div>

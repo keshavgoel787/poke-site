@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { track, type PortfolioEvent } from '../analytics/track';
 import { trainerProfile as profile } from '../data/portfolioData';
 import { interests } from '../data/interestAlbums';
@@ -92,7 +93,10 @@ export function TrainerProfile() {
   const { reducedMotion } = usePreferences();
   const sky = useLocalSky();
   const [flipped, setFlipped] = useState(false);
-  const [album, setAlbum] = useState<{ index: number; trigger: HTMLButtonElement } | null>(null);
+  const { key } = useLocation();
+  const [album, setAlbum] = useState<{ index: number; trigger: HTMLButtonElement; key: string } | null>(null);
+  // Clear before a history navigation can mount a second modal.
+  if (album && album.key !== key) setAlbum(null);
   return (
     <main className="trainer-screen" data-reduced-motion={reducedMotion} data-sky={sky}>
       {sky === 'night' && <NightSky />}
@@ -128,7 +132,7 @@ export function TrainerProfile() {
             {interests.map(({ id, spriteId, creatureName, role }, index) => (
               <li key={id}>
                 <button type="button" aria-label={creatureName} aria-haspopup="dialog" disabled={!flipped}
-                  onClick={event => setAlbum({ index, trigger: event.currentTarget })}>
+                  onClick={event => setAlbum({ index, trigger: event.currentTarget, key })}>
                   <PixelSprite spriteId={spriteId} label={creatureName} animate={flipped && !reducedMotion} />
                   <span><span>{creatureName}</span><span>{role}</span></span>
                 </button>
