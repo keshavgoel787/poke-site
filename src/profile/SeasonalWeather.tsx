@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { useLocalSky } from './useLocalSky';
 
-export function weatherAt(date: Date) {
+export function weatherAt(date: Date): keyof typeof counts | 'clear' {
   const month = date.getMonth();
   const slot = date.getMinutes() % 5;
   if (slot === 4) return 'clear';
@@ -32,13 +32,10 @@ function draw(g: CanvasRenderingContext2D, mode: keyof typeof counts, sky: Sky, 
       v = random(i + 32),
       speed = speeds[mode] * (0.65 + v);
     const y = mode === 'clouds' ? 7 + b * h * 0.37 : ((b * h + t * speed) % (h + 12)) - 6;
-    const x =
-      ((a * (w + 55) +
-        t * (mode === 'clouds' ? 3 + v * 4 : mode === 'rain' ? -18 : 4) +
-        Math.sin(t * (1 + v) + i) * (mode === 'rain' || mode === 'clouds' ? 0 : 6) +
-        8 * (w + 55)) %
-        (w + 55)) -
-      28;
+    const span = w + 55;
+    const drift = t * (mode === 'clouds' ? 3 + v * 4 : mode === 'rain' ? -18 : 4);
+    const sway = mode === 'rain' || mode === 'clouds' ? 0 : Math.sin(t * (1 + v) + i) * 6;
+    const x = (((a * span + drift + sway) % span + span) % span) - 28;
     if (mode === 'petals') {
       const pink = i % 2 ? '#ff92b0' : '#ffc1d3';
       dot(x, y + 1, '#cb628b', 2);
@@ -61,7 +58,7 @@ function draw(g: CanvasRenderingContext2D, mode: keyof typeof counts, sky: Sky, 
       dot(x, y, '#a6daffc9', 1, 3);
       dot(x - 1, y + 3, '#cff5ffad', 1, 2);
     } else if (mode === 'leaves') {
-      let d = Math.sin(t * 2 + i) > 0 ? 1 : -1;
+      const d = Math.sin(t * 2 + i) > 0 ? 1 : -1;
       dot(x, y, '#933f24', 1, 4);
       dot(x - 1, y, i % 2 ? '#fa8c2c' : '#ffc52e', 3, 2);
       dot(x + d, y - 1, '#ffd56b');

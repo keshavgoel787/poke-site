@@ -70,7 +70,7 @@ it('presents Keshav\'s Trainer Card and professional destinations', () => {
   expect(trainerCard).toContainElement(screen.getByRole('navigation', { name: 'Professional links' }));
 });
 
-it('flips to six noninteractive interests and back without losing focus or changing the roster', async () => {
+it('flips to six interactive interests and back without losing focus or changing the roster', async () => {
   const user = userEvent.setup();
   render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
   const links = screen.getByRole('navigation', { name: 'Professional links' });
@@ -83,7 +83,7 @@ it('flips to six noninteractive interests and back without losing focus or chang
   expect(screen.queryByRole('heading', { name: 'Keshav Goel' })).toBeNull();
   const interests = within(screen.getByRole('list', { name: 'Interests' }));
   expect(interests.getAllByRole('listitem')).toHaveLength(6);
-  expect(interests.queryByRole('button')).toBeNull();
+  expect(interests.getAllByRole('button')).toHaveLength(6);
   expect(interests.queryByRole('link')).toBeNull();
   for (const caption of ['Captain', 'Fundraising & Academic Lead', 'Pokémon · Destiny 2 · League · Elden Ring',
     'Exploring trails', 'House & R&B', 'Trying new restaurants']) {
@@ -96,6 +96,34 @@ it('flips to six noninteractive interests and back without losing focus or chang
   expect(toggle).toHaveAccessibleName(/flip/i);
   expect(screen.getByRole('heading', { name: 'Keshav Goel' })).toBeVisible();
   expect(screen.queryByRole('list', { name: 'Interests' })).toBeNull();
+});
+
+it('browses placeholder albums in one dialog and returns to the original launcher', async () => {
+  const user = userEvent.setup();
+  render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
+  await user.click(screen.getByRole('button', { name: /flip/i }));
+  const button = (name: string) => screen.getByRole('button', { name });
+  const trigger = button('Bhangra');
+  await user.click(trigger);
+  const dialog = screen.getByRole('dialog', { name: 'Bhangra' });
+  expect(dialog).toHaveTextContent('Preview 1 / 3');
+  await user.click(button('Previous photo'));
+  expect(dialog).toHaveTextContent('Preview 3 / 3');
+  await user.keyboard('{ArrowRight}');
+  expect(dialog).toHaveTextContent('Preview 1 / 3');
+  await user.click(button('Show photo 2'));
+  await user.click(button('Expand photo'));
+  expect(button('Shrink photo')).toBeVisible();
+  await user.click(button('Next interest'));
+  expect(screen.getByRole('dialog')).toBe(dialog);
+  expect(dialog).toHaveAccessibleName('Sigma Beta Rho');
+  expect(dialog).toHaveTextContent('Preview 1 / 3');
+  await user.click(button('Expand photo'));
+  await user.keyboard('{Escape}');
+  expect(button('Expand photo')).toBeVisible();
+  await user.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(trigger).toHaveFocus();
 });
 
 it('uses still interest sprites for visitors who prefer reduced motion', async () => {

@@ -244,7 +244,13 @@ ul {
   line-height: 1.05;
 }
 
-.trainer-card__interests li {
+.trainer-card__interests button {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  border: 0;
   display: flex;
   gap: 0.6rem;
   align-items: center;
@@ -252,18 +258,17 @@ ul {
 }
 
 .trainer-card__interests li:nth-child(n+4) { border-top: 2px solid #d9cf93; }
-.trainer-card__interests li > span { display: flex; }
-.trainer-card__interests .pixel-sprite { width: 3rem; height: 3rem; }
-.trainer-card__interests div > span { color: #145497; font-size: 1.25rem; }
-.trainer-card__interests p { text-wrap: balance; }
+.trainer-card__interests button:is(:hover, :focus-visible) { background: #d8edff; }
+.trainer-card__interests .pixel-sprite { width: 3rem; height: 3rem; flex: none; }
+.trainer-card__interests button > span:last-child { display: grid; text-wrap: balance; overflow-wrap: anywhere; }
+.trainer-card__interests button > span:last-child > span:first-child { color: #145497; font-size: 1.25rem; }
 
 @media (max-width: 45rem) {
   .trainer-card__interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trainer-card__interests li:nth-child(3) { border-top: 2px solid #d9cf93; }
-  .trainer-card__interests li { gap: 0.3rem; }
+  .trainer-card__interests button { gap: 0.3rem; font-size: 0.95rem; }
   .trainer-card__interests .pixel-sprite { width: 2rem; height: 2rem; }
-  .trainer-card__interests div > span { font-size: 1.05rem; }
-  .trainer-card__interests p { font-size: 0.95rem; }
+  .trainer-card__interests button > span:last-child > span:first-child { font-size: 1.05rem; }
 }
 
 @media (max-width: 24rem) {
@@ -1030,6 +1035,42 @@ dialog.pokedex-entry ul[aria-label="Moves"] strong { font-weight: 400; }
   box-shadow: -4px -4px var(--select-blue), -4px 4px var(--select-blue);
 }
 .pokedex-entry :is(button, a):hover { background: #d8edff; }
+
+dialog.album[open] { width: min(100% - 1rem, 34rem); }
+dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
+.album header .pixel-sprite { width: 2.5rem; height: 2.5rem; }
+.album .pokedex-entry__body { text-align: center; }
+.album button.album__frame {
+  position: relative;
+  width: 100%;
+  height: clamp(8rem, min(48vw, 32dvh), 16rem);
+  background: var(--ink);
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.album[data-expanded="true"] .album__frame { height: max(10rem, 100dvh - 18rem); cursor: zoom-out; }
+.album__frame > img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.album__zoom { position: absolute; right: 4px; bottom: 4px; background: #fffbd8; width: 2rem; font-size: 1.4rem; }
+.album__preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 4%;
+  background: linear-gradient(var(--tint, transparent), transparent), url('/pixel-landscape-bg.webp') center bottom / cover;
+  image-rendering: pixelated;
+}
+.album__preview[data-scene="1"] { --tint: #ff7c52; justify-items: start; padding-left: 15%; }
+.album__preview[data-scene="2"] { --tint: #080f32; justify-items: end; padding-right: 15%; }
+.album__preview .pixel-sprite { width: min(30vw, 16dvh); height: auto; aspect-ratio: 1; }
+.album[data-expanded="true"] .album__preview .pixel-sprite { width: min(46vw, 31dvh); }
+.album #photo-caption { color: #145497; margin-top: 0.35rem; }
+.album__controls { display: flex; justify-content: center; flex-wrap: wrap; }
+.album__controls button[aria-current] { background: transparent; border: none; }
+.album__controls span { width: 12px; height: 12px; background: #fffbd8; border: 2px solid #145497; }
+.album__controls [aria-current="true"] span { background: #398aca; }
+.album .album__description { margin-top: 0.65rem; text-wrap: balance; font-size: 1.2rem; }
 
 @media (orientation: landscape) and (max-height: 32rem) {
   .pokedex-entry header, .pokedex-entry footer { padding-block: 0.15rem; }

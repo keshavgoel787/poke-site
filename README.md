@@ -2,6 +2,13 @@
 
 A Pokémon PC-inspired portfolio built with React, TypeScript, and Vite.
 
+## Interest photos
+
+Flip the Trainer Card and select an interest. Each album uses three pixel previews until
+you add images to `public/interests/` and set the matching entry in `src/data/interestAlbums.ts`
+to include `photos: [{ src: '/interests/example.jpg', alt: 'Describe the scene', caption: 'Optional caption' }]`.
+Only listed photos appear. The arrow keys browse photos; Escape shrinks an enlarged photo or closes the album.
+
 ## Experience
 
 The portfolio has two panels and a shareable detail view:

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { track, type PortfolioEvent } from '../analytics/track';
-import { getRoster, trainerProfile as profile } from '../data/portfolioData';
+import { trainerProfile as profile } from '../data/portfolioData';
+import { interests } from '../data/interestAlbums';
+import { InterestDialog } from './InterestDialog';
 import { CareerPC } from '../pc/CareerPC';
 import { PixelSprite } from '../pc/PixelSprite';
 import { usePreferences } from '../preferences/usePreferences';
@@ -90,6 +92,7 @@ export function TrainerProfile() {
   const { reducedMotion } = usePreferences();
   const sky = useLocalSky();
   const [flipped, setFlipped] = useState(false);
+  const [album, setAlbum] = useState<{ index: number; trigger: HTMLButtonElement } | null>(null);
   return (
     <main className="trainer-screen" data-reduced-motion={reducedMotion} data-sky={sky}>
       {sky === 'night' && <NightSky />}
@@ -122,12 +125,13 @@ export function TrainerProfile() {
             </div>
           </div>
           <ul className="trainer-card__interests" aria-label="Interests" aria-hidden={!flipped}>
-            {getRoster('interests')?.entries.map(({ id, spriteId, creatureName, role }) => (
+            {interests.map(({ id, spriteId, creatureName, role }, index) => (
               <li key={id}>
-                <span aria-hidden="true">
+                <button type="button" aria-label={creatureName} aria-haspopup="dialog" disabled={!flipped}
+                  onClick={event => setAlbum({ index, trigger: event.currentTarget })}>
                   <PixelSprite spriteId={spriteId} label={creatureName} animate={flipped && !reducedMotion} />
-                </span>
-                <div><span>{creatureName}</span><p>{role}</p></div>
+                  <span><span>{creatureName}</span><span>{role}</span></span>
+                </button>
               </li>
             ))}
           </ul>
@@ -135,6 +139,7 @@ export function TrainerProfile() {
         <ProfessionalLinks />
       </section>
       <CareerPC />
+      {album && <InterestDialog {...album} onClose={() => setAlbum(null)} />}
     </main>
   );
 }
