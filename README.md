@@ -90,6 +90,13 @@ application routes so direct links such as
 Deployment and DNS changes, including changes for `keshavgoel.dev`, require explicit
 user approval. This repository's verification workflow does not deploy or modify DNS.
 
+## Games & Collecting image credits
+
+- Pokémon TCG: card images supplied by Keshav Goel.
+- Destiny 2 (Bungie), via Destinypedia: [Vow of the Disciple](<https://www.destinypedia.com/Vow_of_the_Disciple>), [Spire of Stars](<https://www.destinypedia.com/Spire_of_Stars>), [Deep Stone Crypt](<https://www.destinypedia.com/Deep_Stone_Crypt_(raid)>).
+- Elden Ring (FromSoftware / Bandai Namco), via Eldenpedia: [Midra](<https://eldenring.wiki.gg/wiki/Midra,_Lord_of_Frenzied_Flame>), [Dragonlord Placidusax](<https://eldenring.wiki.gg/wiki/Dragonlord_Placidusax>), [Bayle](<https://eldenring.wiki.gg/wiki/Bayle_the_Dread>).
+- League of Legends (Riot Games): Sylas, Samira and Nilah splash art from [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon_champions).
+
 ## Music credit
 
 The site loops a 53.83-second edit of the credited track at 160 kbps.

@@ -80,7 +80,7 @@ const albums: Record<string, Album> = {
     link: { label: 'Northeastern Sigma Beta Rho Instagram', href: 'https://www.instagram.com/neusigrho/' },
     thumbnails: true,
   },
-  'games-collecting': { previews: ['Card binder', 'Favorite pull', 'Collection shelf'] },
+  'games-collecting': { previews: [] },
   reading: { previews: ['Currently reading', 'Last finished', 'Up next'] },
   music: { previews: [] },
   'food-explorer': { previews: ['Spicy ramen', 'Margherita pizza', 'Salmon nigiri'] },
@@ -100,32 +100,68 @@ export const bhangraSets = [
   { team: 'Fauj Bhangra', event: 'Bhangra at the Alamo 2025', video: 'tuGvOzOHwac' },
 ];
 
-// Illustrative content only, kept separate from the trainer's actual profile.
 export type ListPanel = { title: string; rows: [string, string?][] };
-export const games: Record<string, ListPanel> = {
+
+function gallery(items: [string, string][]): Photo[] {
+  return items.map(([id, caption]) => ({ src: `/interests/games/${id}.webp`, alt: caption, caption }));
+}
+
+function favorites(title: string, items: [string, string][]): Album & ListPanel {
+  return { title, previews: [], photos: gallery(items), rows: items.map(([, name]) => [name]) };
+}
+
+export const games: Record<string, Album & ListPanel> = {
   Pokémon: {
+    previews: [],
+    photos: gallery([
+      ['mew', 'Mew'],
+      ['darkrai', 'Mega Darkrai ex'],
+      ['giratina', 'Giratina VSTAR'],
+      ['arceus', 'Arceus VSTAR'],
+      ['palkia', 'Origin Forme Palkia VSTAR'],
+      ['dialga', 'Origin Forme Dialga VSTAR'],
+      ['slakoth', 'Slakoth'],
+    ]),
+    description: 'Favorite Pokémon: Gengar, Giratina, Rayquaza & Slaking',
+    link: { label: 'Collectr · @lwsgl6', href: 'https://app.getcollectr.com/showcase/profile/@lwsgl6' },
     title: 'Favorite games',
     rows: [
       ['Pokémon Platinum', 'DS'],
-      ['Pokémon Emerald', 'GBA'],
+      ['Ultra Sun & Ultra Moon', '3DS'],
+      ['Omega Ruby & Alpha Sapphire', '3DS'],
     ],
   },
-  'Destiny 2': { title: 'Favorite raids', rows: [['Last Wish'], ['Deep Stone Crypt']] },
+  'Destiny 2': {
+    ...favorites('Favorite raids', [
+      ['vow', 'Vow of the Disciple'],
+      ['spire', 'Spire of Stars'],
+      ['crypt', 'Deep Stone Crypt'],
+    ]),
+    description: 'Favorite exotic: Sunshot',
+    link: {
+      label: 'Destiny Tracker',
+      href: 'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview',
+    },
+  },
   'Elden Ring': {
-    title: 'Favorite bosses',
-    rows: [
-      ['Malenia', 'Haligtree'],
-      ['Radahn', 'Caelid'],
-    ],
+    ...favorites('Favorite bosses', [
+      ['midra', 'Midra, Lord of Frenzied Flame'],
+      ['placidusax', 'Dragonlord Placidusax'],
+      ['bayle', 'Bayle the Dread'],
+    ]),
+    description: 'Favorite weapon: Backhand Blades',
   },
   League: {
-    title: 'Favorite champions',
-    rows: [
-      ['Ahri', 'Mid'],
-      ['Jhin', 'Bot'],
-    ],
+    ...favorites('My mains', [
+      ['sylas', 'Sylas'],
+      ['samira', 'Samira'],
+      ['nilah', 'Nilah'],
+    ]),
+    description: 'Preferred roles: Mid, ADC',
   },
 };
+
+// Illustrative content only, kept separate from the trainer's actual profile.
 export const samples: Record<string, ListPanel> = {
   reading: {
     title: 'All-time favorites',

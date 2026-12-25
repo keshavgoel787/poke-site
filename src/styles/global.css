@@ -1142,8 +1142,8 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
 .album__controls { display: flex; justify-content: center; flex-wrap: wrap; }
 .album__controls button[aria-current] { background: transparent; border: none; }
 .album__controls:not([data-thumbnails="true"]) button[aria-current] {
-  min-width: 26px;
-  flex: 0 0 clamp(26px, (100% - 88px) / 6, 44px);
+  min-width: 24px;
+  flex: 0 0 clamp(24px, (100% - 88px) / 7, 44px);
   padding-inline: 0;
 }
 .album__controls span { width: 12px; height: 12px; background: #fffbd8; border: 2px solid #145497; }

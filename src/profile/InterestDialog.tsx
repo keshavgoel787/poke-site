@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { InterestPreview } from './InterestPreview';
 import { InterestDetails, Selector } from './InterestDetails';
-import { hiking, interests } from '../data/interestAlbums';
+import { games, hiking, interests } from '../data/interestAlbums';
 import { PixelSprite } from '../pc/PixelSprite';
 
 type Props = { index: number; trigger: HTMLButtonElement; onClose: () => void };
@@ -13,11 +13,13 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activity, setActivity] = useState('Gym');
+  const [game, setGame] = useState('Pokémon');
   const entry = interests[current];
   const { creatureName, id } = entry;
   const trail = id === 'fitness' && activity === 'Hiking';
   const spriteId = trail ? 'hiking' : entry.spriteId;
-  const { photos, previews, description, story, thumbnails, link } = trail ? hiking : entry;
+  const selectedGame = id === 'games-collecting' ? games[game] : undefined;
+  const { photos, previews, description, story, thumbnails, link } = selectedGame ?? (trail ? hiking : entry);
   const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
   const item = photos?.length ? 'photo' : 'preview';
@@ -40,6 +42,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   function changeInterest(delta: number) {
     setCurrent((current + delta + interests.length) % interests.length);
     setActivity('Gym');
+    setGame('Pokémon');
     setSlide(0);
     setFailed(false);
     setExpanded(false);
@@ -82,6 +85,16 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
             value={activity}
             onChange={(next) => {
               setActivity(next);
+              show(0);
+            }}
+          />
+        )}
+        {selectedGame && !expanded && (
+          <Selector
+            options={Object.keys(games)}
+            value={game}
+            onChange={(next) => {
+              setGame(next);
               show(0);
             }}
           />
@@ -143,7 +156,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
             <span>{link.label} <span aria-hidden="true">↗</span></span>
           </a>
         )}
-        <div hidden={expanded}><InterestDetails id={spriteId} slide={slide} /></div>
+        <div hidden={expanded}><InterestDetails game={selectedGame} id={spriteId} slide={slide} /></div>
       </div>
       <footer>
         <button onClick={() => changeInterest(-1)}>Previous interest</button>

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { bhangraSets, books, games, lifts, samples, trails, type ListPanel } from '../data/interestAlbums';
+import { bhangraSets, books, lifts, samples, trails, type ListPanel } from '../data/interestAlbums';
 import { PixelSprite } from '../pc/PixelSprite';
 
 export function Selector({
@@ -39,8 +38,7 @@ function MusicPreview() {
   );
 }
 
-export function InterestDetails({ id, slide }: { id: string; slide: number }) {
-  const [game, setGame] = useState('Pokémon');
+export function InterestDetails({ id, slide, game }: { id: string; slide: number; game?: ListPanel }) {
   if (id === 'bhangra') {
     return (
       <div className="album__details">
@@ -58,8 +56,7 @@ export function InterestDetails({ id, slide }: { id: string; slide: number }) {
       </div>
     );
   }
-  let panel: ListPanel | undefined = samples[id];
-  if (id === 'games-collecting') panel = games[game];
+  let panel: ListPanel | undefined = game ?? samples[id];
   if (id === 'gym') panel = { title: 'Favorite lifts', rows: lifts[slide] ?? [] };
   if (id === 'hiking' && trails[slide]) {
     const [location, distance, elevation] = trails[slide];
@@ -75,14 +72,11 @@ export function InterestDetails({ id, slide }: { id: string; slide: number }) {
   if (!panel?.rows.length) return null;
   return (
     <div className="album__details">
-      {id === 'games-collecting' && (
-        <Selector options={Object.keys(games)} value={game} onChange={setGame} />
-      )}
       {id === 'music' && <MusicPreview />}
       {id === 'reading' && books[slide] && <p>{books[slide].join(' · ')} <small>Sample</small></p>}
       <h3>
         {panel.title}
-        <small>Sample</small>
+        {!game && <small>Sample</small>}
       </h3>
       <ol>
         {panel.rows.map(([title, value]) => (

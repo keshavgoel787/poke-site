@@ -140,7 +140,7 @@ it('shows themed content and resets galleries and selectors while moving through
     await click('Next interest');
     expect(dialog).toHaveAccessibleName(name);
     if (name === 'Bhangra') expect(within(dialog).getAllByRole('link')).toHaveLength(6);
-    else if (name === 'Sigma Beta Rho') expect(within(dialog).getAllByRole('link')).toHaveLength(1);
+    else if (name === 'Sigma Beta Rho' || name === 'Games & Collecting') expect(within(dialog).getAllByRole('link')).toHaveLength(1);
     else expect(within(dialog).queryByRole('link')).toBeNull();
   };
   expect(dialog).toHaveTextContent(/Captain.*BU Bhangra/);
@@ -174,10 +174,22 @@ it('shows themed content and resets galleries and selectors while moving through
   expect(chapter).toHaveAttribute('target', '_blank');
   expect(chapter).toHaveAttribute('rel', 'noopener noreferrer');
   await next('Games & Collecting');
-  for (const [game, label] of [['Destiny 2','Favorite raids'],['Elden Ring','Favorite bosses'],
-    ['League','Favorite champions'],['Pokémon','Favorite games']]) {
+  expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://app.getcollectr.com/showcase/profile/@lwsgl6');
+  await click('Show photo 7');
+  expect(dialog).toHaveTextContent('Slakoth');
+  for (const [game, first, detail] of [
+    ['Destiny 2', 'Vow of the Disciple', 'Sunshot'],
+    ['Elden Ring', 'Midra', 'Backhand Blades'],
+    ['League', 'Sylas', 'Mid, ADC'],
+    ['Pokémon', 'Mew', 'Slaking'],
+  ]) {
     await click(game);
-    expect(dialog).toHaveTextContent(label);
+    expect(dialog).toHaveTextContent(/Photo 1 \//);
+    expect(within(dialog).getByAltText(new RegExp(first))).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(detail);
+    expect(dialog).not.toHaveTextContent(/sample/i);
+    if (game === 'Destiny 2') expect(within(dialog).getByRole('link')).toHaveAttribute('href',
+      'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview');
   }
   await next('Reading');
   expect(dialog).toHaveTextContent('Currently reading');
