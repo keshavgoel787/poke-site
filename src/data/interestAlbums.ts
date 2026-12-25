@@ -7,6 +7,7 @@ export type Album = {
   thumbnails?: boolean;
   description?: string;
   story?: string;
+  panel?: ListPanel;
   links?: { label: string; href: string }[];
 };
 export const hiking: Album = { previews: ['Franconia Ridge', 'Mount Monadnock', 'Acadia'] };
@@ -81,7 +82,36 @@ const albums: Record<string, Album> = {
     thumbnails: true,
   },
   'games-collecting': { previews: [] },
-  reading: { previews: ['Currently reading', 'Last finished', 'Up next'] },
+  reading: {
+    previews: [],
+    photos: [
+      {
+        src: '/interests/reading/secret-history.webp',
+        alt: 'Cover of The Secret History',
+        caption: 'Currently reading · The Secret History by Donna Tartt',
+      },
+      {
+        src: '/interests/reading/shiver.webp',
+        alt: 'Cover of Shiver',
+        caption: 'Last finished · Shiver by Junji Ito',
+      },
+      {
+        src: '/interests/reading/brothers-karamazov.webp',
+        alt: 'Cover of The Brothers Karamazov',
+        caption: 'Up next · The Brothers Karamazov by Fyodor Dostoevsky',
+      },
+    ],
+    panel: {
+      title: 'All-time favorites',
+      rows: [
+        ['No Longer Human', 'Osamu Dazai'],
+        ['Life of Pi', 'Yann Martel'],
+        ['Murder on the Orient Express', 'Agatha Christie'],
+        ['The Metamorphosis', 'Franz Kafka'],
+        ['Hellstar Remina', 'Junji Ito'],
+      ],
+    },
+  },
   music: { previews: [] },
   'food-explorer': { previews: ['Spicy ramen', 'Margherita pizza', 'Salmon nigiri'] },
   memories: { previews: ['Us', 'Friends', 'Little moments'], thumbnails: true },
@@ -106,7 +136,7 @@ function gallery(items: [string, string][]): Photo[] {
   return items.map(([id, caption]) => ({ src: `/interests/games/${id}.webp`, alt: caption, caption }));
 }
 
-export const games: Record<string, Album & { intro: string; panel?: ListPanel }> = {
+export const games: Record<string, Album & { intro: string }> = {
   Pokémon: {
     intro: 'Some of my favorite cards',
     previews: [],
@@ -175,13 +205,6 @@ export const games: Record<string, Album & { intro: string; panel?: ListPanel }>
 
 // Illustrative content only, kept separate from the trainer's actual profile.
 export const samples: Record<string, ListPanel> = {
-  reading: {
-    title: 'All-time favorites',
-    rows: [
-      ['The Martian', 'Andy Weir'],
-      ['1984', 'George Orwell'],
-    ],
-  },
   music: {
     title: 'On repeat · House & R&B',
     rows: [
@@ -200,11 +223,6 @@ export const samples: Record<string, ListPanel> = {
     ],
   },
 };
-export const books = [
-  ['Project Hail Mary', 'Andy Weir'],
-  ['Dune', 'Frank Herbert'],
-  ['The Hobbit', 'J.R.R. Tolkien'],
-];
 export const trails = [
   ['New Hampshire', '8.9 mi', '3,900 ft'],
   ['New Hampshire', '4.0 mi', '1,800 ft'],

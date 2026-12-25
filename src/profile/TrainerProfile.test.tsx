@@ -213,9 +213,25 @@ it('shows themed content and resets galleries and selectors while moving through
       'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview');
   }
   await next('Reading');
-  expect(dialog).toHaveTextContent('Currently reading');
-  await click('Next preview');
-  expect(dialog).toHaveTextContent('Last finished');
+  const cover = (title: string) => within(dialog).getByAltText('Cover of ' + title);
+  expect(cover('The Secret History')).toHaveAttribute('src', '/interests/reading/secret-history.webp');
+  expect(dialog).not.toHaveTextContent(/sample|preview/i);
+  expect(dialog).toHaveTextContent(/Currently reading.*The Secret History.*Donna Tartt/);
+  expect(within(dialog).getAllByRole('listitem').map(row =>
+    Array.from(row.querySelectorAll('span'), span => span.textContent),
+  )).toEqual([
+    ['No Longer Human', 'Osamu Dazai'],
+    ['Life of Pi', 'Yann Martel'],
+    ['Murder on the Orient Express', 'Agatha Christie'],
+    ['The Metamorphosis', 'Franz Kafka'],
+    ['Hellstar Remina', 'Junji Ito'],
+  ]);
+  await click('Next book');
+  expect(dialog).toHaveTextContent(/Last finished.*Shiver.*Junji Ito/);
+  expect(cover('Shiver')).toHaveAttribute('src', '/interests/reading/shiver.webp');
+  await click('Next book');
+  expect(dialog).toHaveTextContent(/Up next.*The Brothers Karamazov.*Fyodor Dostoevsky/);
+  expect(cover('The Brothers Karamazov')).toHaveAttribute('src', '/interests/reading/brothers-karamazov.webp');
   await next('Music');
   expect(dialog).toHaveTextContent(/sample/i);
   expect(dialog).toHaveTextContent('On repeat');

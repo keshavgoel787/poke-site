@@ -19,10 +19,12 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const trail = id === 'fitness' && activity === 'Hiking';
   const spriteId = trail ? 'hiking' : entry.spriteId;
   const selectedGame = id === 'games-collecting' ? games[game] : undefined;
-  const { photos, previews, description, story, thumbnails, links } = selectedGame ?? (trail ? hiking : entry);
+  const { photos, previews, description, story, thumbnails, links, panel } = selectedGame ?? (trail ? hiking : entry);
   const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
-  const item = photos?.length ? 'photo' : 'preview';
+  const item = id === 'reading' ? 'book' : photos?.length ? 'photo' : 'preview';
+  const itemLabel = item === 'book' ? 'Book' : failed ? 'Photo unavailable' : photo ? 'Photo' : 'Preview';
+  const caption = photos?.[slide]?.caption ?? photo?.alt ?? previews[slide];
 
   useEffect(() => {
     const dialog = ref.current!;
@@ -117,8 +119,8 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
               <span className="album__zoom">{expanded ? '−' : '+'}</span>
             </button>
             <p id="photo-caption" aria-live="polite">
-              {photo ? 'Photo' : failed ? 'Photo unavailable' : 'Preview'} {slide + 1} / {count}
-              {photo ? ' · ' + (photo.caption || photo.alt) : !failed && ' · ' + previews[slide]}
+              {itemLabel} {slide + 1} / {count}
+              {caption && ' · ' + caption}
             </p>
             {count > 1 && (
               <div className="album__controls" data-thumbnails={thumbnails && !expanded}>
@@ -157,7 +159,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
             <span>{link.label} <span aria-hidden="true">↗</span></span>
           </a>
         ))}
-        <div hidden={expanded}><InterestDetails game={selectedGame?.panel} id={spriteId} slide={slide} /></div>
+        <div hidden={expanded}><InterestDetails favorites={panel} id={spriteId} slide={slide} /></div>
       </div>
       <footer>
         <button onClick={() => changeInterest(-1)}>Previous interest</button>

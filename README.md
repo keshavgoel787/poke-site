@@ -90,6 +90,11 @@ application routes so direct links such as
 Deployment and DNS changes, including changes for `keshavgoel.dev`, require explicit
 user approval. This repository's verification workflow does not deploy or modify DNS.
 
+## Reading cover credits
+
+- Penguin Random House: [The Secret History](https://www.penguinrandomhouse.com/books/176619/the-secret-history-by-donna-tartt/9781400031702/) and [The Brothers Karamazov](https://www.penguinrandomhouse.com/books/42256/the-brothers-karamazov-by-fyodor-dostoevsky/).
+- VIZ Media: [Shiver](https://www.viz.com/manga-books/manga/junji-ito/product/5358).
+
 ## Games & Collecting image credits
 
 - Pokémon TCG: card images supplied by Keshav Goel.
