@@ -1130,6 +1130,7 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
 .album__controls[data-thumbnails="true"] { gap: 4px; align-items: center; }
 .album__controls[data-thumbnails="true"] button[aria-current] {
   flex: 1;
+  min-width: 38px;
   padding: 0;
   height: clamp(44px, 12vw, 64px);
   border: 2px solid #398aca;

@@ -99,7 +99,7 @@ it('flips to eight interactive interests and back without losing focus or changi
   expect(screen.queryByRole('list', { name: 'Interests' })).toBeNull();
 });
 
-it('browses six Bhangra photos and placeholder albums in one dialog and returns to the original launcher', async () => {
+it('browses Bhangra and Sigma Beta Rho photos in one dialog and returns to the original launcher', async () => {
   const user = userEvent.setup();
   render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
   await user.click(screen.getByRole('button', { name: /flip/i }));
@@ -118,10 +118,12 @@ it('browses six Bhangra photos and placeholder albums in one dialog and returns 
   await user.click(button('Next interest'));
   expect(screen.getByRole('dialog')).toBe(dialog);
   expect(dialog).toHaveAccessibleName('Sigma Beta Rho');
-  expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Expand preview'));
+  expect(dialog).toHaveTextContent('Photo 1 / 4');
+  await user.click(button('Show photo 4'));
+  expect(dialog).toHaveTextContent('Photo 4 / 4');
+  await user.click(button('Expand photo'));
   await user.keyboard('{Escape}');
-  expect(button('Expand preview')).toBeVisible();
+  expect(button('Expand photo')).toBeVisible();
   await user.keyboard('{Escape}');
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(trigger).toHaveFocus();
@@ -138,6 +140,7 @@ it('shows themed content and resets galleries and selectors while moving through
     await click('Next interest');
     expect(dialog).toHaveAccessibleName(name);
     if (name === 'Bhangra') expect(within(dialog).getAllByRole('link')).toHaveLength(6);
+    else if (name === 'Sigma Beta Rho') expect(within(dialog).getAllByRole('link')).toHaveLength(1);
     else expect(within(dialog).queryByRole('link')).toBeNull();
   };
   expect(dialog).toHaveTextContent(/Captain.*BU Bhangra/);
@@ -164,6 +167,12 @@ it('shows themed content and resets galleries and selectors while moving through
   await next('Sigma Beta Rho');
   expect(dialog).not.toHaveTextContent('I joined BU Bhangra');
   expect(dialog).toHaveTextContent('Chapter photo');
+  expect(dialog).toHaveTextContent('spring 2025 as #142, Brother Trion');
+  expect(dialog).toHaveTextContent('Society, Brotherhood, and Remembrance');
+  const chapter = within(dialog).getByRole('link', { name: /Sigma Beta Rho Instagram/i });
+  expect(chapter).toHaveAttribute('href', 'https://www.instagram.com/neusigrho/');
+  expect(chapter).toHaveAttribute('target', '_blank');
+  expect(chapter).toHaveAttribute('rel', 'noopener noreferrer');
   await next('Games & Collecting');
   for (const [game, label] of [['Destiny 2','Favorite raids'],['Elden Ring','Favorite bosses'],
     ['League','Favorite champions'],['Pokémon','Favorite games']]) {

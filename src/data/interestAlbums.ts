@@ -51,8 +51,33 @@ const albums: Record<string, Album> = {
     link: { label: 'BU Bhangra Instagram', href: 'https://www.instagram.com/bubhangra/' },
   },
   'sigma-beta-rho': {
-    previews: ['Chapter photo', 'Fundraiser', 'Brotherhood night'],
+    previews: [],
+    photos: [
+      {
+        src: '/interests/sigma-beta-rho/chapter.webp',
+        alt: 'Sigma Beta Rho brothers in chapter jackets gathered by the water',
+        caption: 'Chapter photo',
+      },
+      {
+        src: '/interests/sigma-beta-rho/letters.webp',
+        alt: 'Brothers in suits posing behind large red, black, and green Sigma Beta Rho letters',
+        caption: 'Behind the letters',
+      },
+      {
+        src: '/interests/sigma-beta-rho/selfie.webp',
+        alt: 'Two brothers taking a selfie in an auditorium',
+        caption: 'In the crowd',
+      },
+      {
+        src: '/interests/sigma-beta-rho/brotherhood.webp',
+        alt: 'The chapter gathered in a lecture hall with brothers in matching red ties in front',
+        caption: 'Together with the brothers',
+      },
+    ],
     description: 'Fundraising & Academic Lead',
+    story:
+      'I crossed in spring 2025 as #142, Brother Trion. Sigma Beta Rho pushed me to live out our three pillars: Society, Brotherhood, and Remembrance. It gave me a brotherhood I’ll carry with me for life.',
+    link: { label: 'Northeastern Sigma Beta Rho Instagram', href: 'https://www.instagram.com/neusigrho/' },
     thumbnails: true,
   },
   'games-collecting': { previews: ['Card binder', 'Favorite pull', 'Collection shelf'] },
