@@ -6,12 +6,49 @@ export type Album = {
   photos?: Photo[];
   thumbnails?: boolean;
   description?: string;
+  story?: string;
+  link?: { label: string; href: string };
 };
 export const hiking: Album = { previews: ['Franconia Ridge', 'Mount Monadnock', 'Acadia'] };
 const albums: Record<string, Album> = {
   bhangra: {
     previews: ['Competition stage', 'Team showcase', 'Final formation'],
+    photos: [
+      {
+        src: '/interests/bhangra/stage.webp',
+        alt: 'BU Bhangra dancers raising their arms in unison on an orange-lit stage',
+        caption: 'BU Bhangra on stage',
+      },
+      {
+        src: '/interests/bhangra/step.webp',
+        alt: 'A dancer in a silver turban lifting one knee with teammates behind him',
+        caption: 'Mid-step',
+      },
+      {
+        src: '/interests/bhangra/formation.webp',
+        alt: 'Dancers in black and gold outfits and colorful scarves performing in formation',
+        caption: 'In formation',
+      },
+      {
+        src: '/interests/bhangra/canes.webp',
+        alt: 'Two dancers holding red canes overhead under purple stage lights',
+        caption: 'Cane routine',
+      },
+      {
+        src: '/interests/bhangra/backstage.webp',
+        alt: 'Five teammates in performance outfits posing in front of a black curtain',
+        caption: 'Backstage',
+      },
+      {
+        src: '/interests/bhangra/team.webp',
+        alt: 'The BU Bhangra team gathered in the hallway in matching embroidered outfits',
+        caption: 'With the team',
+      },
+    ],
     description: 'Captain · BU Bhangra',
+    story:
+      'I joined BU Bhangra in fall 2024, took a short break during the 2025–26 school year, and now I’m back as captain. Bhangra is a huge part of who I am. It’s pushed me creatively and physically and made me a better person. I can’t wait to see where Bhangra takes me next. Watch out for BU Bhangra at upcoming comps!',
+    link: { label: 'BU Bhangra Instagram', href: 'https://www.instagram.com/bubhangra/' },
   },
   'sigma-beta-rho': {
     previews: ['Chapter photo', 'Fundraiser', 'Brotherhood night'],
@@ -29,6 +66,14 @@ export const interests = getRoster('interests')!.entries.map((entry) => ({
   ...entry,
   ...albums[entry.id],
 }));
+
+export const bhangraSets = [
+  { team: 'BU Bhangra', event: 'Vice City Showdown 2025', video: 'jdgx5bwbik8' },
+  { team: 'Gabroo Gulab Wargey', event: 'East Coast Showdown 2026', video: 'Bl8invTfdMU' },
+  { team: 'Alamo City Bhangra', event: 'Bruin Bhangra 2023', video: 'hccR_yhMjDM' },
+  { team: 'BU Bhangra', event: 'Boston Bhangra 2024', video: 'OJ3byWoAN7c' },
+  { team: 'Fauj Bhangra', event: 'Bhangra at the Alamo 2025', video: 'tuGvOzOHwac' },
+];
 
 // Illustrative content only, kept separate from the trainer's actual profile.
 export type ListPanel = { title: string; rows: [string, string?][] };
@@ -57,7 +102,6 @@ export const games: Record<string, ListPanel> = {
   },
 };
 export const samples: Record<string, ListPanel> = {
-  bhangra: { title: 'Favorite sets', rows: [['BU Bhangra'], ['Boston Bhangra']] },
   reading: {
     title: 'All-time favorites',
     rows: [

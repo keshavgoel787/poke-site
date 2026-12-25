@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { books, games, lifts, samples, trails, type ListPanel } from '../data/interestAlbums';
+import { bhangraSets, books, games, lifts, samples, trails, type ListPanel } from '../data/interestAlbums';
 import { PixelSprite } from '../pc/PixelSprite';
 
 export function Selector({
@@ -41,6 +41,23 @@ function MusicPreview() {
 
 export function InterestDetails({ id, slide }: { id: string; slide: number }) {
   const [game, setGame] = useState('Pokémon');
+  if (id === 'bhangra') {
+    return (
+      <div className="album__details">
+        <h3>Favorite sets</h3>
+        <ol className="album__sets">
+          {bhangraSets.map(({ team, event, video }) => (
+            <li key={video}>
+              <a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener noreferrer">
+                <span>{team}<br />{event}</span>
+                <span>Watch <span aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
   let panel: ListPanel | undefined = samples[id];
   if (id === 'games-collecting') panel = games[game];
   if (id === 'gym') panel = { title: 'Favorite lifts', rows: lifts[slide] ?? [] };

@@ -17,7 +17,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const { creatureName, id } = entry;
   const trail = id === 'fitness' && activity === 'Hiking';
   const spriteId = trail ? 'hiking' : entry.spriteId;
-  const { photos, previews, description, thumbnails } = trail ? hiking : entry;
+  const { photos, previews, description, story, thumbnails, link } = trail ? hiking : entry;
   const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
   const item = photos?.length ? 'photo' : 'preview';
@@ -137,6 +137,12 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
           </>
         )}
         {!expanded && description && <p className="album__description">{description}</p>}
+        {!expanded && story && <p className="album__story">{story}</p>}
+        {!expanded && link && (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            <span>{link.label} <span aria-hidden="true">↗</span></span>
+          </a>
+        )}
         <div hidden={expanded}><InterestDetails id={spriteId} slide={slide} /></div>
       </div>
       <footer>

@@ -99,7 +99,7 @@ it('flips to eight interactive interests and back without losing focus or changi
   expect(screen.queryByRole('list', { name: 'Interests' })).toBeNull();
 });
 
-it('browses placeholder albums in one dialog and returns to the original launcher', async () => {
+it('browses six Bhangra photos and placeholder albums in one dialog and returns to the original launcher', async () => {
   const user = userEvent.setup();
   render(<MemoryRouter><TrainerProfile /></MemoryRouter>);
   await user.click(screen.getByRole('button', { name: /flip/i }));
@@ -107,14 +107,14 @@ it('browses placeholder albums in one dialog and returns to the original launche
   const trigger = button('Bhangra');
   await user.click(trigger);
   const dialog = screen.getByRole('dialog', { name: 'Bhangra' });
-  expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Previous preview'));
-  expect(dialog).toHaveTextContent('Preview 3 / 3');
+  expect(dialog).toHaveTextContent('Photo 1 / 6');
+  await user.click(button('Previous photo'));
+  expect(dialog).toHaveTextContent('Photo 6 / 6');
   await user.keyboard('{ArrowRight}');
-  expect(dialog).toHaveTextContent('Preview 1 / 3');
-  await user.click(button('Show preview 2'));
-  await user.click(button('Expand preview'));
-  expect(button('Shrink preview')).toBeVisible();
+  expect(dialog).toHaveTextContent('Photo 1 / 6');
+  await user.click(button('Show photo 2'));
+  await user.click(button('Expand photo'));
+  expect(button('Shrink photo')).toBeVisible();
   await user.click(button('Next interest'));
   expect(screen.getByRole('dialog')).toBe(dialog);
   expect(dialog).toHaveAccessibleName('Sigma Beta Rho');
@@ -137,11 +137,32 @@ it('shows themed content and resets galleries and selectors while moving through
   const next = async (name: string) => {
     await click('Next interest');
     expect(dialog).toHaveAccessibleName(name);
-    expect(within(dialog).queryByRole('link')).toBeNull();
+    if (name === 'Bhangra') expect(within(dialog).getAllByRole('link')).toHaveLength(6);
+    else expect(within(dialog).queryByRole('link')).toBeNull();
   };
   expect(dialog).toHaveTextContent(/Captain.*BU Bhangra/);
+  expect(dialog).toHaveTextContent('I joined BU Bhangra in fall 2024');
+  expect(dialog).toHaveTextContent('2025–26 school year');
+  const instagram = within(dialog).getByRole('link', { name: /BU Bhangra Instagram/i });
+  expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/bubhangra/');
+  expect(instagram).toHaveAttribute('target', '_blank');
+  expect(instagram).toHaveAttribute('rel', 'noopener noreferrer');
   expect(dialog).toHaveTextContent('Favorite sets');
+  expect(dialog).not.toHaveTextContent(/sample/i);
+  const sets = within(dialog).getAllByRole('link', { name: /watch/i });
+  expect(sets.map(set => set.getAttribute('href'))).toEqual([
+    'https://www.youtube.com/watch?v=jdgx5bwbik8',
+    'https://www.youtube.com/watch?v=Bl8invTfdMU',
+    'https://www.youtube.com/watch?v=hccR_yhMjDM',
+    'https://www.youtube.com/watch?v=OJ3byWoAN7c',
+    'https://www.youtube.com/watch?v=tuGvOzOHwac',
+  ]);
+  for (const set of sets) {
+    expect(set).toHaveAttribute('target', '_blank');
+    expect(set).toHaveAttribute('rel', 'noopener noreferrer');
+  }
   await next('Sigma Beta Rho');
+  expect(dialog).not.toHaveTextContent('I joined BU Bhangra');
   expect(dialog).toHaveTextContent('Chapter photo');
   await next('Games & Collecting');
   for (const [game, label] of [['Destiny 2','Favorite raids'],['Elden Ring','Favorite bosses'],

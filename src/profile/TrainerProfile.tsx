@@ -143,7 +143,7 @@ export function TrainerProfile() {
         <ProfessionalLinks />
       </section>
       <CareerPC />
-      {album && <InterestDialog {...album} onClose={() => setAlbum(null)} />}
+      {album && <InterestDialog index={album.index} trigger={album.trigger} onClose={() => setAlbum(null)} />}
     </main>
   );
 }
