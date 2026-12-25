@@ -188,6 +188,26 @@ it('shows themed content and resets galleries and selectors while moving through
     expect(dialog).toHaveTextContent(/Photo 1 \//);
     expect(within(dialog).getByAltText(new RegExp(first))).toBeInTheDocument();
     expect(dialog).toHaveTextContent(detail);
+    if (game !== 'Pokémon') expect(within(dialog).queryByRole('list')).toBeNull();
+    if (game === 'Destiny 2') {
+      expect(dialog).toHaveTextContent(/500\+ hours.*sunsets.*Red War campaign/);
+    }
+    if (game === 'Elden Ring') {
+      expect(dialog).toHaveTextContent(/1,000\+ times.*Dexterity/);
+    }
+    if (game === 'League') {
+      expect(dialog).not.toHaveTextContent('My mains');
+      expect(dialog).toHaveTextContent('Silver II');
+      expect(dialog).toHaveTextContent('2,803 hours');
+      const links = within(dialog).getAllByRole('link');
+      expect(links.map(link => link.getAttribute('href'))).toEqual([
+        'https://op.gg/lol/summoners/na/DalKhor-6974',
+        'https://wol.gg/stats/na/DalKhor%20-6974/',
+      ]);
+      for (const link of links) expect(link).toHaveAttribute('target', '_blank');
+    } else {
+      expect(dialog).not.toHaveTextContent(/Silver II|Wasted on League/);
+    }
     expect(dialog).not.toHaveTextContent(/sample/i);
     if (game === 'Destiny 2') expect(within(dialog).getByRole('link')).toHaveAttribute('href',
       'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview');

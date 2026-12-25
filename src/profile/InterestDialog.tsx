@@ -19,7 +19,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const trail = id === 'fitness' && activity === 'Hiking';
   const spriteId = trail ? 'hiking' : entry.spriteId;
   const selectedGame = id === 'games-collecting' ? games[game] : undefined;
-  const { photos, previews, description, story, thumbnails, link } = selectedGame ?? (trail ? hiking : entry);
+  const { photos, previews, description, story, thumbnails, links } = selectedGame ?? (trail ? hiking : entry);
   const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
   const item = photos?.length ? 'photo' : 'preview';
@@ -152,12 +152,12 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
         )}
         {!expanded && description && <p className="album__description">{description}</p>}
         {!expanded && story && <p className="album__story">{story}</p>}
-        {!expanded && link && (
-          <a href={link.href} target="_blank" rel="noopener noreferrer">
+        {!expanded && links?.map((link) => (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
             <span>{link.label} <span aria-hidden="true">↗</span></span>
           </a>
-        )}
-        <div hidden={expanded}><InterestDetails game={selectedGame} id={spriteId} slide={slide} /></div>
+        ))}
+        <div hidden={expanded}><InterestDetails game={selectedGame?.panel} id={spriteId} slide={slide} /></div>
       </div>
       <footer>
         <button onClick={() => changeInterest(-1)}>Previous interest</button>

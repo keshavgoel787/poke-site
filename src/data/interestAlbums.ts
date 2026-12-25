@@ -7,7 +7,7 @@ export type Album = {
   thumbnails?: boolean;
   description?: string;
   story?: string;
-  link?: { label: string; href: string };
+  links?: { label: string; href: string }[];
 };
 export const hiking: Album = { previews: ['Franconia Ridge', 'Mount Monadnock', 'Acadia'] };
 const albums: Record<string, Album> = {
@@ -48,7 +48,7 @@ const albums: Record<string, Album> = {
     description: 'Captain · BU Bhangra',
     story:
       'I joined BU Bhangra in fall 2024, took a short break during the 2025–26 school year, and now I’m back as captain. Bhangra is a huge part of who I am. It’s pushed me creatively and physically and made me a better person. I can’t wait to see where Bhangra takes me next. Watch out for BU Bhangra at upcoming comps!',
-    link: { label: 'BU Bhangra Instagram', href: 'https://www.instagram.com/bubhangra/' },
+    links: [{ label: 'BU Bhangra Instagram', href: 'https://www.instagram.com/bubhangra/' }],
   },
   'sigma-beta-rho': {
     previews: [],
@@ -77,7 +77,7 @@ const albums: Record<string, Album> = {
     description: 'Fundraising & Academic Lead',
     story:
       'I crossed in spring 2025 as #142, Brother Trion. Sigma Beta Rho pushed me to live out our three pillars: Society, Brotherhood, and Remembrance. It gave me a brotherhood I’ll carry with me for life.',
-    link: { label: 'Northeastern Sigma Beta Rho Instagram', href: 'https://www.instagram.com/neusigrho/' },
+    links: [{ label: 'Northeastern Sigma Beta Rho Instagram', href: 'https://www.instagram.com/neusigrho/' }],
     thumbnails: true,
   },
   'games-collecting': { previews: [] },
@@ -106,11 +106,7 @@ function gallery(items: [string, string][]): Photo[] {
   return items.map(([id, caption]) => ({ src: `/interests/games/${id}.webp`, alt: caption, caption }));
 }
 
-function favorites(title: string, items: [string, string][]): Album & ListPanel {
-  return { title, previews: [], photos: gallery(items), rows: items.map(([, name]) => [name]) };
-}
-
-export const games: Record<string, Album & ListPanel & { intro: string }> = {
+export const games: Record<string, Album & { intro: string; panel?: ListPanel }> = {
   Pokémon: {
     intro: 'Some of my favorite cards',
     previews: [],
@@ -124,44 +120,56 @@ export const games: Record<string, Album & ListPanel & { intro: string }> = {
       ['slakoth', 'Slakoth'],
     ]),
     description: 'Favorite Pokémon: Gengar, Giratina, Rayquaza & Slaking',
-    link: { label: 'Collectr · @lwsgl6', href: 'https://app.getcollectr.com/showcase/profile/@lwsgl6' },
-    title: 'Favorite games',
-    rows: [
-      ['Pokémon Platinum', 'DS'],
-      ['Ultra Sun & Ultra Moon', '3DS'],
-      ['Omega Ruby & Alpha Sapphire', '3DS'],
-    ],
+    links: [{ label: 'Collectr · @lwsgl6', href: 'https://app.getcollectr.com/showcase/profile/@lwsgl6' }],
+    panel: {
+      title: 'Favorite games',
+      rows: [
+        ['Pokémon Platinum', 'DS'],
+        ['Ultra Sun & Ultra Moon', '3DS'],
+        ['Omega Ruby & Alpha Sapphire', '3DS'],
+      ],
+    },
   },
   'Destiny 2': {
     intro: 'Some of my favorite raids',
-    ...favorites('Favorite raids', [
+    previews: [],
+    photos: gallery([
       ['vow', 'Vow of the Disciple'],
       ['spire', 'Spire of Stars'],
       ['crypt', 'Deep Stone Crypt'],
     ]),
     description: 'Favorite exotic: Sunshot',
-    link: {
+    story: 'I’ve played for 500+ hours and lived through all the sunsets. I still miss the Red War campaign.',
+    links: [{
       label: 'Destiny Tracker',
       href: 'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview',
-    },
+    }],
   },
   'Elden Ring': {
     intro: 'Some of my favorite bosses',
-    ...favorites('Favorite bosses', [
+    previews: [],
+    photos: gallery([
       ['midra', 'Midra, Lord of Frenzied Flame'],
       ['placidusax', 'Dragonlord Placidusax'],
       ['bayle', 'Bayle the Dread'],
     ]),
     description: 'Favorite weapon: Backhand Blades',
+    story: 'I’ve died 1,000+ times. Dexterity builds are still my favorite.',
   },
   League: {
     intro: 'Some of my favorite champions to play',
-    ...favorites('My mains', [
+    previews: [],
+    photos: gallery([
       ['sylas', 'Sylas'],
       ['samira', 'Samira'],
       ['nilah', 'Nilah'],
     ]),
     description: 'Preferred roles: Mid, ADC',
+    story: 'I peaked at Silver II and have played for 2,803 hours.',
+    links: [
+      { label: 'OP.GG', href: 'https://op.gg/lol/summoners/na/DalKhor-6974' },
+      { label: 'Wasted on League', href: 'https://wol.gg/stats/na/DalKhor%20-6974/' },
+    ],
   },
 };
 
