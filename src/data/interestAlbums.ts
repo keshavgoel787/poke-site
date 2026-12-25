@@ -110,8 +110,9 @@ function favorites(title: string, items: [string, string][]): Album & ListPanel 
   return { title, previews: [], photos: gallery(items), rows: items.map(([, name]) => [name]) };
 }
 
-export const games: Record<string, Album & ListPanel> = {
+export const games: Record<string, Album & ListPanel & { intro: string }> = {
   Pokémon: {
+    intro: 'Some of my favorite cards',
     previews: [],
     photos: gallery([
       ['mew', 'Mew'],
@@ -132,6 +133,7 @@ export const games: Record<string, Album & ListPanel> = {
     ],
   },
   'Destiny 2': {
+    intro: 'Some of my favorite raids',
     ...favorites('Favorite raids', [
       ['vow', 'Vow of the Disciple'],
       ['spire', 'Spire of Stars'],
@@ -144,6 +146,7 @@ export const games: Record<string, Album & ListPanel> = {
     },
   },
   'Elden Ring': {
+    intro: 'Some of my favorite bosses',
     ...favorites('Favorite bosses', [
       ['midra', 'Midra, Lord of Frenzied Flame'],
       ['placidusax', 'Dragonlord Placidusax'],
@@ -152,6 +155,7 @@ export const games: Record<string, Album & ListPanel> = {
     description: 'Favorite weapon: Backhand Blades',
   },
   League: {
+    intro: 'Some of my favorite champions to play',
     ...favorites('My mains', [
       ['sylas', 'Sylas'],
       ['samira', 'Samira'],

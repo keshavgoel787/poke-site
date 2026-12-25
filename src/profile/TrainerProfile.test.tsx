@@ -177,13 +177,14 @@ it('shows themed content and resets galleries and selectors while moving through
   expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://app.getcollectr.com/showcase/profile/@lwsgl6');
   await click('Show photo 7');
   expect(dialog).toHaveTextContent('Slakoth');
-  for (const [game, first, detail] of [
-    ['Destiny 2', 'Vow of the Disciple', 'Sunshot'],
-    ['Elden Ring', 'Midra', 'Backhand Blades'],
-    ['League', 'Sylas', 'Mid, ADC'],
-    ['Pokémon', 'Mew', 'Slaking'],
+  for (const [game, first, detail, category] of [
+    ['Destiny 2', 'Vow of the Disciple', 'Sunshot', 'raids'],
+    ['Elden Ring', 'Midra', 'Backhand Blades', 'bosses'],
+    ['League', 'Sylas', 'Mid, ADC', 'champions'],
+    ['Pokémon', 'Mew', 'Slaking', 'cards'],
   ]) {
     await click(game);
+    expect(dialog).toHaveTextContent('Some of my favorite ' + category);
     expect(dialog).toHaveTextContent(/Photo 1 \//);
     expect(within(dialog).getByAltText(new RegExp(first))).toBeInTheDocument();
     expect(dialog).toHaveTextContent(detail);

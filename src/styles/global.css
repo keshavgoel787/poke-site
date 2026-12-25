@@ -1148,6 +1148,7 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
 }
 .album__controls span { width: 12px; height: 12px; background: #fffbd8; border: 2px solid #145497; }
 .album__controls [aria-current="true"] span { background: #398aca; }
+.album .album__intro { margin: 0 0 0.5rem; text-wrap: balance; font-size: 1.2rem; }
 .album .album__description { margin-top: 0.65rem; text-wrap: balance; font-size: 1.2rem; }
 .album .album__story { margin: 0.5rem 0 0.85rem; text-align: left; font-size: 1.125rem; }
 

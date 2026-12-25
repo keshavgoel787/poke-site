@@ -99,6 +99,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
             }}
           />
         )}
+        {selectedGame && !expanded && <p className="album__intro">{selectedGame.intro}</p>}
         {count > 0 && (
           <>
             <button
