@@ -114,7 +114,7 @@ export function PixelSprite({ spriteId, label, animate }: PixelSpriteProps) {
       role="img"
       aria-label={label}
       data-sprite={spriteId}
-      data-animate={animate && sprite.frameB ? 'true' : 'false'}
+      data-animate={!animate ? 'false' : sprite.frameB ? 'true' : 'bob'}
     >
       <img
         className="pixel-sprite__frame pixel-sprite__frame--a"

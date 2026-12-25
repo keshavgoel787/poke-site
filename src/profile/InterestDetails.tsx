@@ -24,7 +24,7 @@ export function Selector({
 function MusicPreview() {
   return (
     <div className="album__player">
-      <PixelSprite spriteId="music" label="Headphones" animate={false} />
+      <PixelSprite spriteId="music" label="Headphones" animate />
       <div>
         <small>Recently played · Sample</small>
         <h3>Show Me How</h3>Men I Trust

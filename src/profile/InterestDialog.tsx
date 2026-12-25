@@ -70,7 +70,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
       }}
     >
       <header>
-        <PixelSprite spriteId={spriteId} label={creatureName} animate={false} />
+        <PixelSprite spriteId={spriteId} label={creatureName} animate />
         <h2 className="pokedex-entry__organization" id="interest-title" aria-live="polite">
           {creatureName}
         </h2>

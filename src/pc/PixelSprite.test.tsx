@@ -3,6 +3,13 @@ import { rosterTabs } from '../data/portfolioData';
 import { PixelSprite } from './PixelSprite';
 
 describe('PixelSprite', () => {
+  it.each(['reading', 'memories', 'gym'])('moves %s without hiding its only frame', id => {
+    render(<PixelSprite spriteId={id} label={id} animate />);
+    const sprite = screen.getByRole('img');
+    expect(sprite).toHaveAttribute('data-animate', 'bob');
+    expect(sprite.querySelectorAll('img')).toHaveLength(1);
+  });
+
   it('renders a registered sprite with an accessible label', () => {
     render(<PixelSprite spriteId="amazon" label="Amazoar" animate />);
 
