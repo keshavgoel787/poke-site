@@ -90,6 +90,12 @@ application routes so direct links such as
 Deployment and DNS changes, including changes for `keshavgoel.dev`, require explicit
 user approval. This repository's verification workflow does not deploy or modify DNS.
 
+## Entertainment poster credits
+
+Film posters via Wikipedia: [Parasite](<https://en.wikipedia.org/wiki/Parasite_(2019_film)>), [Everything Everywhere All at Once](<https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once>), [Life of Pi](<https://en.wikipedia.org/wiki/Life_of_Pi_(film)>), [Dune: Part Two](<https://en.wikipedia.org/wiki/Dune:_Part_Two>), [Sinners](<https://en.wikipedia.org/wiki/Sinners_(2025_film)>), [Marty Supreme](<https://en.wikipedia.org/wiki/Marty_Supreme>).
+
+Series posters via TVmaze: [Devilman Crybaby](<https://www.tvmaze.com/shows/30915/devilman-crybaby>), [Cyberpunk: Edgerunners](<https://www.tvmaze.com/shows/48945/cyberpunk-edgerunners>), [Arcane](<https://www.tvmaze.com/shows/55138/arcane-league-of-legends>), [Breaking Bad](<https://www.tvmaze.com/shows/169/breaking-bad>), [Jujutsu Kaisen](<https://www.tvmaze.com/shows/48450/jujutsu-kaisen>), [Bleach: Thousand-Year Blood War](<https://www.tvmaze.com/shows/80375/bleach-thousand-year-blood-war>), [The Amazing World of Gumball](<https://www.tvmaze.com/shows/3134/the-amazing-world-of-gumball>), [Regular Show](<https://www.tvmaze.com/shows/868/regular-show>).
+
 ## Reading cover credits
 
 - Penguin Random House: [The Secret History](https://www.penguinrandomhouse.com/books/176619/the-secret-history-by-donna-tartt/9781400031702/) and [The Brothers Karamazov](https://www.penguinrandomhouse.com/books/42256/the-brothers-karamazov-by-fyodor-dostoevsky/).

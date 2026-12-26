@@ -11,6 +11,37 @@ export type Album = {
   links?: { label: string; href: string }[];
 };
 export const hiking: Album = { previews: ['Franconia Ridge', 'Mount Monadnock', 'Acadia'] };
+function posters(items: [string, string][]): Album {
+  return {
+    previews: [],
+    photos: items.map(([id, title]) => ({
+      src: `/interests/entertainment/${id}.webp`,
+      alt: `Poster for ${title}`,
+      caption: title,
+    })),
+  };
+}
+
+export const watchlists: Record<string, Album> = {
+  Movies: posters([
+    ['parasite', 'Parasite'],
+    ['everything-everywhere', 'Everything Everywhere All at Once'],
+    ['life-of-pi', 'Life of Pi'],
+    ['dune-part-two', 'Dune: Part Two'],
+    ['sinners', 'Sinners'],
+    ['marty-supreme', 'Marty Supreme'],
+  ]),
+  Shows: posters([
+    ['devilman', 'Devilman Crybaby'],
+    ['cyberpunk', 'Cyberpunk: Edgerunners'],
+    ['arcane', 'Arcane'],
+    ['breaking-bad', 'Breaking Bad'],
+    ['jujutsu-kaisen', 'Jujutsu Kaisen'],
+    ['bleach', 'Bleach: Thousand-Year Blood War'],
+    ['gumball', 'The Amazing World of Gumball'],
+    ['regular-show', 'Regular Show'],
+  ]),
+};
 const albums: Record<string, Album> = {
   bhangra: {
     previews: ['Competition stage', 'Team showcase', 'Final formation'],

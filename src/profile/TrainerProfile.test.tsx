@@ -87,7 +87,7 @@ it('flips to eight interactive interests and back without losing focus or changi
   expect(interests.getAllByRole('button')).toHaveLength(8);
   expect(interests.queryByRole('link')).toBeNull();
   for (const caption of ['Captain', 'Fundraising & Academic Lead', 'Pokémon · Destiny 2 · League · Elden Ring',
-    'Bookshelf', 'Life in photos', 'Gym & hiking', 'House & R&B', 'Trying new restaurants']) {
+    'Books, movies & shows', 'Life in photos', 'Gym & hiking', 'House & R&B', 'Trying new restaurants']) {
     expect(interests.getByText(caption)).toBeVisible();
   }
   expect(links).toBeVisible();
@@ -212,7 +212,7 @@ it('shows themed content and resets galleries and selectors while moving through
     if (game === 'Destiny 2') expect(within(dialog).getByRole('link')).toHaveAttribute('href',
       'https://destinytracker.com/destiny-2/profile/bungie/4611686018484404171/overview');
   }
-  await next('Reading');
+  await next('Entertainment');
   const cover = (title: string) => within(dialog).getByAltText('Cover of ' + title);
   expect(cover('The Secret History')).toHaveAttribute('src', '/interests/reading/secret-history.webp');
   expect(dialog).not.toHaveTextContent(/sample|preview/i);
@@ -232,6 +232,20 @@ it('shows themed content and resets galleries and selectors while moving through
   await click('Next book');
   expect(dialog).toHaveTextContent(/Up next.*The Brothers Karamazov.*Fyodor Dostoevsky/);
   expect(cover('The Brothers Karamazov')).toHaveAttribute('src', '/interests/reading/brothers-karamazov.webp');
+  for (const [tab, first, last] of [
+    ['Movies', 'Parasite', 'Marty Supreme'],
+    ['Shows', 'Devilman Crybaby', 'Regular Show'],
+  ]) {
+    await click(tab);
+    expect(within(dialog).getByRole('button', { name: tab, pressed: true })).toBeVisible();
+    expect(dialog).toHaveTextContent(first);
+    await click('Previous poster');
+    expect(dialog).toHaveTextContent(last);
+    expect(dialog).not.toHaveTextContent('No Longer Human');
+    expect(dialog).not.toHaveTextContent('The Brothers Karamazov');
+  }
+  await click('Books');
+  expect(cover('The Secret History')).toBeVisible();
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
     recent: { title: 'Recent song', artist: 'Artist', id: 'abc', playedAt: Date.now() },
     top: [{ title: 'Top song', artist: 'Artist', id: 'xyz' }],

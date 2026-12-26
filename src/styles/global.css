@@ -1152,9 +1152,11 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
 .album__controls button[aria-current] { background: transparent; border: none; }
 .album__controls:not([data-thumbnails="true"]) button[aria-current] {
   min-width: 24px;
-  flex: 0 0 clamp(24px, (100% - 88px) / 7, 44px);
+  flex: 1 1 24px;
+  max-width: 44px;
   padding-inline: 0;
 }
+.album__controls:has(button:nth-child(10)) button:not([aria-current]) { min-width: 38px; padding-inline: 0; }
 .album__controls span { width: 12px; height: 12px; background: #fffbd8; border: 2px solid #145497; }
 .album__controls [aria-current="true"] span { background: #398aca; }
 .album .album__intro { margin: 0 0 0.5rem; text-wrap: balance; font-size: 1.2rem; }

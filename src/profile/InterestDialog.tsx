@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { InterestPreview } from './InterestPreview';
 import { InterestDetails, Selector } from './InterestDetails';
-import { games, hiking, interests } from '../data/interestAlbums';
+import { games, hiking, interests, watchlists } from '../data/interestAlbums';
 import { PixelSprite } from '../pc/PixelSprite';
 
 type Props = { index: number; trigger: HTMLButtonElement; onClose: () => void };
@@ -14,16 +14,19 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
   const [failed, setFailed] = useState(false);
   const [activity, setActivity] = useState('Gym');
   const [game, setGame] = useState('Pokémon');
+  const [shelf, setShelf] = useState('Books');
   const entry = interests[current];
   const { creatureName, id } = entry;
   const trail = id === 'fitness' && activity === 'Hiking';
   const spriteId = trail ? 'hiking' : entry.spriteId;
   const selectedGame = id === 'games-collecting' ? games[game] : undefined;
-  const { photos, previews, description, story, thumbnails, links, panel } = selectedGame ?? (trail ? hiking : entry);
+  const watchlist = id === 'reading' ? watchlists[shelf] : undefined;
+  const album = selectedGame ?? watchlist ?? (trail ? hiking : entry);
+  const { photos, previews, description, story, thumbnails, links, panel } = album;
   const count = photos?.length || previews.length;
   const photo = failed ? undefined : photos?.[slide];
-  const item = id === 'reading' ? 'book' : photos?.length ? 'photo' : 'preview';
-  const itemLabel = item === 'book' ? 'Book' : failed ? 'Photo unavailable' : photo ? 'Photo' : 'Preview';
+  const item = watchlist ? 'poster' : id === 'reading' ? 'book' : photos?.length ? 'photo' : 'preview';
+  const itemLabel = item.charAt(0).toUpperCase() + item.slice(1) + (failed ? ' unavailable' : '');
   const caption = photos?.[slide]?.caption ?? photo?.alt ?? previews[slide];
 
   useEffect(() => {
@@ -45,6 +48,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
     setCurrent((current + delta + interests.length) % interests.length);
     setActivity('Gym');
     setGame('Pokémon');
+    setShelf('Books');
     setSlide(0);
     setFailed(false);
     setExpanded(false);
@@ -81,6 +85,17 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
         </button>
       </header>
       <div className="pokedex-entry__body" key={current}>
+        {id === 'reading' && !expanded && (
+          <Selector
+            options={['Books', ...Object.keys(watchlists)]}
+            value={shelf}
+            onChange={(next) => {
+              setShelf(next);
+              setSlide(0);
+              setFailed(false);
+            }}
+          />
+        )}
         {id === 'fitness' && !expanded && (
           <Selector
             options={['Gym', 'Hiking']}
@@ -102,6 +117,7 @@ export function InterestDialog({ index, trigger, onClose }: Props) {
           />
         )}
         {selectedGame && !expanded && <p className="album__intro">{selectedGame.intro}</p>}
+        {watchlist && !expanded && <p className="album__intro">Some of my favorite {shelf.toLowerCase()}</p>}
         {count > 0 && (
           <>
             <button
