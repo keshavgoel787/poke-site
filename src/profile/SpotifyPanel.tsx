@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 type Song = { id: string; title: string; artist: string; image?: string };
-type Feed = { recent: (Song & { playedAt: number }) | null; top: Song[] };
+type Feed = { current?: Song | null; recent: (Song & { playedAt: number }) | null; top: Song[] };
 
 function timeAgo(date: number) {
   const minutes = Math.floor((Date.now() - date) / 60000);
@@ -42,7 +42,7 @@ export function SpotifyPanel() {
         }
         setFeed(data);
         setMessage('');
-        timer = window.setTimeout(update, 60000);
+        timer = window.setTimeout(update, 15000);
       } catch {
         if (!controller.signal.aborted) setMessage('Couldn’t update Spotify. Reopen Music to try again.');
       }
@@ -65,8 +65,13 @@ export function SpotifyPanel() {
       <div className="spotify__brand"><img src="/Primary_Logo_Black_RGB.svg" alt="" />Spotify</div>
       {message && <p role="status">{message}</p>}
       {feed && <>
-        <h3>Recently played {feed.recent && <small>{timeAgo(feed.recent.playedAt)}</small>}</h3>
-        {feed.recent ? <Track song={feed.recent} /> : <p>No recent tracks.</p>}
+        {feed.current ? <>
+          <h3>Now playing</h3>
+          <Track song={feed.current} />
+        </> : <>
+          <h3>Recently played {feed.recent && <small>{timeAgo(feed.recent.playedAt)}</small>}</h3>
+          {feed.recent ? <Track song={feed.recent} /> : <p>No recent tracks.</p>}
+        </>}
         <h3>On repeat <small>Last 4 weeks</small></h3>
         {feed.top.length ? (
           <ol>{feed.top.map(song => <li key={song.id}><Track song={song} /></li>)}</ol>

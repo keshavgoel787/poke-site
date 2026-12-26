@@ -12,10 +12,12 @@ function summarize(track) {
 
 export function createFeed({ clientId, refreshToken, read, save }, request = fetch) {
   let access, recent, top, pending, blocked;
+  let current = null, nextPlayback = 0;
   let expires = 0, nextRecent = 0, nextTop = 0, retryAt = 0;
 
   async function get(url, options) {
     const response = await request(url, { ...options, signal: AbortSignal.timeout(7000), redirect: 'error' });
+    if (response.status === 204 && url.endsWith('/currently-playing')) return null;
     const data = await response.json().catch(() => null);
     if (response.status === 429) {
       if ((data?.error?.reason ?? data?.reason) === 'QUOTA_EXCEEDED') {
@@ -35,7 +37,9 @@ export function createFeed({ clientId, refreshToken, read, save }, request = fet
   async function load() {
     if (blocked) throw new Error(blocked);
     if (Date.now() < retryAt) throw new Error('limited');
-    if (Date.now() < nextRecent && Date.now() < nextTop) return { recent, top };
+    if (Date.now() < nextPlayback && Date.now() < nextTop && (current || Date.now() < nextRecent)) {
+      return { current, recent, top };
+    }
     if (Date.now() >= expires) {
       if (read) refreshToken = await read();
       if (!clientId || !refreshToken) throw new Error('reconnect');
@@ -55,7 +59,24 @@ export function createFeed({ clientId, refreshToken, read, save }, request = fet
     const me = path => get('https://api.spotify.com/v1/me/' + path, {
       headers: { Authorization: 'Bearer ' + access },
     });
-    if (Date.now() >= nextRecent) {
+    if (Date.now() >= nextPlayback) {
+      try {
+        const playback = await me('player/currently-playing');
+        current = playback?.is_playing && playback.currently_playing_type === 'track'
+          ? summarize(playback.item) : null;
+        nextPlayback = Date.now() + 15_000;
+      } catch (error) {
+        if (error.message !== 'forbidden') throw error;
+        // Older grants can still read history until the owner reconnects.
+        current = null;
+        nextPlayback = expires;
+      }
+      if (current) {
+        recent = null;
+        nextRecent = 0;
+      }
+    }
+    if (!current && Date.now() >= nextRecent) {
       const { items } = await me('player/recently-played?limit=1');
       const song = summarize(items[0]?.track);
       recent = song && { ...song, playedAt: Date.parse(items[0].played_at) };
@@ -66,7 +87,7 @@ export function createFeed({ clientId, refreshToken, read, save }, request = fet
       top = items.map(summarize).filter(Boolean);
       nextTop = Date.now() + 3600_000;
     }
-    return { recent, top };
+    return { current, recent, top };
   }
   return () => pending ??= load().finally(() => { pending = undefined; });
 }
@@ -78,7 +99,6 @@ export function musicHandler(feed) {
     if (req.method !== 'GET') return res.writeHead(405).end('{}');
     try {
       const data = await feed();
-      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60');
       res.end(JSON.stringify(data));
     } catch (error) {
       const code = ['quota', 'limited', 'reconnect', 'forbidden'].includes(error.message)

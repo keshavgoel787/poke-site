@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { rename, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 
 const clientId = '15501278ede44f22804853062207d678';
@@ -12,7 +12,7 @@ authorization.search = new URLSearchParams({
   client_id: clientId,
   response_type: 'code',
   redirect_uri: redirect,
-  scope: 'user-read-recently-played user-top-read',
+  scope: 'user-read-currently-playing user-read-recently-played user-top-read',
   state,
   code_challenge_method: 'S256',
   code_challenge: createHash('sha256').update(verifier).digest('base64url'),
@@ -50,11 +50,15 @@ const server = createServer(async (req, res) => {
       }),
     });
     if (!response.ok) throw new Error();
-    const { refresh_token: token } = await response.json();
+    const { refresh_token: token, scope } = await response.json();
+    if (scope && !scope.split(' ').includes('user-read-currently-playing')) throw new Error();
     if (typeof token !== 'string' || !/^[a-zA-Z0-9._~+/=-]+$/.test(token)) throw new Error();
-    await writeFile('.env.spotify.local',
+    const path = '.env.spotify.local';
+    const target = process.argv.includes('--reconnect') ? path + '.new' : path;
+    await writeFile(target,
       'SPOTIFY_CLIENT_ID=' + clientId + '\nSPOTIFY_REFRESH_TOKEN=' + token + '\n',
       { flag: 'wx', mode: 0o600 });
+    if (target !== path) await rename(target, path);
     res.end('Spotify connected locally. You can close this tab and return to Codex.');
     console.log('Spotify connected locally.');
     server.close();
