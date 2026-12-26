@@ -1114,26 +1114,28 @@ dialog.album[data-expanded="true"] { width: min(100% - 1rem, 52rem); }
   line-height: 1.15;
 }
 .album__sets a > span:last-child { white-space: nowrap; }
-.album__player {
+.spotify__brand { display: flex; align-items: center; gap: 0.45rem; font-size: 1.35rem; }
+.spotify__brand img { width: 32px; }
+.spotify h3 { margin-top: 0.7rem; flex-wrap: wrap; }
+.spotify li { align-items: center; }
+.album .spotify a {
   display: flex;
   align-items: center;
-  padding: 0.85rem;
-  gap: 1rem;
-  background: #172943;
-  color: white;
-  margin-bottom: 0.7rem;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem;
+  border: none;
+  text-transform: none;
+  line-height: 1.15;
+  background: transparent;
+  color: var(--ink);
 }
-.album__player .pixel-sprite {
-  width: 30%;
-  height: auto;
-  aspect-ratio: 1;
-  background: repeating-linear-gradient(135deg,#759bdf 0 10px,#97bef4 10px 20px);
-  border: 4px solid white;
-}
-.album__player > div { flex: 1; }
-.album__player h3 { color: white; font-size: 1.4rem; margin: 0.2rem 0 0; }
-.album__player div[aria-hidden] { display: flex; gap: 3px; align-items: end; }
-.album__player i { flex: 1; background: repeating-linear-gradient(0deg,#72b9ee 0 4px,#172943 4px 6px); }
+.album .spotify a > div { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+.album .spotify a img { width: 48px; border-radius: 3px; }
+.album .spotify > a { background: #172943; color: white; padding: 0.65rem; }
+.album .spotify > a img { width: min(28%, 90px); }
+.album .spotify a:is(:hover, :focus-visible) { background: #72b9ee; color: var(--ink); }
 .album__controls[data-thumbnails="true"] { gap: 4px; align-items: center; }
 .album__controls[data-thumbnails="true"] button[aria-current] {
   flex: 1;

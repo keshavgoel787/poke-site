@@ -232,8 +232,16 @@ it('shows themed content and resets galleries and selectors while moving through
   await click('Next book');
   expect(dialog).toHaveTextContent(/Up next.*The Brothers Karamazov.*Fyodor Dostoevsky/);
   expect(cover('The Brothers Karamazov')).toHaveAttribute('src', '/interests/reading/brothers-karamazov.webp');
-  await next('Music');
-  expect(dialog).toHaveTextContent(/sample/i);
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
+    recent: { title: 'Recent song', artist: 'Artist', id: 'abc', playedAt: Date.now() },
+    top: [{ title: 'Top song', artist: 'Artist', id: 'xyz' }],
+  })));
+  await click('Next interest');
+  expect(dialog).toHaveAccessibleName('Music');
+  expect(await within(dialog).findByText('Recent song')).toBeVisible();
+  expect(within(dialog).getByRole('link', { name: /Top song/ })).toHaveAttribute('href', 'https://open.spotify.com/track/xyz');
+  expect(dialog).not.toHaveTextContent(/sample/i);
+  vi.unstubAllGlobals();
   expect(dialog).toHaveTextContent('On repeat');
   expect(dialog.querySelector('audio')).toBeNull();
   await next('Food');

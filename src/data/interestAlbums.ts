@@ -205,15 +205,6 @@ export const games: Record<string, Album & { intro: string }> = {
 
 // Illustrative content only, kept separate from the trainer's actual profile.
 export const samples: Record<string, ListPanel> = {
-  music: {
-    title: 'On repeat · House & R&B',
-    rows: [
-      ['Disclosure', 'Latch'],
-      ['SZA', 'Good Days'],
-      ['KAYTRANADA', 'Lite Spots'],
-      ['Frank Ocean', 'Pink + White'],
-    ],
-  },
   'food-explorer': {
     title: 'Favorite restaurants',
     rows: [

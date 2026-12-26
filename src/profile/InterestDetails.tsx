@@ -1,5 +1,5 @@
 import { bhangraSets, lifts, samples, trails, type ListPanel } from '../data/interestAlbums';
-import { PixelSprite } from '../pc/PixelSprite';
+import { SpotifyPanel } from './SpotifyPanel';
 
 export function Selector({
   options,
@@ -21,24 +21,8 @@ export function Selector({
   );
 }
 
-function MusicPreview() {
-  return (
-    <div className="album__player">
-      <PixelSprite spriteId="music" label="Headphones" animate />
-      <div>
-        <small>Recently played · Sample</small>
-        <h3>Show Me How</h3>Men I Trust
-        <div aria-hidden="true">
-          {[2, 3, 1, 4, 3, 5, 4, 2, 3, 1, 3, 4, 2, 1, 2, 3, 2, 1].map((height, i) => (
-            <i key={i} style={{ height: height * 6 }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function InterestDetails({ id, slide, favorites }: { id: string; slide: number; favorites?: ListPanel }) {
+  if (id === 'music') return <SpotifyPanel />;
   if (id === 'bhangra') {
     return (
       <div className="album__details">
@@ -72,7 +56,6 @@ export function InterestDetails({ id, slide, favorites }: { id: string; slide: n
   if (!panel?.rows.length) return null;
   return (
     <div className="album__details">
-      {id === 'music' && <MusicPreview />}
       <h3>
         {panel.title}
         {!favorites && <small>Sample</small>}
